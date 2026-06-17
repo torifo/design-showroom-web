@@ -30,21 +30,21 @@
 
 ### Wave 2 (after Wave 1)
 
-- [ ] **Task 2.1**: filter-bar コンポーネント
+- [x] **Task 2.1**: filter-bar コンポーネント
   - What: 業種・トーンのチェックボックスフォーム。
     `hx-get/-target/-trigger/-swap="innerHTML transition:true"`
   - Files: `src/components/filter-bar.tsx`
   - Done when: manifest の業種/トーンを列挙したフォーム TSX を返す
   - Depends on: Task 1.2
 
-- [ ] **Task 2.2**: card + grid コンポーネント
+- [x] **Task 2.2**: card + grid コンポーネント
   - What: `card.tsx` (`hx-get="/showroom/:id"`, push-url)、`grid.tsx` (card 群 + 続きがあれば
     末尾 sentinel `hx-trigger="revealed"`)、0 件時の空状態
   - Files: `src/components/card.tsx`, `src/components/grid.tsx`
   - Done when: items/hasNext を渡すと正しい数のカードと sentinel 有無を描画
   - Depends on: Task 1.2
 
-- [ ] **Task 2.3**: modal コンポーネント
+- [x] **Task 2.3**: modal コンポーネント
   - What: 暗転オーバーレイ + プレビュー(iframe `/studies/:id`)/コード(`/studies/:id/source`)/
     解説タブ。タブ切替は HTMX かピュア CSS で
   - Files: `src/components/modal.tsx`
@@ -128,5 +128,5 @@ Done when: 各 id が `/studies/:id` で 200、カード/モーダルに表示�
 
 ## Progress
 
-- Total: 22 tasks | Completed: 3 | In Progress: 0
+- Total: 22 tasks | Completed: 6 | In Progress: 0
 - Wave 1: 3 / Wave 2: 3 / Wave 3: 4 / Wave 4: 2 / Wave 5: 8 / Wave 6: 2
