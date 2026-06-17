@@ -28,7 +28,8 @@
 - **言語/ランタイム**: TypeScript / Bun(TSX をネイティブ実行)
 - **Web サーバ**: Hono(HTML/TSX フラグメントを返す SSR)
 - **フロント**: HTMX(`/vendor/htmx.min.js` で同梱配信・CDN 非依存)+ ピュア CSS。フレームワーク/ビルドなし
-- **アニメーション**: CSS View Transitions API
+- **アニメーション**: CSS View Transitions API + CSS マイクロインタラクション
+- **書体**: 自前ホストの可変フォント Bricolage Grotesque(`/fonts/*`・CDN 非依存)
 - **データ**: `src/studies/manifest.ts` の静的 manifest(DB なし)
 
 ## 開発セットアップ
