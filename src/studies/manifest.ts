@@ -71,6 +71,46 @@ export function queryStudies(q: FilterQuery): Page {
   return paginate(filterStudies(STUDIES, q.industries, q.tones), q.page);
 }
 
+/** 取りうる全業種 (型の網羅順)。 */
+export const ALL_INDUSTRIES: Industry[] = [
+  "apparel",
+  "art-gallery",
+  "beauty-salon",
+  "fitness-gym",
+  "furniture",
+  "seaside-bookshop",
+  "stationery",
+  "vintage-sundries",
+];
+
+/** 現在 STUDIES に存在する業種・トーンを重複なしで返す (フィルタバーの選択肢)。 */
+export function facets(): { industries: Industry[]; tones: string[] } {
+  const industries = ALL_INDUSTRIES.filter((ind) =>
+    STUDIES.some((s) => s.industry === ind),
+  );
+  const tones = [...new Set(STUDIES.map((s) => s.tone))].sort();
+  return { industries, tones };
+}
+
+/** URLSearchParams → FilterQuery。未知の業種は無視する。 */
+export function parseQuery(params: URLSearchParams): FilterQuery {
+  const industries = params
+    .getAll("industry")
+    .filter((v): v is Industry => (ALL_INDUSTRIES as string[]).includes(v));
+  const tones = params.getAll("tone");
+  const page = Math.max(1, Number(params.get("page") ?? "1") || 1);
+  return { industries, tones, page };
+}
+
+/** FilterQuery → クエリ文字列 (sentinel の hx-get に使う)。 */
+export function serializeQuery(q: FilterQuery): string {
+  const p = new URLSearchParams();
+  for (const ind of q.industries) p.append("industry", ind);
+  for (const tone of q.tones) p.append("tone", tone);
+  p.set("page", String(q.page));
+  return p.toString();
+}
+
 // Wave 5 で 8 業種 × 約 4 トーン = 30+ 件に拡張する。現状は基盤検証用のダミー。
 export const STUDIES: Study[] = [
   {
