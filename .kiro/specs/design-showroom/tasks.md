@@ -53,14 +53,14 @@
 
 ### Wave 3 (after Wave 2)
 
-- [ ] **Task 3.1**: layout シェル + `GET /`
+- [x] **Task 3.1**: layout シェル + `GET /`
   - What: `<head>` (HTMX CDN, app.css) + filter-bar + grid page1 + `#modal-root` を含む
     完全 HTML。`GET /` ルート
   - Files: `src/layout.tsx`, `src/server.tsx`
   - Done when: `GET /` が 200 で filter-bar と最大 10 カードを含む (FR-001)
   - Depends on: Task 2.1, 2.2
 
-- [ ] **Task 3.2**: `GET /components` ルート
+- [x] **Task 3.2**: `GET /components` ルート
   - What: クエリ (industry[], tone[], page) をパースし filter→paginate→grid フラグメント。
     複数指定対応
   - Files: `src/server.tsx`
@@ -68,13 +68,13 @@
     (FR-002, US-002, US-003)
   - Depends on: Task 2.1, 2.2
 
-- [ ] **Task 3.3**: `GET /showroom/:id` ルート
+- [x] **Task 3.3**: `GET /showroom/:id` ルート
   - What: getById→modal フラグメント。未知 id は 404
   - Files: `src/server.tsx`
   - Done when: 既知 id で 200 + modal、未知 id で 404 (FR-003, US-004)
   - Depends on: Task 2.3
 
-- [ ] **Task 3.4**: `GET /studies/:id` + `/studies/:id/source` ルート
+- [x] **Task 3.4**: `GET /studies/:id` + `/studies/:id/source` ルート
   - What: id を manifest でホワイトリスト照合し、本体フルページ / TSX ソース(text/plain) を返す。
     未知 id は 404。パストラバーサル排除
   - Files: `src/server.tsx`
@@ -128,5 +128,5 @@ Done when: 各 id が `/studies/:id` で 200、カード/モーダルに表示�
 
 ## Progress
 
-- Total: 22 tasks | Completed: 6 | In Progress: 0
+- Total: 22 tasks | Completed: 10 | In Progress: 0
 - Wave 1: 3 / Wave 2: 3 / Wave 3: 4 / Wave 4: 2 / Wave 5: 8 / Wave 6: 2
