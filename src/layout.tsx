@@ -1,6 +1,6 @@
 import type { Child } from "hono/jsx";
 import { FilterBar } from "./components/filter-bar.tsx";
-import type { Industry, Study } from "./studies/manifest.ts";
+import type { Industry } from "./studies/manifest.ts";
 
 // CDN 非依存。htmx.min.js をアプリから同梱配信する (オフラインでも動作)。
 const HTMX_SRC = "/vendor/htmx.min.js";
@@ -38,21 +38,6 @@ export function Dashboard({ industries, tones, grid }: DashboardProps) {
         </main>
         <div id="modal-root" />
       </body>
-    </html>
-  );
-}
-
-/** `GET /studies/:id` が返すスタディ単体ページ。スタディ本体を自前 CSS と共に包む。 */
-export function StudyPage({ study, body }: { study: Study; body: Child }) {
-  return (
-    <html lang="ja">
-      <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>{study.title} — design-showroom</title>
-        <link rel="stylesheet" href={`/studies/${study.id}/styles.css`} />
-      </head>
-      <body>{body}</body>
     </html>
   );
 }

@@ -103,24 +103,24 @@
 `src/studies/<id>/index.tsx` + `styles.css` を作成し manifest に登録。
 Done when: 各 id が `/studies/:id` で 200、カード/モーダルに表示される。
 
-- [ ] **Task 5.1**: apparel (minimal/street/trend/vintage) — Depends on: Task 4.1
-- [ ] **Task 5.2**: art-gallery (bluechip/digital/emerging/institutional) — Depends on: Task 4.1
-- [ ] **Task 5.3**: beauty-salon (ivoire/noir/rouge/wabi) — Depends on: Task 4.1
-- [ ] **Task 5.4**: fitness-gym (reshape/salon/studio/totonoi) — Depends on: Task 4.1
-- [ ] **Task 5.5**: furniture (artisan/luxury/nordic/urban) — Depends on: Task 4.1
-- [ ] **Task 5.6**: seaside-bookshop (fuyunagi/minato/sangosho/shiosai) — Depends on: Task 4.1
-- [ ] **Task 5.7**: stationery (blueprint/character/mono/notebook) — Depends on: Task 4.1
-- [ ] **Task 5.8**: vintage-sundries (kottou/mingei/showa-retro/zakka) — Depends on: Task 4.1
+- [x] **Task 5.1**: apparel (minimal/street/trend/vintage) — Depends on: Task 4.1
+- [x] **Task 5.2**: art-gallery (bluechip/digital/emerging/institutional) — Depends on: Task 4.1
+- [x] **Task 5.3**: beauty-salon (ivoire/noir/rouge/wabi) — Depends on: Task 4.1
+- [x] **Task 5.4**: fitness-gym (reshape/salon/studio/totonoi) — Depends on: Task 4.1
+- [x] **Task 5.5**: furniture (artisan/luxury/nordic/urban) — Depends on: Task 4.1
+- [x] **Task 5.6**: seaside-bookshop (fuyunagi/minato/sangosho/shiosai) — Depends on: Task 4.1
+- [x] **Task 5.7**: stationery (blueprint/character/mono/notebook) — Depends on: Task 4.1
+- [x] **Task 5.8**: vintage-sundries (kottou/mingei/showa-retro/zakka) — Depends on: Task 4.1
 
 ### Wave 6 (after Wave 5)
 
-- [ ] **Task 6.1**: 全スタディ スモークテスト
+- [x] **Task 6.1**: 全スタディ スモークテスト
   - What: manifest 駆動で全 Study.id が `/studies/:id` 200 を返すことを検証 (FR-006)
   - Files: `test/studies-smoke.test.ts`
   - Done when: 30+ 件すべて 200
   - Depends on: Task 5.1–5.8
 
-- [ ] **Task 6.2**: README + tech-stack バッジ
+- [x] **Task 6.2**: README + tech-stack バッジ
   - What: chrono-variant 流の README (Bun/Hono/HTMX バッジ、起動手順、コア体験)
   - Files: `README.md`
   - Done when: 起動手順どおりに動く
@@ -128,5 +128,5 @@ Done when: 各 id が `/studies/:id` で 200、カード/モーダルに表示�
 
 ## Progress
 
-- Total: 22 tasks | Completed: 11 | In Progress: 1
+- Total: 22 tasks | Completed: 21 | In Progress: 0
 - Wave 1: 3 / Wave 2: 3 / Wave 3: 4 / Wave 4: 2 / Wave 5: 8 / Wave 6: 2

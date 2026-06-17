@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import { Dashboard, StudyPage, htmlDoc } from "./layout.tsx";
+import { Dashboard, htmlDoc } from "./layout.tsx";
 import { Grid } from "./components/grid.tsx";
 import { Modal } from "./components/modal.tsx";
 import {
@@ -58,25 +58,17 @@ app.get("/components", (c) => {
 app.get("/showroom/:id", async (c) => {
   const study = getStudyById(c.req.param("id"));
   if (!study) return c.notFound();
-  const srcFile = Bun.file(`${STUDIES_DIR}/${study.id}/index.tsx`);
-  const source = (await srcFile.exists()) ? await srcFile.text() : "// source unavailable";
+  const srcFile = Bun.file(`${STUDIES_DIR}/${study.id}/index.html`);
+  const source = (await srcFile.exists()) ? await srcFile.text() : "<!-- source unavailable -->";
   return c.html(<Modal study={study} source={source} />);
 });
 
-// ---------- FR-004: スタディ本体 / CSS / ソース ----------
-app.get("/studies/:id/styles.css", async (c) => {
-  const study = getStudyById(c.req.param("id"));
-  if (!study) return c.notFound();
-  const file = Bun.file(`${STUDIES_DIR}/${study.id}/styles.css`);
-  if (!(await file.exists())) return c.notFound();
-  c.header("Content-Type", "text/css; charset=utf-8");
-  return c.body(await file.arrayBuffer());
-});
-
+// ---------- FR-004: スタディ本体 / ソース ----------
+// 各スタディは自己完結した静的 HTML ページ (design-* スキルの index.html を同梱)。
 app.get("/studies/:id/source", async (c) => {
   const study = getStudyById(c.req.param("id"));
   if (!study) return c.notFound();
-  const file = Bun.file(`${STUDIES_DIR}/${study.id}/index.tsx`);
+  const file = Bun.file(`${STUDIES_DIR}/${study.id}/index.html`);
   if (!(await file.exists())) return c.text("source missing", 500);
   c.header("Content-Type", "text/plain; charset=utf-8");
   return c.body(await file.text());
@@ -85,10 +77,11 @@ app.get("/studies/:id/source", async (c) => {
 app.get("/studies/:id", async (c) => {
   const study = getStudyById(c.req.param("id"));
   if (!study) return c.notFound();
-  // id は manifest 照合済み (ホワイトリスト)。パストラバーサルは起きない。
-  const mod = (await import(`./studies/${study.id}/index.tsx`)) as { default: () => unknown };
-  const body = mod.default();
-  return c.html(htmlDoc(<StudyPage study={study} body={body} />));
+  // id は manifest 照合済み (ホワイトリスト)。ファイルパスをクエリから組まない。
+  const file = Bun.file(`${STUDIES_DIR}/${study.id}/index.html`);
+  if (!(await file.exists())) return c.notFound();
+  c.header("Content-Type", "text/html; charset=utf-8");
+  return c.body(await file.text());
 });
 
 export default {
