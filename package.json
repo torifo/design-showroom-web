@@ -1,0 +1,14 @@
+{
+  "name": "design-showroom",
+  "version": "0.1.0",
+  "type": "module",
+  "module": "src/server.tsx",
+  "scripts": {
+    "dev": "bun run --hot src/server.tsx",
+    "start": "bun run src/server.tsx",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "hono": "^4.12.25"
+  }
+}
