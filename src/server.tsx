@@ -74,13 +74,13 @@ app.get("/studies/:id/source", async (c) => {
   return c.body(await file.text());
 });
 
-// サムネ: 実スタディページのスクリーンショット (scripts/screenshot-thumbs.ts で生成)。
-app.get("/studies/:id/thumb.png", async (c) => {
+// サムネ: 実スタディページのスクリーンショット (scripts/screenshot-thumbs.ts で生成、960x600 JPEG)。
+app.get("/studies/:id/thumb.jpg", async (c) => {
   const study = getStudyById(c.req.param("id"));
   if (!study) return c.notFound();
-  const file = Bun.file(`${STUDIES_DIR}/${study.id}/thumb.png`);
+  const file = Bun.file(`${STUDIES_DIR}/${study.id}/thumb.jpg`);
   if (!(await file.exists())) return c.notFound();
-  c.header("Content-Type", "image/png");
+  c.header("Content-Type", "image/jpeg");
   c.header("Cache-Control", "public, max-age=3600");
   return c.body(await file.arrayBuffer());
 });

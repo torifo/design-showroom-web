@@ -1,8 +1,12 @@
 import { chromium } from "playwright";
 import { STUDIES } from "../src/studies/manifest.ts";
 
+// カード表示幅 (~290–580px) に合わせた軽量サムネ。960x600 (16:10) / JPEG q80。
+const W = 960;
+const H = 600;
+
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1120, height: 700 }, deviceScaleFactor: 1 });
+const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
 let ok = 0, warn = 0;
 for (const s of STUDIES) {
   const url = `http://localhost:3000/studies/${s.id}`;
@@ -16,7 +20,12 @@ for (const s of STUDIES) {
     await page.evaluate(() => (document as any).fonts?.ready);
   } catch {}
   await page.waitForTimeout(2200);
-  await page.screenshot({ path: `src/studies/${s.id}/thumb.png`, clip: { x: 0, y: 0, width: 1120, height: 700 } });
+  await page.screenshot({
+    path: `src/studies/${s.id}/thumb.jpg`,
+    type: "jpeg",
+    quality: 80,
+    clip: { x: 0, y: 0, width: W, height: H },
+  });
   ok++;
   process.stdout.write(`\r  shot ${ok}/${STUDIES.length}`);
 }

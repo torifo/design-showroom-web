@@ -63,7 +63,7 @@ PORT=9000 bun run start     # ポート変更
 | `GET /showroom/:id` | 詳細モーダルフラグメント(URL を push) |
 | `GET /studies/:id` | スタディ本体の自己完結フルページ(`text/html`・iframe プレビュー / 別タブ用) |
 | `GET /studies/:id/source` | スタディの HTML ソース(コードタブ用、`text/plain`) |
-| `GET /studies/:id/thumb.png` | 実ページのスクリーンショット(カード用サムネ) |
+| `GET /studies/:id/thumb.jpg` | 実ページのスクリーンショット(カード用サムネ) |
 
 `industry` は複数指定可(OR)。トーンは各スタディ固有のためカードのタグ表示に留め、フィルタ軸からは外している(`tone` クエリ自体はサーバー側で引き続き有効)。
 
@@ -76,7 +76,7 @@ PORT=9000 bun run start     # ポート変更
 - `src/components/modal.tsx` … 詳細モーダル(CSS ラジオでタブ切替)
 - `src/studies/manifest.ts` … 全スタディのメタデータ + filter/paginate/facet ヘルパ
 - `src/studies/<id>/index.html` … 各デザインスタディ本体(自己完結した静的 HTML)
-- `src/studies/<id>/thumb.png` … 実ページのスクリーンショット(カード用サムネ・`bun run thumbs` で生成)
+- `src/studies/<id>/thumb.jpg` … 実ページのスクリーンショット(カード用サムネ・`bun run thumbs` で生成)
 - `src/public/app.css` … ショールームのシェル CSS(グリッド / モーダル / View Transitions)
 - `.kiro/specs/` … 要件・設計・タスク(SDD)
 
