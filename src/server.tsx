@@ -74,15 +74,15 @@ app.get("/studies/:id/source", async (c) => {
   return c.body(await file.text());
 });
 
-// 自動生成したサムネ (各スタディのパレットから作るミニポスター SVG)。
-app.get("/studies/:id/thumb.svg", async (c) => {
+// サムネ: 実スタディページのスクリーンショット (scripts/screenshot-thumbs.ts で生成)。
+app.get("/studies/:id/thumb.png", async (c) => {
   const study = getStudyById(c.req.param("id"));
   if (!study) return c.notFound();
-  const file = Bun.file(`${STUDIES_DIR}/${study.id}/thumb.svg`);
+  const file = Bun.file(`${STUDIES_DIR}/${study.id}/thumb.png`);
   if (!(await file.exists())) return c.notFound();
-  c.header("Content-Type", "image/svg+xml; charset=utf-8");
+  c.header("Content-Type", "image/png");
   c.header("Cache-Control", "public, max-age=3600");
-  return c.body(await file.text());
+  return c.body(await file.arrayBuffer());
 });
 
 app.get("/studies/:id", async (c) => {

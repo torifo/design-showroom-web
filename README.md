@@ -63,7 +63,7 @@ PORT=9000 bun run start     # ポート変更
 | `GET /showroom/:id` | 詳細モーダルフラグメント(URL を push) |
 | `GET /studies/:id` | スタディ本体の自己完結フルページ(`text/html`・iframe プレビュー / 別タブ用) |
 | `GET /studies/:id/source` | スタディの HTML ソース(コードタブ用、`text/plain`) |
-| `GET /studies/:id/thumb.svg` | パレットから自動生成したカード用サムネ |
+| `GET /studies/:id/thumb.png` | 実ページのスクリーンショット(カード用サムネ) |
 
 `industry` は複数指定可(OR)。トーンは各スタディ固有のためカードのタグ表示に留め、フィルタ軸からは外している(`tone` クエリ自体はサーバー側で引き続き有効)。
 
@@ -76,14 +76,14 @@ PORT=9000 bun run start     # ポート変更
 - `src/components/modal.tsx` … 詳細モーダル(CSS ラジオでタブ切替)
 - `src/studies/manifest.ts` … 全スタディのメタデータ + filter/paginate/facet ヘルパ
 - `src/studies/<id>/index.html` … 各デザインスタディ本体(自己完結した静的 HTML)
-- `src/studies/<id>/thumb.svg` … パレットから自動生成したカード用サムネ
+- `src/studies/<id>/thumb.png` … 実ページのスクリーンショット(カード用サムネ・`bun run thumbs` で生成)
 - `src/public/app.css` … ショールームのシェル CSS(グリッド / モーダル / View Transitions)
 - `.kiro/specs/` … 要件・設計・タスク(SDD)
 
 ## デザインスタディ (32)
 
 8 業種 × 4 トーン。各スタディは `design-*` スキルを審美ソースにした自己完結ページ。
-カードのサムネは各ページのパレットから自動生成した SVG。
+カードのサムネは各ページの実スクリーンショット(`bun run thumbs`)。
 
 - **apparel** — FORM(minimal) / ARCH(street) / LUEUR(trend) / FRAY(vintage)
 - **art-gallery** — NORE(bluechip) / HEX(digital) / HALF(emerging) / MASS(institutional)

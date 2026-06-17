@@ -6,9 +6,13 @@
   "scripts": {
     "dev": "bun run --hot src/server.tsx",
     "start": "bun run src/server.tsx",
-    "test": "bun test"
+    "test": "bun test",
+    "thumbs": "bun scripts/screenshot-thumbs.ts"
   },
   "dependencies": {
     "hono": "^4.12.25"
+  },
+  "devDependencies": {
+    "playwright": "^1.61.0"
   }
 }

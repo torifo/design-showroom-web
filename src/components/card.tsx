@@ -18,7 +18,7 @@ export function Card({ study }: { study: Study }) {
       <div class="card__preview">
         <img
           class="card__preview-img"
-          src={`/studies/${study.id}/thumb.svg`}
+          src={`/studies/${study.id}/thumb.png`}
           alt={`${study.title} thumbnail`}
           loading="lazy"
         />
