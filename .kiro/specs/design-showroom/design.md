@@ -3,7 +3,7 @@
 ## Overview
 
 Bun + Hono による SSR。サーバーは TSX を JSX レンダリングして HTML フラグメントを返し、
-ブラウザは HTMX (CDN) でフラグメントを差し替える。クライアント側ビルドは持たない。
+ブラウザは HTMX (同梱・CDN 非依存) でフラグメントを差し替える。クライアント側ビルドは持たない。
 スタディは TSX コンポーネントとして実装し、静的 manifest がフィルタ・ページネーション・
 ルーティングの単一情報源になる。遷移は CSS View Transitions API で補間する (JS ゼロ)。
 
@@ -15,7 +15,7 @@ US-004→FR-003/004、US-005→FR-004、FR-005/006 はデータ基盤。
 ### Components
 
 - **server.tsx**: Hono アプリ本体。全ルートを定義し manifest を読んでフラグメントを組み立てる。
-- **layout.tsx**: ダッシュボードのシェル。`<head>` (HTMX CDN・グローバル CSS・View Transition 定義)、
+- **layout.tsx**: ダッシュボードのシェル。`<head>` (HTMX 同梱・グローバル CSS・View Transition 定義)、
   `#showroom-grid`、`#modal-root` を含む完全 HTML を返す (FR-001)。
 - **components/filter-bar.tsx**: 業種・トーンのチェックボックスフォーム。
   `hx-get="/components" hx-target="#showroom-grid" hx-trigger="change" hx-swap="innerHTML transition:true"`。

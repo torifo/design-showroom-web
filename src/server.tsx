@@ -20,6 +20,14 @@ app.get("/app.css", async (c) => {
   return c.body(await file.arrayBuffer());
 });
 
+// ---------- 静的: 同梱 HTMX (CDN 非依存) ----------
+app.get("/vendor/htmx.min.js", async (c) => {
+  const file = Bun.file(`${import.meta.dir}/public/vendor/htmx.min.js`);
+  c.header("Content-Type", "application/javascript; charset=utf-8");
+  c.header("Cache-Control", "public, max-age=31536000, immutable");
+  return c.body(await file.arrayBuffer());
+});
+
 // ---------- FR-001: ダッシュボード ----------
 app.get("/", (c) => {
   const f = facets();

@@ -2,7 +2,8 @@ import type { Child } from "hono/jsx";
 import { FilterBar } from "./components/filter-bar.tsx";
 import type { Industry, Study } from "./studies/manifest.ts";
 
-const HTMX_CDN = "https://unpkg.com/htmx.org@2.0.3";
+// CDN 非依存。htmx.min.js をアプリから同梱配信する (オフラインでも動作)。
+const HTMX_SRC = "/vendor/htmx.min.js";
 
 interface DashboardProps {
   industries: Industry[];
@@ -19,7 +20,7 @@ export function Dashboard({ industries, tones, grid }: DashboardProps) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>design-showroom</title>
         <link rel="stylesheet" href="/app.css" />
-        <script src={HTMX_CDN} defer />
+        <script src={HTMX_SRC} defer />
       </head>
       <body>
         <main class="shell">

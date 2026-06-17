@@ -13,7 +13,7 @@ describe("GET /", () => {
     expect(html).toContain('hx-get="/components"'); // filter-bar
     expect(html).toContain('id="showroom-grid"');
     expect(html).toContain('id="modal-root"');
-    expect(html).toContain("htmx.org"); // HTMX CDN
+    expect(html).toContain("/vendor/htmx.min.js"); // 同梱 HTMX
     expect(cardCount(html)).toBeGreaterThan(0);
   });
 });
@@ -23,6 +23,15 @@ describe("GET /app.css", () => {
     const res = await get("/app.css");
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toContain("text/css");
+  });
+});
+
+describe("GET /vendor/htmx.min.js (同梱 HTMX)", () => {
+  test("200 / javascript", async () => {
+    const res = await get("/vendor/htmx.min.js");
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toContain("javascript");
+    expect(await res.text()).toContain("htmx");
   });
 });
 

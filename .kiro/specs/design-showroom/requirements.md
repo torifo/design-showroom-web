@@ -4,7 +4,7 @@
 
 クライアント側のビルドステップやフロントエンドフレームワークを使わず、サーバーが返す
 HTML フラグメントの差し替えだけで 30 以上の UI デザインスタディをブラウズできる軽量
-ショールーム。ブラウザに届くのはピュア HTML/CSS と HTMX (CDN) のみ。サーバーは
+ショールーム。ブラウザに届くのはピュア HTML/CSS と HTMX (同梱・CDN 非依存) のみ。サーバーは
 Bun + Hono で TSX フラグメントをレンダリングする。
 
 ## User Stories
@@ -75,7 +75,7 @@ Bun + Hono で TSX フラグメントをレンダリングする。
 ### FR-001: ダッシュボード配信
 **Priority:** P0 **Persona:** 閲覧者
 WHEN `GET /` を受ける THE SYSTEM SHALL フィルタバー + グリッド 1 ページ目を含む完全な
-HTML ドキュメント (HTMX を CDN から読み込む) を返す。
+HTML ドキュメント (HTMX を /vendor から同梱配信) を返す。
 **Rationale:** 初回表示はフラグメントではなく完全ページである必要がある。
 
 ### FR-002: グリッドフラグメント配信
@@ -112,7 +112,7 @@ THE SYSTEM SHALL 既存 `design-*` スキル群 (8 業種 × 約 4 トーン) �
 
 - **Performance:** グリッド/モーダルの各フラグメントは 1 リクエスト 1 ラウンドトリップで完結する。
   ページサイズは最大 10 件。
-- **No client build:** クライアントに配信する JS は HTMX (CDN) のみ。WebPack/Vite 等の
+- **No client build:** クライアントに配信する JS は HTMX (同梱) のみ。WebPack/Vite 等の
   クライアント側ビルドパイプラインを使用しない。
 - **Cross-browser:** 遷移は CSS View Transitions に依存するが、非対応ブラウザでも
   フラグメント差し替え自体は機能する (グレースフルデグレード)。
