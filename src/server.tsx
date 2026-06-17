@@ -44,7 +44,7 @@ app.get("/", (c) => {
   const f = facets();
   const page = queryStudies({ industries: [], tones: [], page: 1 });
   const grid = <Grid items={page.items} hasNext={page.hasNext} query={{ industries: [], tones: [], page: 1 }} />;
-  return c.html(htmlDoc(<Dashboard industries={f.industries} tones={f.tones} grid={grid} />));
+  return c.html(htmlDoc(<Dashboard industries={f.industries} grid={grid} />));
 });
 
 // ---------- FR-002: グリッドフラグメント (フィルタ + 無限スクロール) ----------
@@ -71,6 +71,17 @@ app.get("/studies/:id/source", async (c) => {
   const file = Bun.file(`${STUDIES_DIR}/${study.id}/index.html`);
   if (!(await file.exists())) return c.text("source missing", 500);
   c.header("Content-Type", "text/plain; charset=utf-8");
+  return c.body(await file.text());
+});
+
+// 自動生成したサムネ (各スタディのパレットから作るミニポスター SVG)。
+app.get("/studies/:id/thumb.svg", async (c) => {
+  const study = getStudyById(c.req.param("id"));
+  if (!study) return c.notFound();
+  const file = Bun.file(`${STUDIES_DIR}/${study.id}/thumb.svg`);
+  if (!(await file.exists())) return c.notFound();
+  c.header("Content-Type", "image/svg+xml; charset=utf-8");
+  c.header("Cache-Control", "public, max-age=3600");
   return c.body(await file.text());
 });
 

@@ -15,7 +15,13 @@ export function Card({ study }: { study: Study }) {
       hx-target="#modal-root"
       hx-push-url="true"
     >
-      <div class="card__preview" aria-hidden="true">
+      <div class="card__preview">
+        <img
+          class="card__preview-img"
+          src={`/studies/${study.id}/thumb.svg`}
+          alt={`${study.title} thumbnail`}
+          loading="lazy"
+        />
         <span class="card__preview-tone">{study.tone}</span>
       </div>
       <div class="card__body">
