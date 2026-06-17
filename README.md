@@ -1,4 +1,4 @@
-# design-showroom(design-showroom-web)
+# デザインショールーム(design-showroom-web)
 
 <!-- tech-stack:start (auto-generated) -->
 <p align="center">
@@ -12,7 +12,7 @@
 
 クライアント側のビルドステップやフロントエンドフレームワークを使わず、サーバーが返す
 **HTML フラグメント(断片)の差し替えだけ**で 30 以上の UI デザインスタディをブラウズする
-軽量ショールーム。ブラウザに届くのは**ピュア HTML/CSS と HTMX(CDN)のみ**。
+軽量ショールーム。ブラウザに届くのは**ピュア HTML/CSS と HTMX(同梱)のみ**。
 サーバー側だけ Bun ネイティブの TSX でフラグメントをレンダリングする。
 
 ## コア体験
@@ -27,7 +27,7 @@
 ## スタック
 - **言語/ランタイム**: TypeScript / Bun(TSX をネイティブ実行)
 - **Web サーバ**: Hono(HTML/TSX フラグメントを返す SSR)
-- **フロント**: HTMX(CDN)+ ピュア CSS。フレームワーク/ビルドなし
+- **フロント**: HTMX(`/vendor/htmx.min.js` で同梱配信・CDN 非依存)+ ピュア CSS。フレームワーク/ビルドなし
 - **アニメーション**: CSS View Transitions API
 - **データ**: `src/studies/manifest.ts` の静的 manifest(DB なし)
 
