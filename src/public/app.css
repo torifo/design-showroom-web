@@ -241,7 +241,26 @@ body {
   cursor: pointer;
 }
 
-.modal__tab[aria-selected="true"] {
+/* CSS ラジオによるタブ切替 (JS なし)。:has() は Chrome/Safari/Firefox 対応。 */
+.modal__radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.modal__panel {
+  display: none;
+}
+
+.modal:has(#mtab-preview:checked) .modal__panel--preview,
+.modal:has(#mtab-code:checked) .modal__panel--code,
+.modal:has(#mtab-desc:checked) .modal__panel--desc {
+  display: block;
+}
+
+.modal:has(#mtab-preview:checked) label[for="mtab-preview"],
+.modal:has(#mtab-code:checked) label[for="mtab-code"],
+.modal:has(#mtab-desc:checked) label[for="mtab-desc"] {
   color: var(--text);
   background: var(--surface-2);
   border-color: var(--border);
