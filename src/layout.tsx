@@ -7,12 +7,11 @@ const HTMX_SRC = "/vendor/htmx.min.js";
 
 interface DashboardProps {
   industries: Industry[];
-  tones: string[];
   grid: Child;
 }
 
 /** `GET /` が返すダッシュボード完全ページ。filter-bar + grid(page1) + #modal-root。 */
-export function Dashboard({ industries, tones, grid }: DashboardProps) {
+export function Dashboard({ industries, grid }: DashboardProps) {
   return (
     <html lang="ja">
       <head>
@@ -33,7 +32,7 @@ export function Dashboard({ industries, tones, grid }: DashboardProps) {
               30 以上の UI デザインスタディを滑らかにブラウズする。
             </p>
           </header>
-          <FilterBar industries={industries} tones={tones} selected={{ industries: [], tones: [] }} />
+          <FilterBar industries={industries} selected={{ industries: [] }} />
           <div id="showroom-grid">{grid}</div>
         </main>
         <div id="modal-root" />

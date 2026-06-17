@@ -17,7 +17,7 @@
 
 ## コア体験
 - **JS ビルドなし**: WebPack/Vite 等のクライアント側パイプラインを排除。素の HTML/CSS + HTMX。
-- **動的フィルタリング**: 業種・トーンのチェックボックス変更で `#showroom-grid` だけを差し替え。
+- **動的フィルタリング**: 業種チェックボックスの変更で `#showroom-grid` だけを差し替え。
 - **滑らかな遷移**: CSS View Transitions API による補間。**遷移用 JS は 1 行も書かない**。
 - **無限スクロール**: 末尾の番兵が画面内に入ると次バッチを自動追記(`hx-trigger="revealed"`)。
 - **詳細モーダル**: カードクリックで暗転 → プレビュー/コード/解説。URL も `/showroom/:id` に更新され、
@@ -44,7 +44,7 @@ brew install oven-sh/bun/bun
 ### 2. 依存とテスト
 ```sh
 bun install
-bun test            # manifest 単体 + ルート統合(27 件)
+bun test            # manifest単体 + ルート統合 + 全32スモーク(61件)
 ```
 
 ### 3. 起動
@@ -53,7 +53,7 @@ bun run dev                 # http://localhost:3000(ホットリロード)
 PORT=9000 bun run start     # ポート変更
 ```
 
-ブラウザで `/` を開き、業種・トーンで絞り込み、カードをクリックして詳細を確認する。
+ブラウザで `/` を開き、業種で絞り込み、カードをクリックして詳細を確認する。
 
 ## 主要ルート
 | メソッド/パス | 内容 |
@@ -61,23 +61,39 @@ PORT=9000 bun run start     # ポート変更
 | `GET /` | ダッシュボード完全ページ(フィルタ + グリッド 1 ページ目) |
 | `GET /components?industry=&tone=&page=N` | グリッドフラグメント(カード群 + 任意の無限スクロール番兵) |
 | `GET /showroom/:id` | 詳細モーダルフラグメント(URL を push) |
-| `GET /studies/:id` | スタディ本体の自己完結フルページ(iframe プレビュー / 別タブ用) |
-| `GET /studies/:id/styles.css` | スタディ専用 CSS |
-| `GET /studies/:id/source` | スタディの TSX ソース(コードタブ用、`text/plain`) |
+| `GET /studies/:id` | スタディ本体の自己完結フルページ(`text/html`・iframe プレビュー / 別タブ用) |
+| `GET /studies/:id/source` | スタディの HTML ソース(コードタブ用、`text/plain`) |
+| `GET /studies/:id/thumb.svg` | パレットから自動生成したカード用サムネ |
 
-フィルタ論理はカテゴリ間 AND・カテゴリ内 OR。`industry`/`tone` は複数指定可。
+`industry` は複数指定可(OR)。トーンは各スタディ固有のためカードのタグ表示に留め、フィルタ軸からは外している(`tone` クエリ自体はサーバー側で引き続き有効)。
 
 ## プロジェクト構成
 - `src/server.tsx` … Hono アプリ・全ルート
 - `src/layout.tsx` … ダッシュボード / スタディページのシェル(`htmlDoc` ヘルパ)
-- `src/components/filter-bar.tsx` … 業種・トーンのフィルタフォーム
+- `src/components/filter-bar.tsx` … 業種フィルタフォーム
 - `src/components/card.tsx` … グリッド 1 枚(モーダルを開く)
 - `src/components/grid.tsx` … グリッド断片 + 無限スクロール番兵
 - `src/components/modal.tsx` … 詳細モーダル(CSS ラジオでタブ切替)
 - `src/studies/manifest.ts` … 全スタディのメタデータ + filter/paginate/facet ヘルパ
-- `src/studies/<id>/{index.tsx,styles.css}` … 各デザインスタディ本体(自己完結)
+- `src/studies/<id>/index.html` … 各デザインスタディ本体(自己完結した静的 HTML)
+- `src/studies/<id>/thumb.svg` … パレットから自動生成したカード用サムネ
 - `src/public/app.css` … ショールームのシェル CSS(グリッド / モーダル / View Transitions)
 - `.kiro/specs/` … 要件・設計・タスク(SDD)
+
+## デザインスタディ (32)
+
+8 業種 × 4 トーン。各スタディは `design-*` スキルを審美ソースにした自己完結ページ。
+カードのサムネは各ページのパレットから自動生成した SVG。
+
+- **apparel** — FORM(minimal) / ARCH(street) / LUEUR(trend) / FRAY(vintage)
+- **art-gallery** — NORE(bluechip) / HEX(digital) / HALF(emerging) / MASS(institutional)
+- **beauty-salon** — MAISON IVOIRE(ivoire) / MAISON D’OMBRE(noir) / MAISON ROUGE(rouge) / 椿 TSUBAKI(wabi)
+- **fitness-gym** — FORGE STUDIO(reshape) / MIDNIGHT CLUB(salon) / ATELIER FIT(studio) / 蒼 AOI WELLNESS HOUSE(totonoi)
+- **furniture** — BURL(artisan) / VELA(luxury) / HVILE(nordic) / BLOC(urban)
+- **seaside-bookshop** — 冬凪書房(fuyunagi) / 港綴じ(minato) / 珊瑚礁の頁(sangosho) / 汐彩文庫(shiosai)
+- **stationery** — 0.3mm(blueprint) / POCO POCO(character) / BLANK STORE(mono) / 1ページ目(notebook)
+- **vintage-sundries** — 古美術 一徳(kottou) / 土と糸(mingei) / 喫茶 三日月(showa-retro) / 日々雑貨 hibi-zakka(zakka)
+
 
 ## 範囲外
 認証 / ユーザー管理 / DB / クライアント側ビルドパイプライン / 特定ホスティング設定。
