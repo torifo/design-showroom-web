@@ -26,7 +26,7 @@ export function Dashboard({ industries, tones, grid }: DashboardProps) {
         <main class="shell">
           <header class="shell__head">
             <p class="shell__kicker">UI DESIGN STUDIES — 意匠の書庫</p>
-            <h1 class="shell__title">design&shy;showroom</h1>
+            <h1 class="shell__title">design showroom</h1>
             <p class="shell__lead">
               JS ビルドなし。サーバーが返す HTML フラグメントの差し替えだけで、
               <br />
