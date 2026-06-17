@@ -28,6 +28,17 @@ app.get("/vendor/htmx.min.js", async (c) => {
   return c.body(await file.arrayBuffer());
 });
 
+// ---------- 静的: 同梱フォント (woff2) ----------
+app.get("/fonts/:file", async (c) => {
+  const name = c.req.param("file");
+  if (!/^[a-z0-9._-]+\.woff2$/i.test(name)) return c.notFound(); // ホワイトリスト
+  const file = Bun.file(`${import.meta.dir}/public/fonts/${name}`);
+  if (!(await file.exists())) return c.notFound();
+  c.header("Content-Type", "font/woff2");
+  c.header("Cache-Control", "public, max-age=31536000, immutable");
+  return c.body(await file.arrayBuffer());
+});
+
 // ---------- FR-001: ダッシュボード ----------
 app.get("/", (c) => {
   const f = facets();
