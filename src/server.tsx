@@ -9,7 +9,7 @@ import {
   queryStudies,
 } from "./studies/manifest.ts";
 
-const app = new Hono();
+export const app = new Hono();
 
 const STUDIES_DIR = `${import.meta.dir}/studies`;
 

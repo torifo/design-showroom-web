@@ -83,7 +83,7 @@
 
 ### Wave 4 (after Wave 3)
 
-- [ ] **Task 4.1**: 基盤 end-to-end 統合テスト
+- [x] **Task 4.1**: 基盤 end-to-end 統合テスト
   - What: `/`, `/components` (フィルタ/ページ/空状態), `/showroom/:id`, `/studies/:id`,
     `/source` を bun test で網羅
   - Files: `test/routes.test.ts`
@@ -128,5 +128,5 @@ Done when: 各 id が `/studies/:id` で 200、カード/モーダルに表示�
 
 ## Progress
 
-- Total: 22 tasks | Completed: 10 | In Progress: 0
+- Total: 22 tasks | Completed: 11 | In Progress: 1
 - Wave 1: 3 / Wave 2: 3 / Wave 3: 4 / Wave 4: 2 / Wave 5: 8 / Wave 6: 2
