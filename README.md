@@ -96,20 +96,8 @@ PORT=9000 bun run start     # ポート変更
 
 
 ## デプロイ
-GitHub Pages 等の静的ホストでは動かない(`/components` がクエリ駆動で HTML 断片を動的生成するため)。
-Bun プロセスを常駐させる VPS 向け。dialect-pouch と同方式:
-
-- **CI** (`.github/workflows/build-image.yml`): main push で Docker イメージをビルドし GHCR
-  (`ghcr.io/torifo/design-showroom-web`) に push。
-- **VPS** (`docker-compose.prod.yml`): イメージを pull するだけ。`global-proxy-network` 上の
-  共有 nginx-proxy + acme-companion が `VIRTUAL_HOST` で自動ルーティング・自動TLS。
-- 公開ドメインは `.env` の `APP_HOST` 1 つ(HTML ページも HTMX 断片もアセットも同一サーバが返す一体型)。
-
-```sh
-# VPS 設置先で .env を用意 (.env.example 参照) し:
-docker compose -f docker-compose.prod.yml --env-file .env pull
-docker compose -f docker-compose.prod.yml --env-file .env up -d
-```
+GitHub Pages 等の静的ホストでは動かない（`/components` が動的）。Bun を常駐させる VPS 向け。
+手順は [`docs/deploy.md`](docs/deploy.md) を参照。
 
 ## 範囲外
 認証 / ユーザー管理 / DB / クライアント側ビルドパイプライン / 特定ホスティング設定。
