@@ -11,7 +11,9 @@
 # DB は無い。manifest はコード内の静的データなので app コンテナ 1 つだけ。
 # 必要なドメインは 1 つ(APP_HOST)。HTML ページも HTMX 断片もアセットも同一サーバが返す一体型。
 #
-# 設置先(VPS): /home/ubuntu/Web/design-showroom  ※ディレクトリは任意・未決でよい
+# 設置先(VPS): /home/ubuntu/Web/design-showroom
+# 前提: GHCR パッケージ design-showroom-web を public にしておく(VPS は無認証で pull)。
+#       private のままにする場合は VPS で一度 `docker login ghcr.io`(read:packages PAT)が必要。
 # 使い方:
 #   1. VPS の設置先に .env を用意(.env.example を参照):
 #        APP_HOST=design-showroom.example.com   # 公開ドメイン(未決なら決定後に設定)
