@@ -1,0 +1,42 @@
+# design-showroom 本番【VPS】向け compose。
+#
+# 方針: VPS ではビルドしない。GitHub Actions が GHCR に push 済みのイメージを pull する。
+#       VPS の操作は pull && up -d のみ。
+#
+# 前提インフラ(VPS既存): 共有リバースプロキシ
+#   nginxproxy/nginx-proxy + acme-companion が常駐し、外部ネットワーク
+#   `global-proxy-network` 上のコンテナを VIRTUAL_HOST で自動ルーティング・自動TLS する。
+#   → 本アプリは個別 nginx 不要。VIRTUAL_HOST / LETSENCRYPT_HOST を設定するだけ。
+#
+# DB は無い。manifest はコード内の静的データなので app コンテナ 1 つだけ。
+# 必要なドメインは 1 つ(APP_HOST)。HTML ページも HTMX 断片もアセットも同一サーバが返す一体型。
+#
+# 設置先(VPS): /home/ubuntu/Web/design-showroom  ※ディレクトリは任意・未決でよい
+# 使い方:
+#   1. VPS の設置先に .env を用意(.env.example を参照):
+#        APP_HOST=design-showroom.example.com   # 公開ドメイン(未決なら決定後に設定)
+#        IMAGE_TAG=latest                         # 任意。SHA 固定も可
+#   2. デプロイ:
+#        docker compose -f docker-compose.prod.yml --env-file .env pull
+#        docker compose -f docker-compose.prod.yml --env-file .env up -d
+
+services:
+  app:
+    image: ghcr.io/torifo/design-showroom-web:${IMAGE_TAG:-latest}
+    container_name: design_showroom_app_prod
+    restart: unless-stopped
+    environment:
+      # 共有 nginx-proxy / acme-companion 連携(自動ルーティング・自動TLS)
+      VIRTUAL_HOST: ${APP_HOST}
+      VIRTUAL_PORT: "3000"
+      LETSENCRYPT_HOST: ${APP_HOST}
+      LETSENCRYPT_EMAIL: progbot.clover@gmail.com
+      # アプリ runtime
+      PORT: "3000"
+      NODE_ENV: production
+    networks:
+      - global-proxy-network
+
+networks:
+  global-proxy-network:
+    external: true

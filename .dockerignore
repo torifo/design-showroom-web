@@ -1,0 +1,22 @@
+# ビルドコンテキストから除外(イメージを軽く・速く保つ)。
+.dockerignore
+Dockerfile
+
+# git (HEAD/refs だけは残してコミットハッシュ参照を可能に)
+.git
+!.git/HEAD
+!.git/refs
+
+# 依存は deps ステージで bun install するのでコンテキストには不要
+node_modules
+
+# 本番に不要な開発・ドキュメント・デプロイ資材
+/test/
+/scripts/
+/docs/
+/.kiro/
+/.github/
+*.md
+.env
+.env.*
+!.env.example
