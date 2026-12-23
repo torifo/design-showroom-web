@@ -15,6 +15,8 @@
 軽量ショールーム。ブラウザに届くのは**ピュア HTML/CSS と HTMX(同梱)のみ**。
 サーバー側だけ Bun ネイティブの TSX でフラグメントをレンダリングする。
 
+**開く**: https://design-showroom.riumu.net/
+
 ## コア体験
 - **JS ビルドなし**: WebPack/Vite 等のクライアント側パイプラインを排除。素の HTML/CSS + HTMX。
 - **動的フィルタリング**: 業種チェックボックスの変更で `#showroom-grid` だけを差し替え。
