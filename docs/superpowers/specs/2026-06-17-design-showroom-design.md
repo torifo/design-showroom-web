@@ -2,7 +2,7 @@
 
 - **日付**: 2026-06-17
 - **ステータス**: 承認済み (ブレインストーミング完了)
-- **配置**: `~/dev/web/design-showroom`
+- **配置**: `design-showroom`
 
 ## 1. 概要 & コア思想
 
@@ -24,7 +24,7 @@ TSX でフラグメントをレンダリングする。
 | アニメーション | CSS View Transitions API | JS ゼロで遷移補間 |
 | デプロイ | 単一 Bun サーバー | Cloudflare 不使用。ホスティングは後日決定 |
 
-構成は `~/dev/web/chrono-variant` を踏襲する
+構成は `chrono-variant` を踏襲する
 (README + tech-stack バッジ、`.kiro/specs`、`.gitignore`、`src`/`test`)。
 
 ## 3. 画面構成 & ユーザーフロー
