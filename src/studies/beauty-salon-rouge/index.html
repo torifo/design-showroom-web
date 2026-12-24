@@ -6,75 +6,59 @@
   <title>MAISON ROUGE — L'art de se préparer.</title>
   <meta name="description" content="MAISON ROUGE — フランス・オートクチュール系の架空メゾン・ド・ボーテ。フェイシャル、ボディ、結婚式準備までを一つの儀式として整える完全予約制のメゾン。" />
   <meta name="theme-color" content="#6b1f2a" />
+  <link rel="canonical" href="https://design.beauty-salon-rouge.riumu.net/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='13' ry='15.5' fill='%236b1f2a'/%3E%3Cpath d='M16.4 16.8c-1 .5-2.1-.2-2-1.3.1-1.5 1.7-2.3 3.2-1.8 2 .7 2.6 3 1.5 4.8-1.3 2.2-4.4 2.7-6.5 1.2-2.7-2-3-5.7-1-8.2 2.5-3 7.1-3.3 10-.7' fill='none' stroke='%23f1eadd' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MAISON ROUGE — L'art de se préparer." />
+  <meta property="og:description" content="フェイシャル、ボディ、そして結婚式までの数ヶ月を、ひとつの儀式として整える、完全予約制の架空のメゾン。" />
+  <meta property="og:url" content="https://design.beauty-salon-rouge.riumu.net/" />
+  <meta property="og:image" content="https://design.beauty-salon-rouge.riumu.net/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="生成りの地に深い赤の筆記体「L'art de se préparer.」と、ガラスの小瓶に挿した一輪の薔薇" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+JP:wght@400;500;600&family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+JP:wght@400;500&family=Klee+One&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :where(html, body) {
-      line-break: strict;
-      word-break: normal;
-      overflow-wrap: break-word;
-      hanging-punctuation: allow-end;
-    }
-    :where(h1, h2, h3, h4, p, li, dt, dd, figcaption, blockquote, a, span, small, strong, em) {
-      line-break: strict;
-      word-break: auto-phrase;
-      overflow-wrap: break-word;
-    }
-    :where(h1, h2, h3, h4, [class*="display"], [class*="brand"], [class*="eyebrow"], [class*="title"]) {
-      text-wrap: balance;
-    }
-    :where(p, li, dd, figcaption, blockquote) {
-      text-wrap: pretty;
-    }
 
     :root {
       /* Palette — French velvet maison */
       --cream:     #f1eadd;
       --cream-2:   #ebe2cf;
-      --cream-3:   #e4d7bf;
       --velvet:    #6b1f2a;
       --velvet-d:  #5a1a23;
-      --velvet-l:  #7a2632;
       --champagne: #d4c5a9;
-      --gold-old:  #9d7e3c;
-      --gold-soft: #c2a766;
+      --gold-old:  #9d7e3c; /* 細線と点だけ。文字には使わない */
+      --gold-text: #725c2c; /* 老金を同じ色相のまま濃くした文字用 */
       --ink:       #2a1f1d;
       --ink-mute:  #6e5e58;
       --line:      #c8b89c;
       --line-soft: #d8cab0;
+      --focus:     var(--velvet);
 
       /* Typography */
-      --font-display:    'Playfair Display', 'Cormorant Garamond', 'Noto Serif JP', serif;
-      --font-display-it: 'Playfair Display', serif;
-      --font-sub:        'Cormorant Garamond', 'Noto Serif JP', serif;
-      --font-serif-jp:   'Noto Serif JP', serif;
-      --font-hand:       'Klee One', 'Noto Serif JP', serif;
-      --font-body:       'Cormorant Garamond', 'Noto Serif JP', serif;
-      --font-meta:       'Cormorant Garamond', 'Noto Serif JP', serif;
+      --font-display:  'Playfair Display', 'Cormorant Garamond', 'Noto Serif JP', serif;
+      --font-serif-jp: 'Noto Serif JP', serif;
+      --font-hand:     'Klee One', 'Noto Serif JP', serif;
+      --font-body:     'Cormorant Garamond', 'Noto Serif JP', serif;
 
       /* Scale */
-      --fs-hero:   clamp(56px, 9vw, 144px);
-      --fs-h2:     clamp(32px, 4vw, 64px);
-      --fs-h3:     clamp(22px, 2.2vw, 32px);
-      --fs-body:   17px;
-      --fs-cap:    13px;
-      --lh-body:   1.9;
-      --lh-disp:   1.05;
-      --tracking-display: 0.01em;
-      --tracking-eyebrow: 0.32em;
-      --tracking-body:    0.04em;
+      --fs-hero: clamp(56px, 8.5vw, 112px);
+      --fs-h2:   clamp(32px, 4vw, 64px);
+      --fs-text: 16px; /* 本文 */
+      --fs-sub:  15px; /* カード・一覧の説明 */
 
-      /* Layout */
-      --max:    1180px;
-      --pad-x:  clamp(24px, 5vw, 80px);
-      --gap:    clamp(64px, 10vh, 160px);
+      /* Layout — 節の間隔は狭い画面と広い画面の 2 段だけ */
+      --max:     1180px;
+      --pad-x:   clamp(24px, 5vw, 80px);
+      --bar:     64px;
+      --section: 80px;
 
       /* Motion */
-      --ease:   cubic-bezier(.22,.61,.36,1);
-      --dur:    .8s;
+      --ease: cubic-bezier(.22,.61,.36,1);
+      --dur:  .8s;
 
       /* Velvet texture — 布の質感を CSS で */
       --noise-cream: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.15  0 0 0 0 0.12  0 0 0 0 0.10  0 0 0 0.06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
@@ -83,7 +67,7 @@
     }
 
     html {
-      scroll-behavior: smooth;
+      scroll-padding-top: var(--bar);
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }
@@ -95,1080 +79,759 @@
       color: var(--ink);
       font-family: var(--font-body);
       font-weight: 400;
-      font-size: var(--fs-body);
-      line-height: var(--lh-body);
-      letter-spacing: var(--tracking-body);
-      overflow-x: hidden;
+      font-size: var(--fs-text);
+      line-height: 1.9;
+      letter-spacing: .04em;
+      line-break: strict;
+      word-break: normal;
+      overflow-wrap: break-word;
+      hanging-punctuation: allow-end;
     }
-    @supports not (background-blend-mode: multiply) {
-      body { background: var(--cream); }
-    }
+    h1, h2, h3 { text-wrap: balance; }
+    p, li, dd, figcaption { text-wrap: pretty; word-break: keep-all; overflow-wrap: anywhere; }   /* 折れるのは句読点と <wbr> の所だけ */
 
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
     button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    ::selection { background: var(--champagne); color: var(--ink); }
 
-    :focus-visible {
-      outline: 2px solid var(--gold-old);
-      outline-offset: 4px;
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+    a:active, button:active { scale: .97; transition-duration: .08s; }
+
+    /* 語のまとまり。見出しはこの切れ目でだけ折れる */
+    .ph { display: inline-block; }
+    /* 本文の中で途中で割らない語。段落の最後の語にも付け、最後の行に 1〜3 文字だけ残さない */
+    .nb { white-space: nowrap; }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    .skip {
+      position: fixed; top: 8px; left: var(--pad-x);
+      z-index: 60;
+      display: grid; align-items: center;
+      min-height: 46px;
+      padding: 0 20px;
+      background: var(--velvet);
+      color: var(--cream);
+      font: 500 14px/1.4 var(--font-serif-jp);
+      translate: 0 -200%;
+    }
+    .skip:focus-visible { translate: none; }
+
+    /* ---------- Buttons — 標準（16px）と小（14px）の 2 つだけ ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap;
+      gap: 2px 12px;
+      min-height: 56px;
+      padding: 8px 26px;
+      border: 1px solid var(--velvet);
+      background: linear-gradient(var(--cream), var(--cream)) 0 100% / 100% 0 no-repeat var(--velvet);
+      color: var(--cream);
+      font: italic 500 16px/1.4 var(--font-display);
+      letter-spacing: .06em;
+      white-space: nowrap;
+      transition: background-size .3s var(--ease), border-color .2s var(--ease), color .2s var(--ease), scale .2s var(--ease);
+    }
+    .btn small {
+      font: 500 14px/1.5 var(--font-serif-jp);
+      letter-spacing: .08em;
+      color: var(--champagne);
+      transition: color .2s var(--ease);
+    }
+    .btn--s { min-height: 46px; padding: 0 9px; font-size: 14px; letter-spacing: .02em; }
+    .btn--quiet {
+      border-color: var(--gold-old);
+      background-image: linear-gradient(var(--cream-2), var(--cream-2));
+      background-color: transparent;
+      color: var(--velvet);
+      font-family: var(--font-serif-jp);
+      font-style: normal;
     }
 
-    [id] { scroll-margin-top: 96px; }
-
-    .num, time, .tabular {
-      font-variant-numeric: tabular-nums;
-    }
-
-    .nowrap { white-space: nowrap; }
-
-    /* ---------- Nav ---------- */
-    nav.top {
+    /* ---------- Bar ---------- */
+    .bar {
       position: fixed; inset: 0 0 auto;
       z-index: 50;
-      display: flex; justify-content: space-between; align-items: center;
-      min-height: 76px;
-      padding: 1rem clamp(20px, 4vw, 64px);
-      background: rgba(241, 234, 221, 0);
+      display: flex; align-items: center; gap: 12px;
+      height: var(--bar);
+      padding: 0 max(var(--pad-x), calc((100% - var(--max)) / 2));
       border-bottom: 1px solid transparent;
-      transition: background .6s var(--ease), border-color .6s var(--ease), backdrop-filter .6s var(--ease);
+      transition: background-color .35s var(--ease), border-color .35s var(--ease);
     }
-    nav.top.is-scrolled {
-      background: rgba(241, 234, 221, .88);
-      backdrop-filter: saturate(140%) blur(12px);
+    .bar.is-scrolled {
+      background-color: rgba(241, 234, 221, .94);
       -webkit-backdrop-filter: saturate(140%) blur(12px);
+      backdrop-filter: saturate(140%) blur(12px);
       border-bottom-color: var(--line-soft);
     }
     .brand {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-weight: 500;
-      font-size: 1.15rem;
-      letter-spacing: .28em;
-      padding-left: .28em;
+      display: grid; align-content: center;
+      min-height: 46px;
+      margin-right: auto;
+      font: italic 500 clamp(13px, 4.1vw, 18px)/1.35 var(--font-display);
+      letter-spacing: .08em;
       color: var(--velvet);
       white-space: nowrap;
+      transition: opacity .2s var(--ease), scale .2s var(--ease);
     }
     .brand small {
-      display: block;
-      font-family: var(--font-meta);
-      font-style: normal;
-      font-size: 9px;
-      letter-spacing: .42em;
-      color: var(--ink-mute);
-      margin-top: 2px;
-      padding-left: .1em;
-    }
-    .nav-links {
-      display: flex; gap: clamp(1.1rem, 2.4vw, 2.4rem);
-      font-family: var(--font-meta);
-      font-size: 11px;
-      letter-spacing: .28em;
-      text-transform: uppercase;
+      font: 400 12px/1.35 var(--font-body);
+      letter-spacing: .12em;
       color: var(--ink-mute);
     }
-    .nav-link {
-      position: relative;
-      padding-bottom: 6px;
-      transition: color .5s var(--ease);
-    }
-    .nav-link::after {
-      content: "";
-      position: absolute; left: 0; bottom: 0;
-      height: 1px;
-      background: var(--gold-old);
-      width: 0;
-      transition: width var(--dur) var(--ease);
-    }
-    .nav-link:hover { color: var(--velvet); }
-    .nav-link:hover::after { width: 100%; }
-    .nav-cta {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: 13px;
-      letter-spacing: .14em;
+    .brand .long { display: none; }
+
+    .menu-btn {
+      display: grid; justify-items: center; align-content: center; gap: 7px;
+      min-width: 56px; min-height: 46px;
+      font: 500 14px/1.2 var(--font-serif-jp);
+      letter-spacing: 0;
       color: var(--velvet);
-      white-space: nowrap;
-      border-bottom: 0.5px solid var(--gold-old);
-      padding-bottom: 2px;
+      transition: scale .2s var(--ease);
     }
-    .nav-toggle { display: none; }
+    .menu-btn svg { width: 32px; height: 9px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.3; }
+    .menu-btn path {
+      transform-box: fill-box; transform-origin: center;
+      transition: translate .3s var(--ease), rotate .3s var(--ease);
+    }
+    /* 開いているあいだ、2 本の線がリボンの結び目のように交わる */
+    .site-nav:has(:popover-open) path:first-child { translate: 0 3.5px; rotate: 13deg; }
+    .site-nav:has(:popover-open) path:last-child { translate: 0 -3.5px; rotate: -13deg; }
+
+    /* メニュー：帯の下から、先の割れた赤いリボンがほどけて垂れる */
+    #site-menu {
+      --focus: var(--champagne);
+      --ribbon-shut: polygon(0 0, 100% 0, 100% 0, 50% 0, 0 0);
+      --ribbon-open: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 26px), 0 100%);
+      position: fixed; inset: auto;
+      top: var(--bar); right: var(--pad-x);
+      margin: 0;
+      width: min(264px, calc(100vw - 2 * var(--pad-x)));
+      max-height: calc(100dvh - var(--bar));
+      overflow-y: auto; overscroll-behavior: contain;
+      padding: 10px 28px 48px;
+      border: 0;
+      list-style: none;
+      color: var(--cream);
+      background:
+        linear-gradient(90deg, rgba(42, 31, 29, .36), rgba(42, 31, 29, 0) 16% 84%, rgba(42, 31, 29, .36)),
+        var(--velvet-fold);
+      opacity: 0;
+      clip-path: var(--ribbon-shut);
+      transition-property: clip-path, opacity, display, overlay;
+      transition-duration: .35s, .15s, .35s, .35s;
+      transition-timing-function: cubic-bezier(.16, 1, .3, 1);
+      transition-behavior: allow-discrete;
+    }
+    #site-menu:popover-open { opacity: 1; clip-path: var(--ribbon-open); }
+    @starting-style {
+      #site-menu:popover-open { opacity: 0; clip-path: var(--ribbon-shut); }
+    }
+    #site-menu::backdrop {
+      background-color: rgba(42, 31, 29, 0);
+      transition: background-color .3s, display .3s, overlay .3s;
+      transition-behavior: allow-discrete;
+    }
+    #site-menu:popover-open::backdrop { background-color: rgba(42, 31, 29, .32); }
+    @starting-style {
+      #site-menu:popover-open::backdrop { background-color: rgba(42, 31, 29, 0); }
+    }
+    #site-menu li + li { border-top: 0.5px solid rgba(212, 197, 169, .4); }
+    #site-menu :focus-visible { outline-offset: -4px; }
+    .nav-link {
+      display: grid; align-content: center;
+      min-height: 64px;
+      font: italic 400 21px/1.3 var(--font-display);
+      letter-spacing: .02em;
+      transition: background-size .35s var(--ease), color .2s var(--ease), translate .3s var(--ease), scale .2s var(--ease);
+    }
+    .nav-link small {
+      font: 500 13px/1.6 var(--font-serif-jp);
+      letter-spacing: .06em;
+      color: var(--champagne);
+    }
 
     /* ---------- Hero ---------- */
     .hero {
-      position: relative;
-      min-height: 100svh;
-      padding: 0 var(--pad-x);
       display: grid;
       grid-template-rows: 1fr auto;
-      overflow: hidden;
+      min-height: 100svh;
+      padding-block: 0;
     }
     .hero-grid {
-      position: relative;
-      max-width: var(--max);
-      width: 100%;
-      margin: 0 auto;
-      padding-top: clamp(120px, 20vh, 200px);
-      padding-bottom: clamp(2rem, 6vh, 4rem);
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: clamp(2rem, 6vw, 5rem);
-      align-items: end;
-    }
-    .hero-text {
-      padding-bottom: 1rem;
-    }
-    .hero-eyebrow {
-      display: inline-flex; align-items: center; gap: .9rem;
-      font-family: var(--font-meta);
-      font-size: 11px;
-      letter-spacing: var(--tracking-eyebrow);
-      text-transform: uppercase;
-      color: var(--gold-old);
-      margin-bottom: clamp(1.6rem, 4vw, 2.6rem);
-    }
-    .hero-eyebrow::before {
-      content: "";
-      width: 36px; height: 0.5px;
-      background: var(--gold-old);
+      gap: 36px;
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: calc(var(--bar) + 20px) 0 40px;
     }
     .hero h1 {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-weight: 400;
-      font-size: var(--fs-hero);
-      line-height: var(--lh-disp);
-      letter-spacing: var(--tracking-display);
+      margin-top: 22px;
+      font: italic 400 var(--fs-hero)/1.05 var(--font-display);
+      letter-spacing: .01em;
       color: var(--velvet);
-      max-width: 11ch;
     }
-    .hero h1 .roman {
-      font-style: normal;
-      font-weight: 500;
-      font-size: 0.7em;
-      letter-spacing: .08em;
+    .roman {
       display: block;
+      margin-top: .55em;
+      font: 500 .62em/1.35 var(--font-serif-jp);
+      letter-spacing: .08em;
       color: var(--ink);
-      margin-top: .2em;
     }
     .hero-jp {
-      font-family: var(--font-serif-jp);
-      font-weight: 500;
-      color: var(--ink);
-      margin-top: clamp(1.6rem, 3vw, 2.4rem);
-      max-width: 32ch;
-      font-size: clamp(13px, 1.05vw, 15px);
-      line-height: 2.05;
-      letter-spacing: .06em;
+      margin-top: 24px;
+      font: 500 var(--fs-sub)/2 var(--font-serif-jp);
+      letter-spacing: .05em;
     }
-    .hero-figure {
+
+    /* 写真。下を暗くして、重ねた言葉を読めるようにする */
+    .photo {
       position: relative;
-      aspect-ratio: 3 / 4;
-      overflow: hidden;
-      border-radius: 0;
-      box-shadow: 0 20px 60px -30px rgba(42, 31, 29, .35);
+      aspect-ratio: 4 / 5;
+      max-height: max(68svh, 320px);
+      width: 100%;
+      background: var(--velvet-fold); /* 写真が届くまで、布の地を見せておく */
     }
-    .hero-figure::before {
+    .photo img { width: 100%; height: 100%; object-fit: cover; }
+    .photo::after {
       content: "";
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(107,31,42,.05) 0%, rgba(42,31,29,.18) 100%);
-      z-index: 2;
+      background: linear-gradient(180deg, rgba(107, 31, 42, .04), rgba(42, 31, 29, .06) 56%, rgba(42, 31, 29, .62) 86%, rgba(42, 31, 29, .7));
       pointer-events: none;
     }
-    .hero-figure img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      filter: saturate(.78) brightness(.92) contrast(1.04);
-    }
-    .hero-figure figcaption {
-      position: absolute;
-      left: 1.2rem; bottom: 1.2rem;
-      z-index: 3;
-      font-family: var(--font-hand);
-      font-size: 12px;
-      letter-spacing: .08em;
+    .photo figcaption {
+      position: absolute; inset: auto 20px 14px;
+      z-index: 1;
+      font: 400 13px/1.7 var(--font-hand);
+      letter-spacing: .06em;
       color: var(--cream);
-      text-shadow: 0 1px 4px rgba(0,0,0,.35);
-      max-width: 22ch;
     }
+    .hero-figure { order: -1; box-shadow: 0 20px 60px -30px rgba(42, 31, 29, .35); }
+    .hero-figure img { filter: saturate(.78) brightness(.92) contrast(1.04); }
+    .maison-figure img { filter: saturate(.64) hue-rotate(-8deg) brightness(.98); } /* 布の赤を --velvet に寄せる */
+
     .hero-foot {
-      max-width: var(--max);
+      display: grid; gap: 22px;
       width: 100%;
+      max-width: var(--max);
       margin: 0 auto;
-      display: flex; justify-content: space-between; align-items: end;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-      padding-top: clamp(2rem, 5vh, 3.5rem);
-      padding-bottom: clamp(1.2rem, 3vh, 2rem);
+      padding: 28px 0 0;
       border-top: 0.5px solid var(--line);
     }
-    .hero-foot dl {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(1.4rem, 3vw, 3rem);
-      flex: 1 1 auto;
-      max-width: 640px;
-    }
-    .hero-foot dt {
-      font-family: var(--font-meta);
-      font-size: 10px;
-      letter-spacing: .26em;
+    .hero-foot dl { display: grid; gap: 8px; }
+    .hero-foot dl > div { display: grid; grid-template-columns: 158px 1fr; align-items: baseline; }
+    .hero-foot dt, .hero-mark {
+      font-size: 12px;
+      letter-spacing: .18em;
       text-transform: uppercase;
       color: var(--ink-mute);
-      margin-bottom: .4rem;
     }
     .hero-foot dd {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: clamp(1rem, 1.3vw, 1.2rem);
+      font: italic 400 17px/1.6 var(--font-display);
       letter-spacing: .02em;
-      color: var(--ink);
     }
-    .hero-foot dd.jp {
-      font-family: var(--font-serif-jp);
-      font-style: normal;
-      font-weight: 500;
-      font-size: clamp(13px, 1vw, 14px);
-      letter-spacing: .08em;
-    }
-    .hero-mark {
-      font-family: var(--font-meta);
-      font-size: 10px;
-      letter-spacing: .26em;
-      text-transform: uppercase;
-      color: var(--ink-mute);
-      display: inline-flex; align-items: center; gap: .55rem;
-      white-space: nowrap;
-    }
-    .hero-mark .dot { width: 5px; height: 5px; background: var(--velvet); border-radius: 50%; }
+    .hero-foot dd.jp { font: 500 15px/1.7 var(--font-serif-jp); letter-spacing: .06em; }
+    .hero-mark { display: inline-flex; align-items: center; gap: 9px; }
+    .hero-mark::before { content: ""; width: 5px; height: 5px; background: var(--velvet); border-radius: 50%; }
 
     /* ---------- Section primitives ---------- */
-    section { padding: var(--gap) var(--pad-x); }
+    section { padding: var(--section) var(--pad-x); }
     .container { max-width: var(--max); margin: 0 auto; }
 
     .eyebrow {
-      display: inline-flex; align-items: center; gap: .85rem;
-      font-family: var(--font-meta);
-      font-size: 11px;
-      letter-spacing: var(--tracking-eyebrow);
+      display: flex; align-items: center; gap: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      letter-spacing: .22em;
       text-transform: uppercase;
-      color: var(--gold-old);
+      color: var(--gold-text);
       white-space: nowrap;
     }
-    .eyebrow::before {
-      content: "";
-      width: 26px; height: 0.5px;
-      background: var(--gold-old);
-    }
-    .section-head {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(2rem, 6vw, 5rem);
-      align-items: end;
-      margin-bottom: clamp(2.8rem, 6vw, 5rem);
-    }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold-old); }
+
+    .section-head { display: grid; gap: 22px; margin-bottom: 44px; }
     .display-h {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-weight: 400;
-      font-size: var(--fs-h2);
-      letter-spacing: var(--tracking-display);
-      line-height: 1.08;
+      margin-top: 18px;
+      font: italic 400 var(--fs-h2)/1.12 var(--font-display);
+      letter-spacing: .01em;
       color: var(--velvet);
-      margin-top: 1.4rem;
     }
-    .display-h .roman {
-      font-style: normal;
-      font-weight: 500;
-      font-size: 0.62em;
-      letter-spacing: .1em;
-      display: block;
-      color: var(--ink);
-      margin-top: .35em;
-    }
-    .lede {
-      font-family: var(--font-serif-jp);
-      font-weight: 400;
-      color: var(--ink);
-      font-size: 15px;
-      line-height: 2.1;
-      letter-spacing: .06em;
-      max-width: 38ch;
-      justify-self: end;
+    .lede, .mariage-intro, .philosophy-body, .maison-body, .reservation-text p {
+      font: 400 var(--fs-text)/2.05 var(--font-serif-jp);
+      letter-spacing: .05em;
     }
 
     /* ---------- Velvet section base ---------- */
-    .section--velvet {
+    .section--velvet, footer {
+      --focus: var(--champagne);
       position: relative;
+      isolation: isolate;
       background: var(--velvet-fold);
       color: var(--cream);
-      isolation: isolate;
     }
-    .section--velvet::before {
+    .section--velvet::before, footer::before {
       content: "";
       position: absolute; inset: 0;
+      z-index: -1;
       background-image: var(--noise-velvet);
       mix-blend-mode: overlay;
       opacity: .55;
       pointer-events: none;
-      z-index: 0;
     }
     @supports not (mix-blend-mode: overlay) {
-      .section--velvet::before { opacity: .22; mix-blend-mode: normal; }
+      .section--velvet::before, footer::before { opacity: .22; mix-blend-mode: normal; }
     }
-    .section--velvet > * { position: relative; z-index: 1; }
-    .section--velvet .eyebrow { color: var(--champagne); }
+    .section--velvet .eyebrow, .section--velvet .roman { color: var(--champagne); }
     .section--velvet .eyebrow::before { background: var(--champagne); }
     .section--velvet .display-h { color: var(--cream); }
-    .section--velvet .display-h .roman { color: var(--champagne); }
-    .section--velvet .lede { color: var(--cream); opacity: .88; }
 
     /* ---------- Philosophy ---------- */
-    .philosophy {
-      padding-top: clamp(96px, 14vh, 200px);
-      padding-bottom: clamp(64px, 10vh, 140px);
-    }
-    .philosophy-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: clamp(2rem, 6vw, 5rem);
-      align-items: start;
-    }
+    .philosophy-grid { display: grid; gap: 36px; }
     .philosophy-mark {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-weight: 400;
-      font-size: clamp(28px, 3vw, 44px);
-      line-height: 1.3;
-      color: var(--velvet);
+      font: italic 400 clamp(28px, 3vw, 44px)/1.3 var(--font-display);
       letter-spacing: .01em;
+      color: var(--velvet);
     }
     .philosophy-mark::after {
       content: "";
       display: block;
-      width: 56px; height: 0.5px;
+      width: 56px; height: 1px;
+      margin-top: 26px;
       background: var(--gold-old);
-      margin-top: 1.8rem;
     }
-    .philosophy-body {
-      font-family: var(--font-serif-jp);
-      font-weight: 400;
-      font-size: 16px;
-      line-height: 2.15;
-      letter-spacing: .055em;
-      color: var(--ink);
-      max-width: 52ch;
-    }
-    .philosophy-body p + p { margin-top: 1.6rem; }
-    .philosophy-body em {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-weight: 500;
-      color: var(--velvet);
-      letter-spacing: .02em;
-    }
+    .philosophy-body { max-width: 34em; }
+    .philosophy-body p + p { margin-top: 26px; }
+    .philosophy-body em { font-style: normal; font-weight: 500; color: var(--velvet); }
 
-    /* ---------- Le Soin / Le Corps (services) ---------- */
-    .soins {
+    /* ---------- Le Soin ---------- */
+    .soins, .maison {
       background: var(--cream-2);
-      border-top: 0.5px solid var(--line-soft);
-      border-bottom: 0.5px solid var(--line-soft);
+      border-block: 0.5px solid var(--line-soft);
     }
-    .soins-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(1.6rem, 3vw, 2.4rem);
-    }
+    .soins-list { display: grid; gap: 24px; }
     .soin {
-      position: relative;
-      padding: clamp(1.6rem, 3vw, 2.4rem);
+      padding: 26px 24px;
       background: var(--cream);
       background-image: var(--noise-cream);
       background-blend-mode: multiply;
-      border: 0.5px solid var(--line-soft);
-      transition: border-color .6s var(--ease), transform .6s var(--ease);
-    }
-    .soin:hover {
-      border-color: var(--gold-old);
+      border: 0.5px solid var(--line);
     }
     .soin-num {
-      font-family: var(--font-meta);
-      font-style: italic;
-      font-size: 11px;
-      letter-spacing: .26em;
-      color: var(--gold-old);
-      margin-bottom: 1.2rem;
       display: block;
-    }
-    .soin h3 {
-      font-family: var(--font-display);
+      margin-bottom: 14px;
       font-style: italic;
-      font-weight: 500;
-      font-size: clamp(22px, 2vw, 30px);
-      line-height: 1.2;
-      letter-spacing: .015em;
-      color: var(--velvet);
-      margin-bottom: .35rem;
-    }
-    .soin h3 small {
-      display: block;
-      font-family: var(--font-serif-jp);
-      font-style: normal;
-      font-weight: 500;
-      font-size: 13px;
-      letter-spacing: .14em;
-      color: var(--ink);
-      margin-top: .5rem;
-    }
-    .soin p {
-      font-family: var(--font-serif-jp);
       font-size: 14px;
-      line-height: 2;
-      letter-spacing: .05em;
-      color: var(--ink-mute);
-      margin-top: 1.2rem;
+      letter-spacing: .2em;
+      color: var(--gold-text);
     }
-    .soin-meta {
-      display: flex; gap: 1.4rem;
-      margin-top: 1.4rem;
-      padding-top: 1.2rem;
-      border-top: 0.5px dashed var(--line);
-      font-family: var(--font-meta);
-      font-size: 12px;
-      letter-spacing: .12em;
-      color: var(--ink);
-    }
-    .soin-meta span { white-space: nowrap; }
-    .soin-meta span.price {
-      margin-left: auto;
-      font-style: italic;
-      color: var(--velvet);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Le Corps — velvet section */
-    .corps-list {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: clamp(1.6rem, 3vw, 2.4rem);
-    }
-    .corps {
-      position: relative;
-      padding: clamp(1.4rem, 2.4vw, 2rem) 0;
-      border-top: 0.5px solid rgba(212, 197, 169, .35);
-    }
-    .corps:first-child { border-top: 0; }
-    .corps-num {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: 13px;
-      letter-spacing: .12em;
-      color: var(--champagne);
-      margin-bottom: 1rem;
-    }
-    .corps h3 {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-weight: 500;
-      font-size: clamp(20px, 1.8vw, 26px);
+    .soin h3, .corps h3 {
+      font: italic 500 clamp(23px, 2vw, 30px)/1.25 var(--font-display);
       letter-spacing: .015em;
-      color: var(--cream);
-      margin-bottom: .4rem;
+      color: var(--velvet);
     }
-    .corps h3 small {
+    .soin h3 small, .corps h3 small {
       display: block;
-      font-family: var(--font-serif-jp);
-      font-style: normal;
-      font-weight: 500;
-      font-size: 12px;
-      letter-spacing: .16em;
-      color: var(--champagne);
-      margin-top: .5rem;
-    }
-    .corps p {
-      font-family: var(--font-serif-jp);
-      font-size: 13px;
-      line-height: 2;
-      letter-spacing: .05em;
-      color: var(--cream);
-      opacity: .85;
-      margin-top: 1rem;
-      max-width: 32ch;
-    }
-    .corps-meta {
-      margin-top: 1.2rem;
-      font-family: var(--font-meta);
-      font-style: italic;
-      font-size: 12px;
+      margin-top: 8px;
+      font: 500 14px/1.6 var(--font-serif-jp);
       letter-spacing: .1em;
+      color: var(--ink);
+    }
+    .soin p, .corps p, .stage p, .stage li, .note dd {
+      font: 400 var(--fs-sub)/2 var(--font-serif-jp);
+      letter-spacing: .04em;
+    }
+    .soin p { margin-top: 14px; color: var(--ink-mute); }
+    .soin-meta {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 0.5px dashed var(--line);
+      font-size: 16px;
+      font-variant-numeric: lining-nums tabular-nums;
+      letter-spacing: .06em;
+    }
+    .soin-meta .price { font-size: 19px; font-style: italic; color: var(--velvet); }
+
+    /* ---------- Le Corps — velvet section ---------- */
+    .corps-list { display: grid; }
+    .corps { padding: 28px 0; border-top: 0.5px solid rgba(212, 197, 169, .4); }
+    .corps:last-child { padding-bottom: 0; }
+    .corps-num {
+      margin-bottom: 12px;
+      font: italic 400 14px/1.6 var(--font-display);
+      letter-spacing: .12em;
       color: var(--champagne);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
+    }
+    .corps h3 { color: var(--cream); }
+    .corps h3 small { color: var(--champagne); }
+    .corps p { margin-top: 12px; }
+    .corps-meta {
+      margin-top: 14px;
+      font-size: 17px;
+      font-style: italic;
+      font-variant-numeric: lining-nums tabular-nums;
+      letter-spacing: .06em;
+      color: var(--champagne);
     }
 
-    /* ---------- Le Mariage (timeline) ---------- */
-    .mariage {
-      padding-top: clamp(96px, 14vh, 200px);
-      padding-bottom: clamp(96px, 14vh, 200px);
-    }
-    .mariage-intro {
-      max-width: 48ch;
-      font-family: var(--font-serif-jp);
-      font-size: 15px;
-      line-height: 2.15;
-      letter-spacing: .055em;
-      color: var(--ink);
-      margin-bottom: clamp(3rem, 7vw, 5rem);
-    }
-    .timeline {
-      position: relative;
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: clamp(2rem, 5vw, 4rem);
-      padding-top: 1rem;
-    }
-    .timeline-rail {
-      position: relative;
-      padding-top: 1rem;
-    }
-    .timeline-rail::before {
+    /* ---------- Le Mariage — timeline ---------- */
+    .mariage-intro { max-width: 34em; margin-bottom: 56px; }
+    .timeline { position: relative; display: grid; gap: 52px; list-style: none; }
+    .timeline::before {
       content: "";
-      position: absolute;
-      left: 11px; top: 0; bottom: 0;
-      width: 0.5px;
-      background: linear-gradient(180deg, var(--gold-old) 0%, var(--line) 100%);
+      position: absolute; left: 3px; top: 16px; bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, var(--gold-old), var(--line) 70%, transparent);
     }
-    .timeline-mark {
-      display: block;
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: 22px;
-      color: var(--velvet);
-      letter-spacing: .02em;
-      margin-bottom: 1rem;
-    }
-    .timeline-list {
-      display: grid;
-      gap: clamp(2.6rem, 5vw, 4rem);
-      list-style: none;
-    }
-    .stage {
-      position: relative;
-      display: grid;
-      grid-template-columns: 160px 1fr;
-      gap: clamp(1.2rem, 3vw, 2.4rem);
-      padding-left: 2.4rem;
-    }
+    .stage { position: relative; display: grid; gap: 14px; padding-left: 28px; }
     .stage::before {
       content: "";
-      position: absolute;
-      left: 0; top: .65rem;
-      width: 22px; height: 0.5px;
-      background: var(--gold-old);
-    }
-    .stage::after {
-      content: "";
-      position: absolute;
-      left: 18px; top: calc(.65rem - 3.5px);
+      position: absolute; left: 0; top: 14px;
       width: 7px; height: 7px;
+      border: 1px solid var(--gold-old);
       border-radius: 50%;
       background: var(--cream);
-      border: 0.5px solid var(--gold-old);
     }
     .stage-time {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-weight: 500;
-      font-size: clamp(22px, 2.6vw, 32px);
-      line-height: 1.1;
+      font: italic 500 clamp(26px, 2.6vw, 32px)/1.2 var(--font-display);
       letter-spacing: .015em;
       color: var(--velvet);
-      font-variant-numeric: tabular-nums;
     }
     .stage-time small {
       display: block;
-      font-family: var(--font-serif-jp);
-      font-style: normal;
-      font-weight: 500;
-      font-size: 12px;
-      letter-spacing: .16em;
+      margin-top: 4px;
+      font: 500 14px/1.6 var(--font-serif-jp);
+      letter-spacing: .12em;
       color: var(--ink-mute);
-      margin-top: .5rem;
     }
     .stage h3 {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-weight: 500;
-      font-size: clamp(18px, 1.6vw, 22px);
+      display: flex; flex-wrap: wrap; align-items: baseline;
+      gap: 2px 14px;
+      margin-bottom: 6px;
+      font: italic 500 20px/1.4 var(--font-display);
       letter-spacing: .015em;
-      color: var(--ink);
-      margin-bottom: .4rem;
     }
-    .stage h3 .jp {
-      font-family: var(--font-serif-jp);
-      font-style: normal;
-      font-weight: 500;
-      font-size: 13px;
-      letter-spacing: .14em;
-      color: var(--velvet);
-      margin-left: .8rem;
-    }
-    .stage p {
-      font-family: var(--font-serif-jp);
-      font-size: 14px;
-      line-height: 2.05;
-      letter-spacing: .05em;
+    .stage h3 .jp { font: 500 15px/1.6 var(--font-serif-jp); letter-spacing: .1em; color: var(--velvet); }
+    .stage p { max-width: 34em; color: var(--ink-mute); }
+    .stage ul { display: grid; gap: 4px; margin-top: 14px; list-style: none; }
+    .stage li { position: relative; padding-left: 1.5em; }
+    .stage li::before { content: "—"; position: absolute; left: 0; color: var(--gold-old); }
+    .stage .stage-quote {
+      margin-top: 22px;
+      font: 400 var(--fs-sub)/1.95 var(--font-hand);
       color: var(--ink-mute);
-      max-width: 46ch;
     }
-    .stage ul {
-      list-style: none;
-      margin-top: 1rem;
-      display: grid;
-      gap: .55rem;
-    }
-    .stage ul li {
-      position: relative;
-      padding-left: 1.2rem;
-      font-family: var(--font-serif-jp);
-      font-size: 13px;
-      letter-spacing: .06em;
-      color: var(--ink);
-    }
-    .stage ul li::before {
-      content: "—";
-      position: absolute;
-      left: 0;
-      color: var(--gold-old);
-    }
-    .stage-quote {
-      grid-column: 1 / -1;
-      margin-top: 1.2rem;
-      padding-left: 1rem;
-      border-left: 0.5px solid var(--gold-old);
-      font-family: var(--font-hand);
-      font-size: 13px;
-      letter-spacing: .04em;
-      color: var(--ink-mute);
-      max-width: 56ch;
-      line-height: 1.95;
+    .stage-quote::before {
+      content: "";
+      display: block;
+      width: 28px; height: 1px;
+      margin-bottom: 14px;
+      background: var(--gold-old);
     }
 
     /* ---------- La Maison (editorial) ---------- */
-    .maison {
-      background: var(--cream-2);
-      border-top: 0.5px solid var(--line-soft);
-      border-bottom: 0.5px solid var(--line-soft);
-    }
-    .maison-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(2rem, 6vw, 5rem);
-      align-items: start;
-    }
-    .maison-figure {
-      aspect-ratio: 4 / 5;
-      overflow: hidden;
-      position: relative;
-    }
-    .maison-figure::after {
-      content: "";
-      position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(107,31,42,.04), rgba(42,31,29,.14));
-      pointer-events: none;
-    }
-    .maison-figure img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      filter: saturate(.8) contrast(1.02) brightness(.94);
-    }
-    .maison-figure figcaption {
-      position: absolute;
-      left: 1.2rem; bottom: 1.2rem;
-      z-index: 2;
-      font-family: var(--font-hand);
-      font-size: 12px;
-      letter-spacing: .08em;
-      color: var(--cream);
-      text-shadow: 0 1px 4px rgba(0,0,0,.35);
-      max-width: 22ch;
-    }
-    .maison-text {
-      padding-top: 1rem;
-    }
+    .maison-grid { display: grid; gap: 36px; }
     .maison-lede {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: clamp(22px, 2.2vw, 32px);
-      line-height: 1.4;
-      letter-spacing: .015em;
-      color: var(--velvet);
-      margin-bottom: 1.6rem;
-      max-width: 22ch;
-    }
-    .maison-body {
-      font-family: var(--font-serif-jp);
-      font-size: 15px;
-      line-height: 2.1;
-      letter-spacing: .055em;
-      color: var(--ink);
-      max-width: 42ch;
-    }
-    .maison-body p + p { margin-top: 1.4rem; }
-    .materials {
-      margin-top: 2.4rem;
-      padding-top: 1.8rem;
-      border-top: 0.5px dashed var(--line);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.4rem 2rem;
-    }
-    .material {
-      font-family: var(--font-meta);
-      font-size: 12px;
-      letter-spacing: .14em;
-      color: var(--ink);
-    }
-    .material em {
-      display: block;
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: 16px;
-      letter-spacing: .02em;
-      color: var(--velvet);
-      margin-bottom: .35rem;
-    }
-
-    /* ---------- Notes ---------- */
-    .notes {
-      padding-top: clamp(80px, 12vh, 160px);
-      padding-bottom: clamp(80px, 12vh, 160px);
-    }
-    .notes-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0 clamp(3rem, 6vw, 5rem);
-    }
-    .note {
-      padding: 1.6rem 0;
-      border-top: 0.5px solid var(--line);
-      display: grid;
-      grid-template-columns: 140px 1fr;
-      gap: clamp(1rem, 2.5vw, 2rem);
-      align-items: start;
-    }
-    .note dt {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-weight: 500;
-      font-size: 15px;
+      margin-bottom: 22px;
+      font: 500 clamp(21px, 2.1vw, 27px)/1.75 var(--font-serif-jp);
       letter-spacing: .04em;
       color: var(--velvet);
-      white-space: nowrap;
     }
-    .note dt small {
-      display: block;
-      font-family: var(--font-serif-jp);
-      font-style: normal;
-      font-weight: 500;
-      font-size: 12px;
-      letter-spacing: .16em;
-      color: var(--ink-mute);
-      margin-top: .35rem;
+    .maison-body { max-width: 34em; }
+    .maison-body p + p { margin-top: 22px; }
+    .materials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: 20px 32px;
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 0.5px dashed var(--line);
     }
-    .note dd {
-      font-family: var(--font-serif-jp);
-      font-size: 14px;
-      line-height: 2.05;
-      letter-spacing: .05em;
-      color: var(--ink);
-      max-width: 42ch;
+    .materials dt { font: italic 400 18px/1.5 var(--font-display); letter-spacing: .02em; color: var(--velvet); }
+    .materials dd { margin-top: 2px; font: 400 15px/1.8 var(--font-serif-jp); letter-spacing: .02em; }
+
+    /* ---------- Notes ---------- */
+    .notes-grid { display: grid; }
+    .note { padding: 22px 0; border-top: 0.5px solid var(--line); }
+    .note dt {
+      display: flex; flex-wrap: wrap; align-items: baseline;
+      gap: 0 14px;
+      margin-bottom: 6px;
+      font: italic 500 17px/1.6 var(--font-display);
+      letter-spacing: .02em;
+      color: var(--velvet);
     }
-    .note dd .tabular { color: var(--velvet); }
+    .note dt small { font: 500 14px/1.6 var(--font-serif-jp); letter-spacing: .1em; color: var(--ink-mute); }
+    .note .time { color: var(--velvet); font-variant-numeric: tabular-nums; }
 
     /* ---------- Reservation ---------- */
-    .reservation {
-      padding-top: clamp(96px, 14vh, 200px);
-      padding-bottom: clamp(96px, 14vh, 200px);
-    }
-    .reservation-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(2.5rem, 6vw, 5rem);
-      align-items: end;
-    }
-    .reservation-text .display-h {
-      color: var(--cream);
-    }
-    .reservation-text p {
-      font-family: var(--font-serif-jp);
-      font-size: 15px;
-      line-height: 2.1;
-      letter-spacing: .06em;
-      color: var(--cream);
-      opacity: .88;
-      max-width: 38ch;
-      margin-top: 1.6rem;
-    }
+    .reservation-inner { display: grid; gap: 44px; }
+    .reservation-text p { max-width: 30em; margin-top: 24px; }
     .reservation-text .signature {
-      font-family: var(--font-hand);
-      font-size: 14px;
-      letter-spacing: .06em;
+      margin-top: 32px;
+      font: 400 16px/1.9 var(--font-hand);
       color: var(--champagne);
-      margin-top: 2.4rem;
-      max-width: 36ch;
-      line-height: 1.95;
+    }
+    .signature::before {
+      content: "";
+      display: block;
+      width: 28px; height: 1px;
+      margin-bottom: 14px;
+      background: var(--champagne);
     }
     .reservation-card {
+      --focus: var(--velvet);
+      padding: 28px 23px;
       background: var(--cream);
       background-image: var(--noise-cream);
       background-blend-mode: multiply;
-      color: var(--ink);
-      padding: clamp(2rem, 4vw, 3rem);
       border: 0.5px solid var(--gold-old);
+      color: var(--ink);
     }
     .reservation-card h3 {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-weight: 500;
-      font-size: clamp(20px, 1.8vw, 26px);
+      margin-bottom: 20px;
+      font: italic 500 clamp(22px, 1.9vw, 26px)/1.35 var(--font-display);
       letter-spacing: .02em;
       color: var(--velvet);
-      margin-bottom: 1.6rem;
-    }
-    .reservation-card dl {
-      display: grid;
-      gap: 1rem 1.4rem;
-      grid-template-columns: auto 1fr;
-      font-family: var(--font-serif-jp);
-      font-size: 14px;
-      letter-spacing: .05em;
-      line-height: 1.95;
     }
     .reservation-card dt {
+      margin-top: 16px;
+      font-size: 13px;
+      line-height: 1.6;
+      letter-spacing: .18em;
+      text-transform: uppercase;
       color: var(--ink-mute);
-      font-size: 11px;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-      font-family: var(--font-meta);
-      padding-top: .25rem;
       white-space: nowrap;
     }
-    .reservation-card dd { color: var(--ink); }
-    .reservation-card dd a {
+    .reservation-card dd {
+      font: 400 var(--fs-sub)/1.85 var(--font-serif-jp);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .03em;
+    }
+    /* 押せる高さは 44px。上下の余りは負の余白で消して、行の見た目を変えない */
+    .text-link {
+      display: inline-flex; align-items: center;
+      min-height: 44px;
+      margin-block: -8px;
       color: var(--velvet);
-      border-bottom: 0.5px solid var(--gold-old);
-      padding-bottom: 1px;
-      white-space: nowrap;
-      transition: color .5s var(--ease);
+      transition: scale .2s var(--ease);
     }
-    .reservation-card dd a:hover { color: var(--velvet-l); }
-    .reservation-card .tabular { font-variant-numeric: tabular-nums; letter-spacing: .04em; }
-    .reservation-cta {
-      margin-top: 2.4rem;
-      display: inline-flex; align-items: baseline; gap: .8rem;
-      padding: .9rem 1.6rem;
-      background: var(--velvet);
-      color: var(--cream);
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: 16px;
-      letter-spacing: .08em;
-      border: 0.5px solid var(--velvet);
-      white-space: nowrap;
-      transition: background .55s var(--ease), color .55s var(--ease);
+    .text-link span {
+      padding-bottom: 3px;
+      background:
+        linear-gradient(var(--velvet), var(--velvet)) 0 100% / 0 1px no-repeat,
+        linear-gradient(var(--gold-old), var(--gold-old)) 0 100% / 100% 1px no-repeat;
+      transition: background-size .35s var(--ease);
     }
-    .reservation-cta small {
-      font-family: var(--font-meta);
-      font-style: normal;
-      font-size: 10px;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-      color: var(--champagne);
+    .reservation-cta { width: 100%; margin-top: 30px; }
+
+    /* アドレスを写す。動きの手本：UI Moments「Copy Button」（MIT, © 2026 guanmo-ai） */
+    .copy {
+      --spring: cubic-bezier(.3, 1.45, .5, 1);
+      width: 100%;
+      margin-top: 12px;
+      gap: 9px;
     }
-    .reservation-cta:hover {
-      background: var(--cream);
-      color: var(--velvet);
+    .copy-icon { display: grid; }
+    .copy-icon svg {
+      grid-area: 1 / 1;
+      width: 18px; height: 18px;
+      fill: none; stroke: currentColor; stroke-width: 1.4;
+      stroke-linecap: round; stroke-linejoin: round;
+      transition: scale .35s var(--spring), opacity .2s;
     }
+    .copy-icon .check {
+      stroke-width: 1.8;
+      stroke-dasharray: 16; stroke-dashoffset: 16;
+      transition: stroke-dashoffset .3s cubic-bezier(.16, 1, .3, 1) .1s;
+    }
+    .swap { display: grid; overflow: hidden; }
+    .swap > * { grid-area: 1 / 1; transition: translate .35s var(--spring), opacity .25s; }
+    .swap > :last-child { translate: 0 110%; opacity: 0; }
+    .copy[data-done] { border-color: var(--velvet); }
+    .copy[data-done] .clip { scale: .4; opacity: 0; }
+    .copy[data-done] .check { stroke-dashoffset: 0; }
+    .copy[data-done] .swap > :first-child { translate: 0 -110%; opacity: 0; }
+    .copy[data-done] .swap > :last-child { translate: none; opacity: 1; }
 
     /* ---------- Footer ---------- */
-    footer {
-      background: var(--velvet-d);
-      color: var(--cream);
-      padding: clamp(3.5rem, 8vh, 6rem) var(--pad-x) clamp(2rem, 4vh, 3rem);
-      position: relative;
-      isolation: isolate;
+    footer { padding: 64px var(--pad-x) 32px; background: var(--velvet-d); }
+    .footer-inner { display: grid; gap: 40px; max-width: var(--max); margin: 0 auto; }
+    .footer-brand { font: italic 500 26px/1.4 var(--font-display); letter-spacing: .1em; }
+    .footer-inner p { font: 400 14px/2 var(--font-serif-jp); letter-spacing: .04em; }
+    .footer-inner .footer-tag {
+      margin: 6px 0 18px;
+      font: italic 400 17px/1.6 var(--font-display);
+      color: var(--champagne);
     }
-    footer::before {
-      content: "";
-      position: absolute; inset: 0;
-      background-image: var(--noise-velvet);
-      mix-blend-mode: overlay;
-      opacity: .5;
-      pointer-events: none;
-      z-index: 0;
+    .footer-inner h2 {
+      margin-bottom: 10px;
+      font: 500 13px/1.6 var(--font-body);
+      letter-spacing: .26em;
+      text-transform: uppercase;
+      color: var(--champagne);
     }
-    @supports not (mix-blend-mode: overlay) {
-      footer::before { opacity: .18; mix-blend-mode: normal; }
-    }
-    .footer-inner {
-      position: relative; z-index: 1;
-      max-width: var(--max);
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.2fr 1fr 1fr;
-      gap: clamp(2rem, 5vw, 4rem);
-      align-items: start;
-    }
-    .footer-brand {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-weight: 500;
-      font-size: 1.8rem;
-      letter-spacing: .12em;
-      color: var(--cream);
-      margin-bottom: 1.2rem;
-    }
-    .footer-tag {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-weight: 400;
-      font-size: 1.05rem;
+    .footer-links { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 28px; list-style: none; }
+    .footer-links a {
+      display: grid; align-items: center;
+      min-height: 44px;
+      font: 400 14px/1.6 var(--font-serif-jp);
       letter-spacing: .04em;
-      color: var(--champagne);
-      white-space: nowrap;
+      background: linear-gradient(var(--champagne), var(--champagne)) 0 calc(50% + 1em) / 0 1px no-repeat;
+      transition: background-size .35s var(--ease), color .2s var(--ease), scale .2s var(--ease);
     }
-    .footer-block h4 {
-      font-family: var(--font-meta);
-      font-weight: 500;
-      font-size: 10px;
-      letter-spacing: .32em;
-      text-transform: uppercase;
-      color: var(--champagne);
-      margin-bottom: 1rem;
-    }
-    .footer-block p, .footer-block a {
-      font-family: var(--font-serif-jp);
-      font-weight: 400;
-      font-size: 13px;
-      letter-spacing: .06em;
-      line-height: 2;
-      color: var(--cream);
-      opacity: .82;
-      font-variant-numeric: tabular-nums;
-    }
-    .footer-block a:hover { opacity: 1; color: var(--champagne); }
     .footer-bottom {
-      position: relative; z-index: 1;
+      display: grid; gap: 6px;
       max-width: var(--max);
-      margin: clamp(3rem, 6vh, 4rem) auto 0;
-      padding-top: 1.6rem;
-      border-top: 0.5px solid rgba(212, 197, 169, .25);
-      display: flex; justify-content: space-between;
-      gap: 1rem;
-      font-family: var(--font-meta);
-      font-size: 10px;
-      letter-spacing: .28em;
-      text-transform: uppercase;
+      margin: 44px auto 0;
+      padding-top: 22px;
+      border-top: 0.5px solid rgba(212, 197, 169, .3);
+      font-size: 13px;
+      line-height: 1.7;
+      letter-spacing: .1em;
       color: var(--champagne);
     }
-    .footer-bottom .right { font-style: italic; text-transform: none; letter-spacing: .12em; }
+    .footer-bottom .right { font-style: italic; }
 
-    /* ---------- Reveal animation ---------- */
-    .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 1s var(--ease), transform 1s var(--ease);
-    }
-    .reveal.is-in {
-      opacity: 1;
-      transform: none;
-    }
-
-    /* ---------- Reduced motion ---------- */
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.001s !important;
-        transition-duration: 0.001s !important;
-      }
-      .reveal { opacity: 1; transform: none; }
-      .nav-link::after { width: 100%; }
+    /* ---------- 触れたとき（指で触る端末では、押したあとに残らないよう出さない） ---------- */
+    @media (hover: hover) {
+      .btn:hover { background-size: 100% 100%; color: var(--velvet); }
+      .btn:hover small { color: inherit; }
+      .brand:hover { opacity: .75; }
+      .menu-btn:hover path:first-child { translate: 0 1.5px; }
+      .menu-btn:hover path:last-child { translate: 0 -1.5px; }
+      .nav-link:hover { translate: 6px 0; }
+      .text-link:hover span { background-size: 100% 1px, 100% 1px; }
+      .footer-links a:hover { background-size: 100% 1px; color: var(--champagne); }
     }
 
-    /* ---------- Mobile (≤ 840px) ---------- */
-    @media (max-width: 840px) {
-      :root {
-        --fs-body: 16px;
-      }
-      nav.top { min-height: 64px; padding: .8rem 20px; }
-      .brand { font-size: 1rem; letter-spacing: .22em; }
-      .brand small { font-size: 8px; letter-spacing: .32em; }
-      .nav-links { display: none; }
-      .nav-cta { font-size: 12px; }
+    @media (max-width: 339px) {
+      :root { --pad-x: 16px; }
+      .bar { gap: 8px; }
+    }
 
-      .hero { padding-top: 0; }
+    @media (min-width: 600px) {
+      .brand { letter-spacing: .28em; }
+      .brand .long { display: inline; }
+      .btn--s { padding: 0 18px; letter-spacing: .04em; }
+      .bar { gap: 24px; }
+      .copy, .reservation-cta { width: auto; }
+    }
+
+    /* ---------- 広い画面（841px〜）：2 列に組む ---------- */
+    @media (min-width: 841px) {
+      :root { --bar: 76px; --section: 128px; }
+
       .hero-grid {
-        grid-template-columns: 1fr;
-        padding-top: clamp(110px, 18vh, 160px);
-        gap: 2.4rem;
+        grid-template-columns: 1.15fr 1fr;
+        gap: clamp(2rem, 6vw, 5rem);
+        align-items: end;
+        padding: calc(var(--bar) + 44px) 0 48px;
       }
-      .hero-figure { aspect-ratio: 4 / 5; order: -1; }
-      .hero h1 { max-width: 14ch; }
-      .hero-foot { flex-direction: column; align-items: flex-start; }
-      .hero-foot dl {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-        width: 100%;
-      }
+      .hero-jp { font-size: var(--fs-text); }
+      .hero-figure { order: 0; aspect-ratio: 3 / 4; }
+      .photo { max-height: none; }
+      .hero-foot { display: flex; justify-content: space-between; align-items: end; padding: 32px 0 28px; }
+      .hero-foot dl { grid-template-columns: repeat(3, auto); gap: 48px; }
+      .hero-foot dl > div { display: block; }
 
       .section-head {
-        grid-template-columns: 1fr;
-        gap: 1.4rem;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(2rem, 6vw, 5rem);
+        align-items: end;
+        margin-bottom: 72px;
       }
-      .lede { justify-self: start; max-width: 100%; }
+      .lede { justify-self: end; max-width: 24em; }
 
-      .philosophy-grid { grid-template-columns: 1fr; gap: 2.4rem; }
+      /* 哲学の本文と年表の本文は、同じ縦の線から始まる */
+      .philosophy-grid, .stage { grid-template-columns: 1fr 1.4fr; gap: clamp(2rem, 6vw, 5rem); }
+      .stage { padding-left: 0; }
+      .stage::before { top: 17px; }
+      .stage-time { padding-left: 36px; }
+      .timeline { gap: 64px; }
+      .timeline::before { top: 20px; }
+      .mariage-intro { margin-bottom: 80px; }
 
-      .soins-list { grid-template-columns: 1fr; }
+      .soins-list { grid-template-columns: 1fr 1fr; gap: clamp(1.6rem, 3vw, 2.4rem); }
+      .soin { padding: clamp(1.6rem, 3vw, 2.4rem); }
+      .corps-list { grid-template-columns: repeat(3, 1fr); gap: clamp(1.6rem, 3vw, 2.4rem); }
+      .corps { display: flex; flex-direction: column; padding-bottom: 0; }
+      .corps-meta { margin-top: auto; padding-top: 14px; } /* 時間と料金を 3 つとも同じ高さに */
 
-      .corps-list { grid-template-columns: 1fr; }
-      .corps { padding: 1.4rem 0; border-top: 0.5px solid rgba(212, 197, 169, .35); }
-      .corps:first-child { border-top: 0; }
+      .maison-grid, .reservation-inner { grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); }
+      .notes-grid { grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 6vw, 5rem); }
 
-      /* LE MARIAGE — vertical timeline */
-      .timeline {
-        grid-template-columns: 1fr;
-        gap: 1.6rem;
+      .reservation-inner { align-items: center; }
+      .reservation-card { padding: clamp(2rem, 4vw, 3rem); }
+
+      footer { padding-top: 88px; }
+      .footer-inner { grid-template-columns: 1.2fr 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); }
+      .footer-bottom { display: flex; justify-content: space-between; margin-top: 56px; }
+    }
+
+    /* 帯のリンクと、予約の札の一覧が横に並ぶ幅（1000px〜） */
+    @media (min-width: 1000px) {
+      .menu-btn { display: none; }
+      #site-menu {
+        --focus: var(--velvet);
+        position: static;
+        display: flex; gap: clamp(1.1rem, 2.4vw, 2.4rem);
+        width: auto; max-height: none;
+        overflow: visible;
+        padding: 0;
+        background: none;
+        color: var(--ink-mute);
+        opacity: 1; clip-path: none;
+        transition: none;
       }
-      .timeline-rail { padding-top: 0; }
-      .timeline-rail::before { display: none; }
-      .timeline-mark { font-size: 18px; margin-bottom: .5rem; }
-      .stage {
-        grid-template-columns: 1fr;
-        padding-left: 1.6rem;
-        gap: .8rem;
+      #site-menu li + li { border: 0; }
+      .site-nav { margin-right: auto; }
+      .nav-link {
+        min-height: 46px;
+        font: 400 13px/1.5 var(--font-body);
+        letter-spacing: .18em;
+        text-transform: uppercase;
+        background: linear-gradient(var(--gold-old), var(--gold-old)) 0 calc(50% + 1em) / 0 1px no-repeat;
       }
-      .stage::before { left: 0; top: .9rem; width: 14px; }
-      .stage::after { left: 12px; top: calc(.9rem - 3.5px); }
-      .stage-time { font-size: 22px; }
+      .nav-link small { display: none; }
+      .nav-link:hover { translate: none; color: var(--velvet); background-size: 100% 1px; }
 
-      .maison-grid { grid-template-columns: 1fr; gap: 2rem; }
-      .maison-figure { aspect-ratio: 4 / 5; }
-      .materials { grid-template-columns: 1fr; }
+      .reservation-card dl { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 16px 24px; }
+      .reservation-card dt { margin-top: 0; }
+    }
 
-      .notes-grid { grid-template-columns: 1fr; gap: 0; }
-      .note { grid-template-columns: 110px 1fr; padding: 1.2rem 0; }
+    @media (min-width: 1100px) {
+      .note { display: grid; grid-template-columns: 196px 1fr; gap: 20px; padding: 26px 0; }
+      .note dt { display: block; margin: 0; }
+      .note dt small { display: block; }
+    }
 
-      .reservation-inner { grid-template-columns: 1fr; gap: 2.4rem; }
+    /* ---------- 入りの演出 ---------- */
+    @media screen and (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+      .hero-text, .hero-figure { animation: rise var(--dur) var(--ease) backwards; }
+      .hero-figure { animation-delay: .12s; }
+      .reveal:not(.wait) { transition: opacity var(--dur) var(--ease), translate var(--dur) var(--ease); }
+      .wait { opacity: 0; translate: 0 20px; }
+    }
+    @keyframes rise { from { opacity: 0; translate: 0 20px; } }
 
-      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
-      .footer-brand { font-size: 1.4rem; }
-      .footer-bottom { flex-direction: column; gap: .6rem; }
+    @media (prefers-reduced-motion: reduce) {
+      a:active, button:active { scale: none; }
+      .btn, .nav-link, .footer-links a, .text-link span, .menu-btn path { transition-property: color; }
+      .nav-link { background-size: 100% 1px; }
+      #site-menu, #site-menu:popover-open { clip-path: var(--ribbon-open); }
+      .copy-icon svg, .swap > * { transition-property: opacity; transition-delay: 0s; }
+    }
+    @media (min-width: 1000px) and (prefers-reduced-motion: reduce) {
+      #site-menu { clip-path: none; }
     }
 
     /* ---------- Print friendly ---------- */
     @media print {
       body { background: #fff; color: #000; }
-      nav.top, .reservation-cta { display: none; }
+      .bar, .copy, .reservation-cta { display: none; }
       .section--velvet, footer { background: #fff !important; color: #000 !important; }
       .section--velvet::before, footer::before { display: none; }
     }
@@ -1176,42 +839,46 @@
 </head>
 <body>
 
-<nav class="top" id="top-nav" aria-label="メインナビゲーション">
-  <a href="#" class="brand" aria-label="MAISON ROUGE トップへ">
-    MAISON ROUGE
-    <small>Maison de beauté · Paris &amp; Tokyo</small>
-  </a>
-  <div class="nav-links" role="navigation">
-    <a class="nav-link" href="#le-soin">Le Soin</a>
-    <a class="nav-link" href="#le-corps">Le Corps</a>
-    <a class="nav-link" href="#le-mariage">Le Mariage</a>
-    <a class="nav-link" href="#la-maison">La Maison</a>
-    <a class="nav-link" href="#notes">Notes</a>
-  </div>
-  <a class="nav-cta" href="#reservation">Réservation</a>
-</nav>
+<a class="skip" href="#main">本文へ</a>
+
+<header class="bar" id="bar">
+  <a class="brand" href="#hero">MAISON ROUGE <small><span class="long">Maison de beauté · </span>Paris &amp; Tokyo</small></a>
+  <nav class="site-nav" aria-label="ページ内">
+    <button class="menu-btn" type="button" popovertarget="site-menu" aria-controls="site-menu">
+      <svg viewBox="0 0 32 9" aria-hidden="true"><path d="M0 1h32"/><path d="M0 8h32"/></svg>
+      <span>メニュー</span>
+    </button>
+    <ul id="site-menu" popover="auto">
+      <li><a class="nav-link" href="#le-soin">Le Soin <small>顔の手入れ</small></a></li>
+      <li><a class="nav-link" href="#le-corps">Le Corps <small>身体の<wbr>手入れ</small></a></li>
+      <li><a class="nav-link" href="#le-mariage">Le Mariage <small>結婚式までの、自分の<wbr>季節</small></a></li>
+      <li><a class="nav-link" href="#la-maison">La Maison <small>素材から<wbr>語る<wbr>メゾン</small></a></li>
+      <li><a class="nav-link" href="#notes">Notes <small>メゾンへお越しになる<wbr>前に</small></a></li>
+    </ul>
+  </nav>
+  <a class="btn btn--s" href="#reservation">Réservation</a>
+</header>
+
+<main id="main">
 
 <!-- ========================= HERO ========================= -->
-<header class="hero" id="hero">
+<section class="hero" id="hero">
   <div class="hero-grid">
-    <div class="hero-text reveal">
-      <span class="hero-eyebrow nowrap">Maison de beauté · 2026</span>
+    <div class="hero-text">
+      <span class="eyebrow">Maison de beauté · 2026</span>
       <h1>
-        <em>L'art de<br>se préparer.</em>
-        <span class="roman">自分を整える、<br>その芸術。</span>
+        <em>L'art de<br><span class="ph">se préparer.</span></em>
+        <span class="roman"><span class="ph">自分を整える、</span><span class="ph">その芸術。</span></span>
       </h1>
-      <p class="hero-jp">
-        薔薇水、蜜蝋、ベルベットのドレープ。<br>
-        フェイシャル、ボディ、そして結婚式までの数ヶ月を、<br>
-        ひとつの儀式として整えるパリのメゾン。<br>
-        完全予約制・面談式。
-      </p>
+      <p class="hero-jp">薔薇水、蜜蝋、ベルベットのドレープ。<br><span class="ph">フェイシャル、ボディ、</span><span class="ph">そして結婚式までの数ヶ月を、</span><span class="ph">ひとつの儀式として整える</span><span class="ph">パリのメゾン。</span><br>完全予約制・面談式。</p>
     </div>
-    <figure class="hero-figure reveal">
+    <figure class="photo hero-figure">
       <img
         src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1200&q=80"
-        alt="深紅のベルベットドレープに包まれた一輪の薔薇のスティルライフ"
-        loading="eager" />
+        srcset="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=480&q=80 480w, https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=800&q=80 800w, https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1200&q=80 1200w"
+        sizes="(max-width: 840px) calc(100vw - 48px), (max-width: 1340px) 39vw, 512px"
+        alt="斜めの光が差す壁の前で、ガラスの小瓶に挿した一輪の薄紅の薔薇"
+        fetchpriority="high" />
       <figcaption>une rose, le velours, et le temps.</figcaption>
     </figure>
   </div>
@@ -1219,7 +886,7 @@
     <dl>
       <div>
         <dt>Adresse</dt>
-        <dd class="jp">東京 銀座 七丁目</dd>
+        <dd class="jp">東京・銀座七丁目</dd>
       </div>
       <div>
         <dt>Sur rendez-vous</dt>
@@ -1227,32 +894,22 @@
       </div>
       <div>
         <dt>Depuis</dt>
-        <dd><span class="tabular">MMXXVI</span></dd>
+        <dd>MMXXVI</dd>
       </div>
     </dl>
-    <span class="hero-mark"><span class="dot"></span>Sur invitation · Maison privée</span>
+    <span class="hero-mark">Sur invitation · Maison privée</span>
   </div>
-</header>
+</section>
 
 <!-- ========================= PHILOSOPHY ========================= -->
 <section class="philosophy" id="philosophy" aria-labelledby="philosophy-h">
   <div class="container">
     <div class="philosophy-grid">
-      <p class="philosophy-mark reveal" id="philosophy-h">
-        Le velours <br>
-        prend le temps <br>
-        de se poser.
-      </p>
+      <h2 class="philosophy-mark reveal" id="philosophy-h">Le velours<br>prend le temps<br>de se poser.</h2>
       <div class="philosophy-body reveal">
-        <p>
-          メゾン・ルージュは、フェイシャル、ボディ、そして結婚式までの花嫁準備を、ひとつの<em>儀式</em>として並べ直すために生まれた、パリ・東京のメゾン・ド・ボーテです。割引も、煽る言葉も、ビフォーアフターの並列も持ちません。
-        </p>
-        <p>
-          肌は紙のように扱えば紙のように疲れ、ベルベットのように扱えば<em>ベルベットのように深まり</em>ます。私たちが整えるのは数値ではなく、あなたが鏡の前で自分を見つめ直すときの、その一瞬の角度です。
-        </p>
-        <p>
-          結婚式は通過点であり、終着点ではありません。半年通って、結婚し、その後も季節ごとに帰ってくる。そのような長い関係を、メゾン・ルージュはあなたと結びます。
-        </p>
+        <p><span class="nb">メゾン・<wbr>ルージュ</span>は、<span class="nb">フェイシャル</span>、<span class="nb">ボディ</span>、そして<wbr>結婚式までの<wbr>花嫁準備を、ひとつの<em>儀式</em>として<wbr>並べ<wbr>直すために<wbr>生まれた、パリ・<wbr>東京の<span class="nb">メゾン・<wbr>ド・<wbr>ボーテ</span>です。割引も、煽る<wbr>言葉も、<span class="nb">ビフォーアフター</span>の<wbr>並列も<span class="nb">持ちません。</span></p>
+        <p>肌は<wbr>紙のように<wbr>扱えば<wbr>紙のように<wbr>疲れ、<span class="nb">ベルベット</span>のように<wbr>扱えば<em><span class="nb">ベルベット</span>のように<wbr>深まります</em>。私たちが<wbr>整えるのは<wbr>数値ではなく、あなたが<wbr>鏡の<wbr>前で<wbr>自分を<wbr>見つめ<wbr>直すときの、その<span class="nb">一瞬の<wbr>角度です。</span></p>
+        <p>結婚式は<wbr>通過点であり、終着点では<span class="nb">ありません。</span>半年通って、結婚し、その後も<wbr>季節ごとに<wbr>帰ってくる。そのような<wbr>長い<wbr>関係を、<span class="nb">メゾン・<wbr>ルージュ</span>は<span class="nb">あなたと<wbr>結びます。</span></p>
       </div>
     </div>
   </div>
@@ -1269,20 +926,13 @@
           <span class="roman">顔の手入れ</span>
         </h2>
       </div>
-      <p class="lede">
-        薔薇水で清め、蜜蝋で柔らげ、ベルベットの布で整える。フェイシャルは肌の状態の数値化ではなく、季節と気分と肌の声に応答する時間です。
-      </p>
+      <p class="lede">薔薇水で<wbr>清め、蜜蝋で<wbr>柔らげ、<span class="nb">ベルベット</span>の<wbr>布で<wbr>整える。<span class="nb">フェイシャル</span>は<wbr>肌の<wbr>状態の<wbr>数値化ではなく、季節と<wbr>気分と<wbr>肌の<wbr>声に<wbr>応答する<wbr>時間です。</p>
     </div>
     <div class="soins-list">
       <article class="soin reveal">
         <span class="soin-num">— Nº 01</span>
-        <h3>
-          Soin Velours
-          <small>ベルベット・フェイシャル</small>
-        </h3>
-        <p>
-          薔薇水とベルベットの布で、肌の表層に積もった季節の疲れを丁寧に解く、メゾンの基本となる手入れ。
-        </p>
+        <h3>Soin Velours <small>ベルベット・フェイシャル</small></h3>
+        <p>薔薇水と<span class="nb">ベルベット</span>の<wbr>布で、肌の<wbr>表層に<wbr>積もった<wbr>季節の<wbr>疲れを<wbr>丁寧に<wbr>解く、<span class="nb">メゾン</span>の<wbr>基本となる<span class="nb">手入れ。</span></p>
         <div class="soin-meta">
           <span>90 minutes</span>
           <span class="price">¥38,500</span>
@@ -1290,13 +940,8 @@
       </article>
       <article class="soin reveal">
         <span class="soin-num">— Nº 02</span>
-        <h3>
-          Soin Rose
-          <small>薔薇水トリートメント</small>
-        </h3>
-        <p>
-          自社蒸留の薔薇水と冷温の真鍮ローラーで、肌に深く息を吸わせる、季節の変わり目のための手入れ。
-        </p>
+        <h3>Soin Rose <small>薔薇水トリートメント</small></h3>
+        <p>自社蒸留の<wbr>薔薇水と<wbr>冷温の<span class="nb">真鍮ローラー</span>で、肌に<wbr>深く<wbr>息を<wbr>吸わせる、季節の<wbr>変わり目のための<span class="nb">手入れ。</span></p>
         <div class="soin-meta">
           <span>75 minutes</span>
           <span class="price">¥34,100</span>
@@ -1304,13 +949,8 @@
       </article>
       <article class="soin reveal">
         <span class="soin-num">— Nº 03</span>
-        <h3>
-          Soin Champagne
-          <small>光輝の前夜ケア</small>
-        </h3>
-        <p>
-          大切な前夜のための、シャンパンに着想を得た光輝マスク。式・撮影・大切な約束の前日に静かに肌を整える。
-        </p>
+        <h3>Soin Champagne <small>光輝の前夜ケア</small></h3>
+        <p>大切な<wbr>前夜のための、<span class="nb">シャンパン</span>に<wbr>着想を<wbr>得た<span class="nb">光輝マスク。</span><span class="nb">式・<wbr>撮影・</span>大切な<wbr>約束の<wbr>前日に<wbr>静かに<wbr>肌を<span class="nb">整える。</span></p>
         <div class="soin-meta">
           <span>60 minutes</span>
           <span class="price">¥42,900</span>
@@ -1318,13 +958,8 @@
       </article>
       <article class="soin reveal">
         <span class="soin-num">— Nº 04</span>
-        <h3>
-          Soin Cire d'Abeille
-          <small>蜜蝋・温パックの儀</small>
-        </h3>
-        <p>
-          冬季のための温かな蜜蝋パック。乾きの底から肌の温度を回復させ、首筋までを柔らかに包む。
-        </p>
+        <h3>Soin Cire d'Abeille <small>蜜蝋・温パックの儀</small></h3>
+        <p>冬季のための<wbr>温かな<wbr>蜜蝋<span class="nb">パック。</span>乾きの<wbr>底から<wbr>肌の<wbr>温度を<wbr>回復させ、首筋までを<span class="nb">柔らかに<wbr>包む。</span></p>
         <div class="soin-meta">
           <span>105 minutes</span>
           <span class="price">¥45,100</span>
@@ -1345,42 +980,25 @@
           <span class="roman">身体の手入れ</span>
         </h2>
       </div>
-      <p class="lede">
-        身体は装うためにあるのではなく、自分が一日を過ごすための器です。ボディ・ケアは輪郭の引き締めではなく、姿勢と呼吸を取り戻すための、長い時間です。
-      </p>
+      <p class="lede">身体は<wbr>装うためにあるのではなく、自分が<wbr>一日を<wbr>過ごすための<wbr>器です。<span class="nb">ボディ・<wbr>ケア</span>は<wbr>輪郭の<wbr>引き締めではなく、姿勢と<wbr>呼吸を<wbr>取り戻すための、<span class="nb">長い<wbr>時間です。</span></p>
     </div>
     <div class="corps-list">
       <article class="corps reveal">
         <div class="corps-num">— V</div>
-        <h3>
-          Bain de Roses
-          <small>薔薇浴と全身手入れ</small>
-        </h3>
-        <p>
-          薔薇水と精油の温浴に始まり、肩甲骨と腰の二点に時間をかけてほどく、二時間の儀。
-        </p>
+        <h3>Bain de Roses <small>薔薇浴と全身手入れ</small></h3>
+        <p>薔薇水と<wbr>精油の<wbr>温浴に<wbr>始まり、肩甲骨と<wbr>腰の<wbr>二点に<wbr>時間をかけてほどく、<span class="nb">二時間の<wbr>儀。</span></p>
         <div class="corps-meta">120 min · ¥52,800</div>
       </article>
       <article class="corps reveal">
         <div class="corps-num">— VI</div>
-        <h3>
-          Soin du Dos
-          <small>背中と首筋の手入れ</small>
-        </h3>
-        <p>
-          振り返ったときに自分が一番見られている場所。背中から首筋までを蜜蝋とベルベットの布で整える。
-        </p>
+        <h3>Soin du Dos <small>背中と首筋の手入れ</small></h3>
+        <p>振り<wbr>返ったときに<wbr>自分が<wbr>一番見られている<wbr>場所。背中から<wbr>首筋までを<wbr>蜜蝋と<span class="nb">ベルベット</span>の<wbr>布で<span class="nb">整える。</span></p>
         <div class="corps-meta">75 min · ¥36,300</div>
       </article>
       <article class="corps reveal">
         <div class="corps-num">— VII</div>
-        <h3>
-          Décolleté Saison
-          <small>季節のデコルテケア</small>
-        </h3>
-        <p>
-          鎖骨から胸元の薄い皮膚は、顔よりも季節の影響を受けます。季節ごとに薔薇水とオイルを使い分ける。
-        </p>
+        <h3>Décolleté Saison <small>季節のデコルテケア</small></h3>
+        <p>鎖骨から<wbr>胸元の<wbr>薄い<wbr>皮膚は、顔よりも<wbr>季節の<wbr>影響を<wbr>受けます。季節ごとに<wbr>薔薇水と<span class="nb">オイル</span>を<span class="nb">使い分ける。</span></p>
         <div class="corps-meta">60 min · ¥29,700</div>
       </article>
     </div>
@@ -1395,109 +1013,71 @@
         <span class="eyebrow">III &nbsp;·&nbsp; Le Mariage</span>
         <h2 class="display-h" id="le-mariage-h">
           <em>Le Mariage,<br>une saison à soi.</em>
-          <span class="roman">結婚式までの、自分の季節</span>
+          <span class="roman"><span class="ph">結婚式までの、</span><span class="ph">自分の季節</span></span>
         </h2>
       </div>
-      <p class="lede">
-        結婚式に向けた時間は、減量や追い込みではなく、自分のピークを当日に合わせる長い設計です。十二ヶ月前から前日まで、押しつけのない四つの節目で、メゾンと共にゆっくり整えます。
-      </p>
+      <p class="lede">結婚式に<wbr>向けた<wbr>時間は、減量や<wbr>追い込みではなく、自分の<span class="nb">ピーク</span>を<wbr>当日に<wbr>合わせる<wbr>長い<wbr>設計です。十二ヶ月前から<wbr>前日まで、押しつけのない<wbr>四つの<wbr>節目で、<span class="nb">メゾン</span>と共にゆっくり<span class="nb">整えます。</span></p>
     </div>
 
-    <p class="mariage-intro reveal">
-      私たちは「ブライダル特別パック」「先着・限定」「キャンペーン価格」を持ちません。
-      花嫁準備は誰かと比較する競技ではなく、あなたがあなた自身に約束する季節です。
-      下記は標準的な道のりであり、すべては来店時のご相談から設計します。
-    </p>
+    <p class="mariage-intro reveal">私たちは<wbr>「<span class="nb">ブライダル特別パック</span>」「<span class="nb">先着・<wbr>限定</span>」「<span class="nb">キャンペーン価格</span>」を<wbr>持ちません。花嫁準備は<wbr>誰かと<wbr>比較する<span class="nb">競技ではなく、</span>あなたがあなた<wbr>自身に<span class="nb">約束する</span>季節です。下記は<wbr>標準的な<span class="nb">道のり</span>であり、すべては<wbr>来店時の<span class="nb">ご相談から</span><span class="nb">設計します。</span></p>
 
-    <div class="timeline">
-      <div class="timeline-rail reveal" aria-hidden="true">
-        <span class="timeline-mark">— 12 mois</span>
-        <span class="timeline-mark">— 6 mois</span>
-        <span class="timeline-mark">— 3 mois</span>
-        <span class="timeline-mark">— La veille</span>
-      </div>
-      <ol class="timeline-list">
+    <ol class="timeline">
 
-        <li class="stage reveal">
-          <div class="stage-time">
-            12 mois
-            <small>一年前</small>
-          </div>
-          <div>
-            <h3>Commencement<span class="jp">はじまりの面談</span></h3>
-            <p>
-              九十分の面談から始まります。式の予定日、当日のお召し物の方向、過去の肌の波、ご家族の予定。数値ではなく、生活と願いを伺います。施術はまだ提案しません。
-            </p>
-            <ul>
-              <li>面談・カウンセリング 90分</li>
-              <li>季節と肌の波の記録開始</li>
-              <li>四半期ごとの来店設計</li>
-            </ul>
-            <p class="stage-quote">
-              「半年あれば充分だと言われましたが、メゾンでは一年前から伺います。それは肌のためではなく、あなたの季節を一周整えるためです。」
-            </p>
-          </div>
-        </li>
+      <li class="stage reveal">
+        <div class="stage-time">12 mois <small>一年前</small></div>
+        <div>
+          <h3>Commencement <span class="jp">はじまりの面談</span></h3>
+          <p>九十分の<wbr>面談から<wbr>始まります。式の<wbr>予定日、当日のお召し物の<wbr>方向、過去の<wbr>肌の<wbr>波、ご家族の<wbr>予定。数値ではなく、生活と<wbr>願いを<wbr>伺います。施術はまだ<span class="nb">提案しません。</span></p>
+          <ul>
+            <li>面談・<wbr>カウンセリング（90分）</li>
+            <li>季節と肌の波の記録開始</li>
+            <li>四半期ごとの来店設計</li>
+          </ul>
+          <p class="stage-quote">「半年あれば<wbr>充分だと<wbr>言われましたが、<span class="nb">メゾン</span>では<wbr>一年前から<wbr>伺います。それは<wbr>肌のためではなく、あなたの<wbr>季節を<wbr>一周<span class="nb">整えるためです。」</span></p>
+        </div>
+      </li>
 
-        <li class="stage reveal">
-          <div class="stage-time">
-            6 mois
-            <small>半年前</small>
-          </div>
-          <div>
-            <h3>Soin de fond<span class="jp">土台づくり</span></h3>
-            <p>
-              フェイシャルとボディの定期化が始まる時期です。月一の Soin Velours、季節の変わり目の Soin Rose を中心に、肌の土台を静かに作ります。
-            </p>
-            <ul>
-              <li>月一のフェイシャル</li>
-              <li>季節ごとのボディ・ケア</li>
-              <li>家庭での朝夕の手当ての設計</li>
-            </ul>
-          </div>
-        </li>
+      <li class="stage reveal">
+        <div class="stage-time">6 mois <small>半年前</small></div>
+        <div>
+          <h3>Soin de fond <span class="jp">土台づくり</span></h3>
+          <p><span class="nb">フェイシャル</span>と<span class="nb">ボディ</span>の<wbr>定期化が<wbr>始まる<wbr>時期です。月一の Soin&nbsp;Velours、季節の<wbr>変わり目の Soin&nbsp;Rose を<wbr>中心に、肌の<wbr>土台を<span class="nb">静かに<wbr>作ります。</span></p>
+          <ul>
+            <li>月一のフェイシャル</li>
+            <li>季節ごとのボディ・ケア</li>
+            <li>家庭での朝夕の手当ての設計</li>
+          </ul>
+        </div>
+      </li>
 
-        <li class="stage reveal">
-          <div class="stage-time">
-            3 mois
-            <small>三ヶ月前</small>
-          </div>
-          <div>
-            <h3>Affinement<span class="jp">輪郭を整える</span></h3>
-            <p>
-              当日のドレスの肩・背中・デコルテに合わせ、最後の三ヶ月で整える領域を絞ります。減らすのではなく、姿勢と呼吸と肌の透明感を、当日にピークが来るように設計します。
-            </p>
-            <ul>
-              <li>背中・デコルテの集中ケア</li>
-              <li>顔の最終トーン調整</li>
-              <li>当日の所作・呼吸の確認</li>
-            </ul>
-          </div>
-        </li>
+      <li class="stage reveal">
+        <div class="stage-time">3 mois <small>三ヶ月前</small></div>
+        <div>
+          <h3>Affinement <span class="jp">輪郭を整える</span></h3>
+          <p>当日の<span class="nb">ドレス</span>の<wbr>肩・<wbr>背中・<span class="nb">デコルテ</span>に<wbr>合わせ、最後の<span class="nb">三ヶ月</span>で<wbr>整える<wbr>領域を<wbr>絞ります。減らすのではなく、姿勢と<wbr>呼吸と<wbr>肌の<wbr>透明感を、当日に<span class="nb">ピーク</span>が<wbr>来るように<span class="nb">設計します。</span></p>
+          <ul>
+            <li>背中・デコルテの集中ケア</li>
+            <li>顔の最終トーン調整</li>
+            <li>当日の所作・呼吸の確認</li>
+          </ul>
+        </div>
+      </li>
 
-        <li class="stage reveal">
-          <div class="stage-time">
-            La veille
-            <small>前日</small>
-          </div>
-          <div>
-            <h3>Soin Champagne<span class="jp">光輝の前夜</span></h3>
-            <p>
-              前日の夕方、九十分。シャンパンの細かな泡を思わせる光輝マスクで肌を静かに整え、温かな蜜蝋で首筋までを包みます。施術後は一切の予定を入れず、深い眠りに身をゆだねてください。
-            </p>
-            <ul>
-              <li>Soin Champagne 90分</li>
-              <li>翌朝のお仕度の相談</li>
-              <li>お送りの手配</li>
-            </ul>
-            <p class="stage-quote">
-              「明日の朝、鏡の前であなたが微笑むその一瞬のために、今日の夜があります。」
-            </p>
-          </div>
-        </li>
+      <li class="stage reveal">
+        <div class="stage-time">La veille <small>前日</small></div>
+        <div>
+          <h3>Soin Champagne <span class="jp">光輝の前夜</span></h3>
+          <p>前日の<wbr>夕方、六十分。<span class="nb">シャンパン</span>の<wbr>細かな<wbr>泡を<wbr>思わせる<span class="nb">光輝マスク</span>で<wbr>肌を<wbr>静かに<wbr>整え、温かな<wbr>蜜蝋で<wbr>首筋までを<wbr>包みます。施術後は<wbr>一切の<wbr>予定を<wbr>入れず、深い<wbr>眠りに<wbr>身を<span class="nb">ゆだねてください。</span></p>
+          <ul>
+            <li>Soin Champagne（60分）</li>
+            <li>翌朝のお仕度の相談</li>
+            <li>お送りの手配</li>
+          </ul>
+          <p class="stage-quote">「明日の<wbr>朝、鏡の<wbr>前であなたが<wbr>微笑むその<wbr>一瞬のために、今日の<span class="nb">夜があります。」</span></p>
+        </div>
+      </li>
 
-      </ol>
-    </div>
+    </ol>
   </div>
 </section>
 
@@ -1512,36 +1092,30 @@
           <span class="roman">素材から語るメゾン</span>
         </h2>
       </div>
-      <p class="lede">
-        薔薇水、蜜蝋、ベルベットの布、真鍮の道具、シャンパングラス。メゾンの調度は装飾ではなく、施術の意味を支える素材として選ばれています。
-      </p>
+      <p class="lede">薔薇水、蜜蝋、<span class="nb">ベルベット</span>の<wbr>布、真鍮の<wbr>道具、<span class="nb">シャンパングラス</span>。<span class="nb">メゾン</span>の<wbr>調度は<wbr>装飾ではなく、施術の<wbr>意味を<wbr>支える<wbr>素材として<span class="nb">選ばれています。</span></p>
     </div>
 
     <div class="maison-grid">
-      <figure class="maison-figure reveal">
+      <figure class="photo maison-figure reveal">
         <img
-          src="https://images.unsplash.com/photo-1602910344008-22f323cc1817?auto=format&fit=crop&w=1200&q=80"
-          alt="深紅のベルベット生地のひだと蜜蝋ろうそくのある室内のスティルライフ"
-          loading="lazy" />
+          src="https://images.unsplash.com/photo-1518893063132-36e46dbe2428?auto=format&fit=crop&w=1200&q=80"
+          srcset="https://images.unsplash.com/photo-1518893063132-36e46dbe2428?auto=format&fit=crop&w=480&q=80 480w, https://images.unsplash.com/photo-1518893063132-36e46dbe2428?auto=format&fit=crop&w=800&q=80 800w, https://images.unsplash.com/photo-1518893063132-36e46dbe2428?auto=format&fit=crop&w=1200&q=80 1200w"
+          sizes="(max-width: 840px) calc(100vw - 48px), (max-width: 1340px) 42vw, 550px"
+          alt="低い灯りに浮かぶ、深紅のベルベットのひだ"
+          loading="lazy" decoding="async" />
         <figcaption>l'atelier — velours, cire, et lumière basse.</figcaption>
       </figure>
       <div class="maison-text reveal">
-        <p class="maison-lede">
-          <em>― 「メゾン・ルージュは、四つの素材の上に成り立つ家です。」</em>
-        </p>
+        <p class="maison-lede"><span class="ph">―「メゾン・<wbr>ルージュは、</span><span class="ph">四つの<wbr>素材の<wbr>上に</span><span class="ph">成り立つ<wbr>家です。」</span></p>
         <div class="maison-body">
-          <p>
-            施術室には朝の自然光が斜めに入り、夜は蜜蝋ろうそくが灯ります。電気的な強い光を一切持たないのは、肌に当てる前にまず私たち自身が、自然光の階調を見失わないためです。
-          </p>
-          <p>
-            ベルベットのドレープは飾りではなく、施術の終わりにお身体を包む布として使われます。重みのある布で覆われたときの安心は、薔薇水や蜜蝋と同じくらい、メゾンの仕事の一部です。
-          </p>
+          <p>施術室には<wbr>朝の<wbr>自然光が<wbr>斜めに<wbr>入り、夜は<wbr>蜜蝋<span class="nb">ろうそく</span>が<wbr>灯ります。電気的な<wbr>強い<wbr>光を<wbr>一切持たないのは、肌に<wbr>当てる<wbr>前にまず<wbr>私たち<wbr>自身が、自然光の<wbr>階調を<span class="nb">見失わないためです。</span></p>
+          <p>ベルベットの<wbr>ドレープは<wbr>飾りではなく、施術の<wbr>終わりにお身体を<wbr>包む<wbr>布として<wbr>使われます。重みのある<wbr>布で<wbr>覆われたときの<wbr>安心は、薔薇水や<wbr>蜜蝋と<wbr>同じくらい、<span class="nb">メゾン</span>の<span class="nb">仕事の<wbr>一部です。</span></p>
         </div>
         <dl class="materials">
-          <div class="material"><em>L'eau de rose</em>自社蒸留の薔薇水・季節ごとに香りを変える</div>
-          <div class="material"><em>La cire d'abeille</em>蜜蝋・温パックと唇の手入れに用いる</div>
-          <div class="material"><em>Le velours</em>ベルベット・施術後の身体を包む布</div>
-          <div class="material"><em>Le laiton</em>真鍮・冷温のローラーと小皿</div>
+          <div><dt>L'eau de rose</dt><dd><span class="ph">自社蒸留の<wbr>薔薇水・</span><span class="ph">季節ごとに<wbr>香りを<wbr>変える</span></dd></div>
+          <div><dt>La cire d'abeille</dt><dd><span class="ph">蜜蝋・<wbr>温パックと</span><span class="ph">唇の<wbr>手入れに<wbr>用いる</span></dd></div>
+          <div><dt>Le velours</dt><dd><span class="ph">ベルベット・</span><span class="ph">施術後の<wbr>身体を<wbr>包む<wbr>布</span></dd></div>
+          <div><dt>Le laiton</dt><dd>真鍮・冷温のローラーと小皿</dd></div>
         </dl>
       </div>
     </div>
@@ -1556,51 +1130,36 @@
         <span class="eyebrow">V &nbsp;·&nbsp; Notes</span>
         <h2 class="display-h" id="notes-h">
           <em>Quelques notes,<br>avant de venir.</em>
-          <span class="roman">メゾンへお越しになる前に</span>
+          <span class="roman"><span class="ph">メゾンへ</span><span class="ph">お越しになる前に</span></span>
         </h2>
       </div>
-      <p class="lede">
-        メゾンには小さな作法があります。いずれも特別なものではなく、あなたの時間を守るためのものです。
-      </p>
+      <p class="lede">メゾンには<wbr>小さな<wbr>作法があります。いずれも<wbr>特別なものではなく、あなたの<wbr>時間を<wbr>守る<span class="nb">ためのものです。</span></p>
     </div>
 
     <dl class="notes-grid">
       <div class="note reveal">
-        <dt>I — Horaires<small>営業時間</small></dt>
-        <dd>
-          火曜から土曜、<span class="tabular nowrap">10:00 — 20:00</span>。日曜・月曜は休館。
-          祝日は不定休のため、ご予約時にご確認ください。
-        </dd>
+        <dt>I — Horaires <small>営業時間</small></dt>
+        <dd>火曜から<wbr>土曜、<span class="ph time">10:00 — 20:00</span>。<span class="nb">日曜・<wbr>月曜</span>は<wbr>休館。祝日は<wbr>不定休のため、ご予約時に<span class="nb">ご確認ください。</span></dd>
       </div>
       <div class="note reveal">
-        <dt>II — Réservation<small>ご予約</small></dt>
-        <dd>
-          完全予約制。初回は九十分の面談を含むため、お時間に余裕を持ってお越しください。当日のキャンセルは、施術費の半額を頂戴いたします。
-        </dd>
+        <dt>II — Réservation <small>ご予約</small></dt>
+        <dd>完全予約制。初回は<wbr>九十分の<wbr>面談を<wbr>含むため、お時間に<wbr>余裕を<wbr>持ってお越しください。当日の<span class="nb">キャンセル</span>は、施術費の<wbr>半額を<span class="nb">頂戴いたします。</span></dd>
       </div>
       <div class="note reveal">
-        <dt>III — Tenue<small>お召し物</small></dt>
-        <dd>
-          施術衣をご用意しております。香水はお控えいただき、首筋とデコルテに何もつけずにお越しください。
-        </dd>
+        <dt>III — Tenue <small>お召し物</small></dt>
+        <dd>施術衣をご用意しております。香水はお控えいただき、首筋と<span class="nb">デコルテ</span>に<wbr>何もつけずに<span class="nb">お越しください。</span></dd>
       </div>
       <div class="note reveal">
-        <dt>IV — Silence<small>静寂</small></dt>
-        <dd>
-          メゾン内は静寂を保つため、音楽は最小に、会話は控えめにお願いしております。施術中の沈黙は、私たちからの礼節です。
-        </dd>
+        <dt>IV — Silence <small>静寂</small></dt>
+        <dd><span class="nb">メゾン</span>内は<wbr>静寂を<wbr>保つため、音楽は<wbr>最小に、会話は<wbr>控えめにお願いしております。施術中の<wbr>沈黙は、私たちからの<span class="nb">礼節です。</span></dd>
       </div>
       <div class="note reveal">
-        <dt>V — Photos<small>撮影について</small></dt>
-        <dd>
-          メゾン内の撮影はご遠慮ください。写真ではなく、肌と布の感触の記憶を持ち帰っていただきたいためです。
-        </dd>
+        <dt>V — Photos <small>撮影について</small></dt>
+        <dd><span class="nb">メゾン</span>内の<wbr>撮影はご遠慮ください。写真ではなく、肌と<wbr>布の<wbr>感触の<wbr>記憶を<wbr>持ち<wbr>帰って<span class="nb">いただきたいためです。</span></dd>
       </div>
       <div class="note reveal">
-        <dt>VI — Accompagnement<small>お付き添い</small></dt>
-        <dd>
-          施術中のお付き添いは原則お断りしておりますが、面談のみ同席は可能です。事前にお申し付けください。
-        </dd>
+        <dt>VI — Accompagnement <small>お付き添い</small></dt>
+        <dd>施術中のお付き添いは<wbr>原則お断りしておりますが、面談のみ<wbr>同席は<wbr>可能です。事前に<span class="nb">お申し<wbr>付けください。</span></dd>
       </div>
     </dl>
   </div>
@@ -1616,30 +1175,32 @@
           <em>Réservation,<br>sur rendez-vous.</em>
           <span class="roman">ご予約は面談から</span>
         </h2>
-        <p>
-          完全予約制・面談式のメゾンです。はじめてのお客様は、九十分の面談からお迎えいたします。料金や来訪のご相談は、メゾンの番号またはお手紙でお気軽にお問い合わせください。
-        </p>
-        <p class="signature">
-          ― あなたの季節を、メゾンと共に。<br>
-          &nbsp;&nbsp;&nbsp;Maison Rouge.
-        </p>
+        <p>完全予約制・<wbr>面談式の<span class="nb">メゾン</span>です。はじめてのお客様は、<span class="nb">九十分</span>の<wbr>面談からお迎えいたします。料金や<wbr>来訪のご相談は、<span class="nb">メゾン</span>の<wbr>番号またはお手紙でお気軽に<span class="nb">お問い合わせください。</span></p>
+        <p class="signature">あなたの季節を、メゾンと共に。<br>Maison Rouge.</p>
       </div>
 
-      <div class="reservation-card reveal" role="complementary" aria-label="メゾン情報">
+      <div class="reservation-card reveal">
         <h3>Maison Rouge — Ginza</h3>
         <dl>
           <dt>Adresse</dt>
           <dd>東京都中央区銀座七丁目<br>×−×−× メゾン・ルージュ</dd>
           <dt>Téléphone</dt>
-          <dd><a href="tel:+81000000000" class="tabular">+81 (0)3 0000 0000</a></dd>
+          <dd><a class="text-link" href="tel:+81300000000"><span>+81 (0)3 0000 0000</span></a></dd>
           <dt>Lettre</dt>
-          <dd><a href="mailto:bonjour@maison-rouge.example">bonjour@maison-rouge.example</a></dd>
+          <dd>
+            <a class="text-link" href="mailto:bonjour@maison-rouge.example"><span id="lettre">bonjour@<wbr>maison-rouge.example</span></a>
+            <button class="btn btn--s btn--quiet copy" type="button">
+              <span class="copy-icon" aria-hidden="true"><svg class="clip" viewBox="0 0 20 20"><path d="M6.5 6.5h10v10h-10z"/><path d="M13.5 6.5v-3h-10v10h3"/></svg><svg class="check" viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span>
+              <span class="swap"><span>アドレスを写す</span><span aria-hidden="true">写しました</span></span>
+            </button>
+            <span class="sr-only" id="lettre-status" role="status"></span>
+          </dd>
           <dt>Horaires</dt>
-          <dd class="tabular">Mar — Sam &nbsp; 10:00 — 20:00</dd>
+          <dd>Mar — Sam &nbsp; 10:00 — 20:00</dd>
           <dt>Accès</dt>
-          <dd>銀座駅 A2 出口より徒歩 7 分<br>新橋駅 銀座口より徒歩 9 分</dd>
+          <dd>銀座駅A2出口より徒歩7分<br>新橋駅銀座口より徒歩9分</dd>
         </dl>
-        <a class="reservation-cta nowrap" href="mailto:bonjour@maison-rouge.example">
+        <a class="btn reservation-cta" href="mailto:bonjour@maison-rouge.example">
           <span>Demander un rendez-vous</span>
           <small>ご予約のご相談</small>
         </a>
@@ -1648,73 +1209,79 @@
   </div>
 </section>
 
+</main>
+
 <!-- ========================= FOOTER ========================= -->
-<footer aria-label="フッター">
+<footer>
   <div class="footer-inner">
-    <div class="footer-block">
+    <div>
       <div class="footer-brand">Maison Rouge</div>
-      <p class="footer-tag nowrap">L'art de se préparer.</p>
-      <p style="margin-top:1.2rem;">
-        パリと東京のあいだに育つ、架空のメゾン・ド・ボーテ。<br>
-        フェイシャル、ボディ、結婚式までの数ヶ月を、ひとつの儀式として整えます。
-      </p>
+      <p class="footer-tag">L'art de se préparer.</p>
+      <p><span class="ph">パリと東京のあいだに育つ、</span><span class="ph">架空のメゾン・ド・ボーテ。</span><br>フェイシャル、ボディ、結婚式までの数ヶ月を、ひとつの儀式として整えます。</p>
     </div>
-    <div class="footer-block">
-      <h4>La Maison</h4>
-      <p>
-        東京都中央区銀座七丁目<br>
-        ×−×−× Maison Rouge<br>
-        <span class="tabular">+81 (0)3 0000 0000</span>
-      </p>
+    <div>
+      <h2>La Maison</h2>
+      <p>東京都中央区銀座七丁目<br>×−×−× Maison Rouge<br>+81 (0)3 0000 0000</p>
     </div>
-    <div class="footer-block">
-      <h4>Sommaire</h4>
-      <p>
-        <a href="#le-soin">Le Soin du visage</a><br>
-        <a href="#le-corps">Le Corps en velours</a><br>
-        <a href="#le-mariage">Le Mariage</a><br>
-        <a href="#la-maison">La Maison</a><br>
-        <a href="#notes">Notes</a><br>
-        <a href="#reservation">Réservation</a>
-      </p>
+    <div>
+      <h2>Sommaire</h2>
+      <ul class="footer-links">
+        <li><a href="#le-soin">Le Soin du visage</a></li>
+        <li><a href="#le-corps">Le Corps en velours</a></li>
+        <li><a href="#le-mariage">Le Mariage</a></li>
+        <li><a href="#la-maison">La Maison</a></li>
+        <li><a href="#notes">Notes</a></li>
+        <li><a href="#reservation">Réservation</a></li>
+      </ul>
     </div>
   </div>
   <div class="footer-bottom">
-    <span>&copy; <span class="tabular">2026</span> Maison Rouge · A fictional maison for design study.</span>
-    <span class="right nowrap">L'art de se préparer.</span>
+    <span>&copy; 2026 Maison Rouge · A fictional maison for design study.</span>
+    <span class="right">L'art de se préparer.</span>
   </div>
 </footer>
 
 <script>
-  // Nav scroll state
+  // 帯の地と、下から順に現れる節。まだ画面の下にあるものだけに印（wait）を付けて隠す
   (function() {
-    const nav = document.getElementById('top-nav');
-    if (!nav) return;
+    const bar = document.getElementById('bar');
+    const wait = [...document.querySelectorAll('.reveal')].filter(el => el.getBoundingClientRect().top > innerHeight);
+    wait.forEach(el => el.classList.add('wait'));
     const onScroll = () => {
-      if (window.scrollY > 24) nav.classList.add('is-scrolled');
-      else nav.classList.remove('is-scrolled');
+      bar.classList.toggle('is-scrolled', scrollY > 24);
+      while (wait.length && wait[0].getBoundingClientRect().top < innerHeight * .92) wait.shift().classList.remove('wait');
     };
     onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
   })();
 
-  // Reveal on scroll (respect prefers-reduced-motion)
+  // メニュー：行き先を選んだら閉じる
   (function() {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const items = document.querySelectorAll('.reveal');
-    if (reduce || !('IntersectionObserver' in window)) {
-      items.forEach(el => el.classList.add('is-in'));
-      return;
-    }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('is-in');
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-    items.forEach(el => io.observe(el));
+    const menu = document.getElementById('site-menu');
+    menu.addEventListener('click', e => {
+      if (e.target.closest('a') && menu.matches(':popover-open')) menu.hidePopover();
+    });
+  })();
+
+  // アドレスを写す。写せないときは、アドレスを選んだ状態にする
+  (function() {
+    const button = document.querySelector('.copy');
+    const address = document.getElementById('lettre');
+    const status = document.getElementById('lettre-status');
+    let timer;
+    button.addEventListener('click', async () => {
+      clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(address.textContent);
+        button.dataset.done = '';
+        status.textContent = 'アドレスを写しました';
+      } catch {
+        getSelection().selectAllChildren(address);
+        status.textContent = 'アドレスを選びました。このまま写してください';
+      }
+      timer = setTimeout(() => { delete button.dataset.done; status.textContent = ''; }, 1600);
+    });
   })();
 </script>
 

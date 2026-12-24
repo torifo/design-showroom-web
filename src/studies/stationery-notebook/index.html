@@ -5,174 +5,244 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>1ページ目 — IPPAGE｜筆記用具の専門店</title>
   <meta name="description" content="ノートの1ページ目に書き留めるような、シャープペン・ボールペン・万年筆。学生のための筆記用具専門店。" />
+  <meta name="theme-color" content="#fbf8f0" />
+  <link rel="canonical" href="https://design.stationery-notebook.riumu.net/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='4' fill='%23e89aa4' transform='rotate(-3 16 16)'/%3E%3Cpath d='M12.5 12.5 16.8 9.5V23' fill='none' stroke='%232a2a3a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="1ページ目 — IPPAGE｜筆記用具の専門店" />
+  <meta property="og:description" content="ノートの1ページ目に書き留めるような、シャープペン・ボールペン・万年筆。学生のための筆記用具専門店。" />
+  <meta property="og:url" content="https://design.stationery-notebook.riumu.net/" />
+  <meta property="og:image" content="https://design.stationery-notebook.riumu.net/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="罫線と赤い余白線のノートに見立てた、筆記用具の専門店「1ページ目」のトップページ" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400&display=swap" rel="stylesheet">
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     :where(html,body){line-break:strict;word-break:normal;overflow-wrap:break-word;hanging-punctuation:allow-end}
-    :where(h1,h2,h3,h4,p,li,dt,dd,a,span,small,strong,em){line-break:strict;word-break:auto-phrase;overflow-wrap:break-word}
-    :where(h1,h2,h3,h4,[class*=title]){text-wrap:balance}
-    :where(p,li,dd){text-wrap:pretty}
+    :where(h2,h3){text-wrap:balance}
+    :where(p,li,dd,blockquote){text-wrap:pretty}
     :root{
       --paper:#fbf8f0;
       --paper-deep:#f0eada;
       --ink:#2a2a3a;
-      --muted:#7a7a8a;
-      --rule:#9ec5e0;
-      --margin:#e89aa4;
-      --grid:#dfeaf2;
+      --muted:#646473;
+      --rule:rgba(158,197,224,.55);
+      --margin:#e89aa4;       /* 余白の線・印・影。飾り専用 */
+      --margin-ink:#bf4051;   /* 同じ色相の文字用 */
       --accent:#3a5a8a;
       --hi:#fef191;
       --font-tegaki:'Klee One','Noto Sans JP',sans-serif;
       --font-honbun:'Noto Sans JP',sans-serif;
-      --rh:36px;
+      --rh:2.25rem;                                       /* 罫線の間隔（36px）。行の高さと節の余白はこの倍数 */
+      --sec:var(--rh);                                    /* 節の上の余白 */
+      --head:4rem;                                        /* 頭の帯の高さ */
+      --line:clamp(1.25rem,6vw,5rem);                     /* 余白の赤い線 */
+      --text:calc(var(--line) + clamp(1rem,2.6vw,2rem));  /* 見出し・文字・カードの左端 */
+      --pad:clamp(1rem,4vw,3.5rem);                       /* 右の余白 */
+      --ease:cubic-bezier(.16,1,.3,1);
     }
-    html{scroll-behavior:smooth}
+    html{scroll-padding-top:calc(var(--head) + 8px);-webkit-text-size-adjust:100%}
     body{
       background:var(--paper);
       color:var(--ink);
-      font-family:var(--font-honbun);
+      font-family:var(--font-tegaki);
       line-height:1.85;
       letter-spacing:.02em;
-      background-image:
-        linear-gradient(to bottom,transparent calc(var(--rh) - 1px),rgba(158,197,224,.55) calc(var(--rh) - 1px),rgba(158,197,224,.55) var(--rh),transparent var(--rh));
-      background-size:100% var(--rh);
-      background-position:0 12px;
     }
     a{color:inherit;text-decoration:none}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    .ph{display:inline-block}   /* 途中で折らない語のまとまり */
+    .mark{
+      background:linear-gradient(transparent 55%,var(--hi) 55%,var(--hi) 88%,transparent 88%);
+      padding:0 .1em;
+    }
+    .skip{
+      position:fixed;left:1rem;top:.5rem;z-index:60;
+      padding:0 1rem;line-height:46px;font-weight:600;
+      background:var(--hi);border:1.5px solid var(--ink);
+      translate:0 -200%;transition:translate .2s var(--ease);
+    }
+    .skip:focus{translate:0 0}
 
     /* ─── ヘッダー ─── */
     header{
       position:sticky;top:0;z-index:50;
+      height:var(--head);
       background:var(--paper);
-      padding:1rem clamp(1.2rem,4vw,3rem);
+      padding:0 clamp(1rem,4vw,3rem);
       display:flex;align-items:center;justify-content:space-between;gap:1rem;
       border-bottom:1.5px solid var(--ink);
       box-shadow:0 1px 0 var(--paper),0 2.5px 0 var(--margin);
     }
     .brand{
-      font-family:var(--font-tegaki);
+      display:flex;align-items:center;gap:.5rem;
+      min-height:46px;
       font-weight:600;
       font-size:1.2rem;
-      display:flex;align-items:center;gap:.5rem;
+      line-height:1.3;
+      transition:scale .1s;
     }
     .brand-icon{
-      display:inline-block;
       width:1.6rem;height:1.6rem;
       background:var(--margin);
-      color:#fff;
-      font-family:var(--font-tegaki);font-weight:600;
-      display:flex;align-items:center;justify-content:center;
-      font-size:.85rem;
+      display:grid;place-items:center;
+      font-size:.9rem;
       border-radius:4px;
-      transform:rotate(-3deg);
+      rotate:-3deg;
+      transition:rotate .25s var(--ease);
     }
-    .brand small{font-size:.6em;letter-spacing:.2em;color:var(--muted);font-weight:400;margin-left:.5em}
-    nav ul{list-style:none;display:flex;gap:clamp(1rem,2.5vw,1.8rem);font-family:var(--font-tegaki);font-size:.92rem;font-weight:600}
-    nav a{position:relative;padding:0 .15em}
-    nav a:hover{background:linear-gradient(transparent 60%,var(--margin) 60%,var(--margin) 90%,transparent 90%)}
+    .brand small{display:block;font-size:.75rem;letter-spacing:.15em;color:var(--muted);font-weight:400}
+    .menu-btn{
+      display:flex;align-items:center;gap:.5rem;
+      height:46px;padding:0 .8rem;
+      background:#fff;color:inherit;
+      border:1.5px solid var(--ink);border-radius:4px;
+      font:600 .875rem/1.5 var(--font-tegaki);letter-spacing:inherit;
+      cursor:pointer;
+      transition:scale .1s;
+    }
+    .menu-btn svg{width:1.15rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+    .menu-btn path{transform-origin:10px 10px;transition:transform .25s var(--ease)}
+    .site-nav:has(:popover-open) path{transform:rotate(45deg) translateY(3px)}
+    .site-nav:has(:popover-open) path+path{transform:rotate(-45deg) translateY(-3px)}
+    .site-nav{flex:none}
+    .site-nav ul{list-style:none}
+    .site-nav a{display:flex;align-items:center;min-height:46px;font-weight:600;transition:scale .1s}
+    :is(.brand,.menu-btn,.site-nav a):active{scale:.97}
+
+    /* 蛍光マーカー：文字の下側を、左から右へ引く */
+    .site-nav span{
+      background:linear-gradient(var(--margin) 0 0) 0 84%/0% 34% no-repeat;
+      transition:background-size .3s var(--ease);
+    }
+    .site-nav :is(a,button):is(:focus-visible,:active) span{background-size:100% 34%}
+    .site-nav :is(a,button):active span{transition-duration:.08s}
+    @media(hover:hover){
+      .site-nav :is(a,button):hover span{background-size:100% 34%}
+      .brand:hover .brand-icon{rotate:5deg}
+    }
+
+    /* 狭い画面のメニュー：頭の帯の下へ、次の頁を上端を軸にめくり下ろす */
+    @media(width<45em){
+      #site-menu{
+        inset:calc(var(--head) + 2.5px) 0 auto;
+        width:auto;max-height:calc(100dvh - var(--head));
+        border:0;border-bottom:1.5px solid var(--ink);
+        color:inherit;
+        background:
+          linear-gradient(var(--margin) 0 0) var(--line) 0/2px 100% no-repeat,
+          linear-gradient(transparent calc(100% - 1px),var(--rule) 0) 0 0/100% 3.25rem,
+          var(--paper);
+        box-shadow:0 14px 18px -10px rgba(42,42,58,.35);
+        transform-origin:50% 0;
+        opacity:0;transform:perspective(900px) rotateX(70deg);
+        transition:opacity .2s ease-in,transform .2s ease-in,display .2s,overlay .2s;
+        transition-behavior:allow-discrete;
+      }
+      #site-menu:popover-open{
+        opacity:1;transform:perspective(900px) rotateX(0deg);
+        transition-duration:.08s,.34s,.34s,.34s;   /* 紙なので透けさせず、倒れる動きだけを見せる */
+        transition-timing-function:linear,cubic-bezier(.45,.05,.25,1),linear,linear;
+      }
+      @starting-style{#site-menu:popover-open{opacity:0;transform:perspective(900px) rotateX(70deg)}}
+      .site-nav a{height:3.25rem;padding:0 var(--pad) 0 var(--text);font-size:1.0625rem;transform-origin:var(--text) 50%}
+      .site-nav a:focus-visible{outline-offset:-4px}
+    }
 
     /* ─── ノートの紙面（共通） ─── */
-    .page{
-      max-width:1100px;
-      margin:0 auto;
-      padding:clamp(2rem,5vw,4rem) clamp(1.5rem,4vw,3.5rem);
-      position:relative;
-    }
+    .page{position:relative;--edge:max(0px,(100% - 1100px)/2)}
     .page::before{
       content:"";
       position:absolute;
-      left:clamp(3rem,8vw,5rem);top:0;bottom:0;
-      width:1.5px;
+      left:calc(var(--edge) + var(--line));top:0;bottom:0;
+      width:2px;
       background:var(--margin);
     }
-
-    .hero{
-      padding-top:clamp(2rem,4vw,3rem);
-      padding-bottom:clamp(3rem,6vw,5rem);
-      padding-left:clamp(2.5rem,7vw,4.5rem);
+    /* 罫線は節ごとに 1 行目から引く（文字が線の上に乗る）。round で、最後の行が節の終わりに合う */
+    .page>section,footer{
+      background:linear-gradient(transparent calc(100% - 5px),var(--rule) 0 calc(100% - 4px),transparent 0) 0 0/100% var(--rh);
+      background-repeat:repeat round;
     }
+    .page>section{padding:var(--sec) calc(var(--edge) + var(--pad)) var(--rh) calc(var(--edge) + var(--text))}
+
     .hero .date{
-      font-family:var(--font-tegaki);
       font-size:.85rem;
+      line-height:var(--rh);
       letter-spacing:.15em;
       color:var(--muted);
-      margin-bottom:1rem;
     }
     .hero h1{
-      font-family:var(--font-tegaki);
       font-weight:600;
-      font-size:clamp(2.4rem,6vw,4.4rem);
-      line-height:1.25;
+      font-size:min(1.95rem,8.6vw);
+      line-height:var(--rh);
       letter-spacing:.02em;
-      color:var(--ink);
-    }
-    .hero h1 .mark{
-      background:linear-gradient(transparent 55%,var(--hi) 55%,var(--hi) 88%,transparent 88%);
-      padding:0 .1em;
     }
     .hero p{
-      font-family:var(--font-tegaki);
       font-size:1.05rem;
-      margin-top:1.5rem;
+      margin-top:var(--rh);
       max-width:34em;
-      line-height:2;
+      line-height:var(--rh);
     }
+    .hero p,.comp-body p,.comp-tag,.memo blockquote{word-break:keep-all}   /* 折れるのは句読点・空白・<wbr> だけ */
     .hero-tags{
-      margin-top:1.5rem;
-      display:flex;flex-wrap:wrap;gap:.5rem;
+      list-style:none;
+      margin:var(--rh) 0 8px;   /* 札とすき間 8px で 1 行ぶん */
+      display:flex;flex-wrap:wrap;gap:8px;
     }
-    .htag{
-      font-family:var(--font-tegaki);font-size:.78rem;
-      padding:.25em .8em;
+    .hero-tags li{
+      font-size:.8125rem;line-height:calc(var(--rh) - 10px);
+      padding:0 .8em;
       background:var(--paper-deep);
       border:1px dashed var(--muted);
-      color:var(--ink);
     }
 
     /* ─── 章 ─── */
     .shou{
-      padding:clamp(2.5rem,4vw,3.5rem) 0 1.2rem clamp(2.5rem,7vw,4.5rem);
-      display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
-      flex-wrap:wrap;
+      min-height:calc(var(--rh)*2);
+      display:flex;flex-wrap:wrap;align-items:baseline;align-content:flex-start;justify-content:space-between;column-gap:1rem;
     }
     .shou h2{
-      font-family:var(--font-tegaki);
       font-weight:600;
       font-size:clamp(1.4rem,2.2vw,1.8rem);
+      line-height:var(--rh);
       letter-spacing:.04em;
       position:relative;
       padding-left:1em;
     }
     .shou h2::before{
-      content:"●";
-      position:absolute;left:0;top:.05em;
-      color:var(--margin);
-      font-size:.65em;
+      content:"";
+      position:absolute;left:0;top:50%;
+      width:.5em;height:.5em;margin-top:-.25em;
+      border-radius:50%;
+      background:var(--margin);
     }
     .shou .no{
-      font-family:var(--font-tegaki);
+      flex-basis:100%;
       font-size:.78rem;
-      letter-spacing:.25em;
+      line-height:calc(var(--rh)/2);
+      letter-spacing:.2em;
       color:var(--muted);
     }
 
     /* ─── 商品（方眼ブロックに配置） ─── */
-    #items{padding:0 0 0 clamp(2.5rem,7vw,4.5rem)}
     .items{
       display:grid;
-      grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));
-      gap:clamp(1.5rem,3vw,2.5rem);
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
     }
     .item{
+      display:flex;flex-direction:column;
       background:#fff;
       border:1px solid #d8d2c2;
       box-shadow:2px 2px 0 var(--paper-deep);
-      transition:transform .25s ease;
-      position:relative;
+      transition:translate .25s var(--ease),box-shadow .25s var(--ease);
     }
-    .item:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--margin)}
+    @media(hover:hover){.item:hover{translate:-2px -2px;box-shadow:5px 5px 0 var(--margin)}}
+    @media(width<22em){.items{grid-template-columns:1fr}}   /* とても狭い画面・文字を大きくした画面 */
     .item-img{
       aspect-ratio:4/5;
       background-color:#fbfaf5;
@@ -187,159 +257,165 @@
     .item-img svg{width:50%;height:auto}
     .item-cat{
       position:absolute;top:.6rem;left:.6rem;
-      font-family:var(--font-tegaki);
-      font-size:.7rem;letter-spacing:.15em;
+      font-size:.75rem;letter-spacing:.1em;
       padding:.2em .6em;
       background:var(--ink);color:var(--paper);
     }
-    .item-cap{padding:1rem;display:flex;flex-direction:column;gap:.5rem}
+    .item-cap{flex:1;padding:.75rem .65rem;display:flex;flex-direction:column;gap:.5rem}
     .item h3{
-      font-family:var(--font-tegaki);
       font-weight:600;
-      font-size:1rem;
-      line-height:1.4;
+      font-size:.9375rem;
+      line-height:1.5;
     }
     .item h3 small{
-      display:block;font-family:var(--font-honbun);font-size:.7rem;letter-spacing:.15em;
-      color:var(--muted);font-weight:400;margin-top:.3em;
+      display:block;font-family:var(--font-honbun);font-size:.75rem;letter-spacing:.06em;
+      color:var(--muted);font-weight:400;margin-top:.2em;
     }
-    .item .row{display:flex;justify-content:space-between;align-items:baseline;padding-top:.5rem;border-top:1px dashed #d8d2c2}
-    .item .price{font-family:var(--font-tegaki);font-weight:600;color:var(--accent)}
-    .item .price small{font-size:.7em;font-weight:400;margin-right:.1em}
+    .item .row{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding-top:.5rem;border-top:1px dashed #d8d2c2}
+    .item .price{font-weight:600;color:var(--accent)}
+    .item .price small{font-size:.75em;font-weight:400;margin-right:.1em}
     .item .ink{
       display:inline-block;width:.8em;height:.8em;border-radius:50%;
     }
 
     /* ─── おすすめ書き比べ ─── */
-    .compare{
-      padding:0 0 0 clamp(2.5rem,7vw,4.5rem);
-    }
     .comp-list{
       display:grid;
-      grid-template-columns:1fr;
-      gap:1rem;
+      gap:calc(var(--rh)/2);
     }
     .comp{
       background:#fff;
       border:1px solid #d8d2c2;
-      padding:1.2rem 1.5rem;
+      padding:1rem;
       display:grid;
-      grid-template-columns:auto 1fr auto;
-      gap:1rem 2rem;
-      align-items:center;
+      grid-template-columns:auto 1fr;
+      gap:.6rem .9rem;
     }
     .comp-no{
-      font-family:var(--font-tegaki);font-weight:600;
-      font-size:1.6rem;color:var(--margin);
+      font-weight:600;
+      font-size:1.6rem;line-height:1.15;color:var(--margin-ink);
       width:2rem;text-align:center;
     }
-    .comp-body h4{
-      font-family:var(--font-tegaki);font-weight:600;font-size:1.05rem;margin-bottom:.2rem;
-    }
-    .comp-body p{font-family:var(--font-tegaki);font-size:.85rem;color:var(--muted)}
+    .comp-body h3{font-weight:600;font-size:1.05rem;line-height:1.7;margin-bottom:.1rem}
+    .comp-body p{font-size:.9375rem;line-height:1.7;color:var(--muted)}
     .comp-tag{
-      font-family:var(--font-tegaki);font-size:.78rem;
-      padding:.3em .8em;
-      background:var(--hi);
-      white-space:nowrap;
+      grid-column:2;justify-self:start;
+      font-size:.875rem;
+      padding:.25em .8em;
+      background:linear-gradient(var(--hi) 0 0) 0 0/100% 100% no-repeat;
+      transition:background-size .35s var(--ease);
     }
+    .comp-tag::before{content:"→ ";content:"→ " / ""}
 
     /* ─── 店主の手書きメモ ─── */
-    .memo{
-      padding:clamp(3rem,5vw,4rem) 0 clamp(3rem,5vw,4rem) clamp(2.5rem,7vw,4.5rem);
-      max-width:46em;
-    }
     .memo blockquote{
-      font-family:var(--font-tegaki);
+      max-width:46rem;
       font-size:clamp(1.1rem,1.8vw,1.4rem);
-      line-height:1.95;
-    }
-    .memo blockquote .mark{
-      background:linear-gradient(transparent 55%,var(--hi) 55%,var(--hi) 88%,transparent 88%);
-      padding:0 .1em;
+      line-height:var(--rh);
     }
     .memo cite{
-      display:inline-block;
+      display:block;width:fit-content;
       font-style:normal;
-      font-family:var(--font-tegaki);
       font-size:.95rem;
-      color:var(--margin);
-      margin-top:1.5rem;
-      padding:.3em 0;
+      height:calc(var(--rh) - 4px);line-height:calc(var(--rh) - 6px);   /* 下線が罫線に重なる高さ */
+      color:var(--margin-ink);
+      margin:var(--rh) 0 4px;
       border-bottom:1.5px solid var(--margin);
     }
 
     /* ─── 店の情報 ─── */
-    .info{
-      padding:clamp(2rem,4vw,3rem) 0 clamp(2rem,3vw,2.5rem) clamp(2.5rem,7vw,4.5rem);
-      border-top:1.5px solid var(--ink);
-      margin-top:2rem;
-    }
-    .info h3{
-      font-family:var(--font-tegaki);
-      font-weight:600;
-      font-size:1.3rem;
-      margin-bottom:1.2rem;
+    .page>.info{position:relative;padding-top:calc(var(--sec) + var(--rh))}
+    .info::before{
+      content:"";
+      position:absolute;top:calc(var(--rh) - 5px);left:calc(var(--edge) + var(--text));right:calc(var(--edge) + var(--pad));
+      height:1.5px;
+      background:var(--ink);
     }
     .info dl{
       display:grid;
       grid-template-columns:auto 1fr;
-      gap:.5rem 1.5rem;
-      font-family:var(--font-tegaki);
-      font-size:.95rem;
+      column-gap:clamp(1rem,4vw,1.5rem);
+      line-height:var(--rh);
     }
     .info dt{color:var(--accent);font-weight:600;white-space:nowrap}
+    .info .hours,footer{display:flex;flex-wrap:wrap;column-gap:1.5em}
 
     /* ─── フッター ─── */
     footer{
-      padding:1.5rem clamp(1.2rem,4vw,3rem);
-      text-align:center;
-      font-family:var(--font-tegaki);
-      font-size:.78rem;
+      justify-content:center;
+      padding:var(--rh) var(--pad);
+      font-size:.8rem;
+      line-height:var(--rh);
       color:var(--muted);
-      letter-spacing:.15em;
+      letter-spacing:.1em;
+    }
+
+    /* ─── 広い画面 ─── */
+    @media(width>=45em){
+      :root{--sec:calc(var(--rh)*2)}
+      .menu-btn{display:none}
+      #site-menu{position:static;display:flex;gap:clamp(.25rem,1.4vw,1.2rem);border:0;overflow:visible;background:none;color:inherit}
+      .site-nav a{padding:0 .5rem;font-size:.9375rem}
+      .brand small{display:inline;margin-left:.9em}
+      .hero h1{font-size:min(3.9rem,6.3vw);line-height:calc(var(--rh)*2)}
+      .shou .no{flex-basis:auto}
+      .items{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--rh)}
+      .item-cap{padding:1rem}
+      .item h3{font-size:1rem}
+      .comp-list{margin-bottom:calc(var(--rh)/2)}
+      .comp{grid-template-columns:auto 1fr auto;gap:0 2rem;min-height:calc(var(--rh)*2.5);padding:.8rem 1.5rem;align-items:center}   /* すき間と合わせて罫線 3 行ぶん */
+      .comp-tag{grid-column:auto}
+    }
+
+    /* ─── 動きの設定 ─── */
+    @media(prefers-reduced-motion:no-preference){
+      html{scroll-behavior:smooth}
+      .comp-tag.blank{background-size:0% 100%}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important}
     }
   </style>
 </head>
 <body>
 
+<a class="skip" href="#main">本文へ</a>
+
 <header>
-  <a class="brand" href="../">
-    <span class="brand-icon">1</span>
-    1ページ目<small>IPPAGE — PENS</small>
+  <a class="brand" href="#main">
+    <span class="brand-icon" aria-hidden="true">1</span>
+    <span>1ページ目<small>IPPAGE — PENS</small></span>
   </a>
-  <nav>
-    <ul>
-      <li><a href="#items">筆記具</a></li>
-      <li><a href="#compare">書き比べ</a></li>
-      <li><a href="#memo">店主のメモ</a></li>
-      <li><a href="#info">店</a></li>
+  <nav class="site-nav" aria-label="ページ内">
+    <button class="menu-btn" type="button" popovertarget="site-menu" aria-controls="site-menu">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14"/><path d="M3 13h14"/></svg>
+      <span>メニュー</span>
+    </button>
+    <ul id="site-menu" popover="auto">
+      <li><a href="#items"><span>筆記具</span></a></li>
+      <li><a href="#compare"><span>書き比べ</span></a></li>
+      <li><a href="#memo"><span>店主のメモ</span></a></li>
+      <li><a href="#info"><span>店の案内</span></a></li>
     </ul>
   </nav>
 </header>
 
-<main>
+<main id="main">
 
   <div class="page">
 
     <section class="hero">
-      <div class="date">＿＿/＿＿/＿＿</div>
-      <h1>
-        ノートを <span class="mark">いちばん初めに開く</span> 1ページ目に、<br>
-        書き留めたくなるペンを。
-      </h1>
-      <p>
-        授業のノート、参考書のメモ、レポートの下書き。<br>
-        IPPAGE は学生のための筆記用具専門店です。シャープペン、ボールペン、万年筆、消えるペン、修正テープ、替芯。書き心地で選んだ品だけを並べています。
-      </p>
-      <div class="hero-tags">
-        <span class="htag">シャープペン</span>
-        <span class="htag">ボールペン</span>
-        <span class="htag">万年筆</span>
-        <span class="htag">マーカー</span>
-        <span class="htag">替芯・インク</span>
-        <span class="htag">ペンケース</span>
-      </div>
+      <div class="date" aria-hidden="true">＿＿/＿＿/＿＿</div>
+      <h1><span class="ph">ノートを</span><span class="ph mark">いちばん初めに開く</span><span class="ph">1ページ目に、</span><br><span class="ph">書き留めたくなる</span><span class="ph">ペンを。</span></h1>
+      <p>授業のノート、参考書のメモ、レポートの下書き。<br>IPPAGE は学生のための<wbr>筆記用具専門店です。シャープペン、ボールペン、万年筆、消えるペン、修正テープ、替芯。書き心地で選んだ品だけを<wbr>並べています。</p>
+      <ul class="hero-tags">
+        <li>シャープペン</li>
+        <li>ボールペン</li>
+        <li>万年筆</li>
+        <li>マーカー</li>
+        <li>替芯・インク</li>
+        <li>ペンケース</li>
+      </ul>
     </section>
 
     <section id="items">
@@ -360,7 +436,7 @@
             </svg>
           </div>
           <div class="item-cap">
-            <h3>製図用シャープペン 0.3<small>DRAFTING 0.3MM</small></h3>
+            <h3><span class="ph">製図用</span><span class="ph">シャープペン 0.3</span><small>DRAFTING 0.3MM</small></h3>
             <div class="row"><span class="ink" style="background:#1a3a6a"></span><span class="price"><small>¥</small>1,200</span></div>
           </div>
         </article>
@@ -375,7 +451,7 @@
             </svg>
           </div>
           <div class="item-cap">
-            <h3>消えるボールペン 黒<small>ERASABLE BLACK</small></h3>
+            <h3><span class="ph">消える</span><span class="ph">ボールペン（黒）</span><small>ERASABLE BLACK</small></h3>
             <div class="row"><span class="ink" style="background:#1a1a2a"></span><span class="price"><small>¥</small>220</span></div>
           </div>
         </article>
@@ -413,7 +489,7 @@
             </svg>
           </div>
           <div class="item-cap">
-            <h3>万年筆 F（細字）<small>FOUNTAIN PEN F</small></h3>
+            <h3><span class="ph">万年筆 F</span><span class="ph">（細字）</span><small>FOUNTAIN PEN F</small></h3>
             <div class="row"><span class="ink" style="background:#3a5a8a"></span><span class="price"><small>¥</small>3,800</span></div>
           </div>
         </article>
@@ -428,7 +504,7 @@
             </svg>
           </div>
           <div class="item-cap">
-            <h3>蛍光マーカー 5色<small>HIGHLIGHTER 5</small></h3>
+            <h3><span class="ph">蛍光マーカー</span><span class="ph">（5色）</span><small>HIGHLIGHTER 5</small></h3>
             <div class="row">
               <span style="display:flex;gap:3px">
                 <span class="ink" style="background:#fef191"></span>
@@ -456,72 +532,71 @@
             </svg>
           </div>
           <div class="item-cap">
-            <h3>シャープ替芯 0.5 HB<small>REFILL 0.5MM HB</small></h3>
+            <h3><span class="ph">シャープ替芯</span> <span class="ph">0.5 HB</span><small>REFILL 0.5MM HB</small></h3>
             <div class="row"><span class="ink" style="background:#3a3a4a"></span><span class="price"><small>¥</small>200</span></div>
           </div>
         </article>
       </div>
     </section>
 
-    <section id="compare" class="compare">
+    <section id="compare">
       <div class="shou">
-        <h2>用途で選ぶ書き比べ</h2>
+        <h2><span class="ph">用途で選ぶ</span><span class="ph">書き比べ</span></h2>
         <span class="no">— COMPARE BY USE</span>
       </div>
       <div class="comp-list">
         <div class="comp">
           <div class="comp-no">01</div>
           <div class="comp-body">
-            <h4>授業のノート取り</h4>
+            <h3>授業のノート取り</h3>
             <p>速く・薄く書ける。長時間でも疲れない。</p>
           </div>
-          <span class="comp-tag">→ 0.3 シャープ + 3色ペン</span>
+          <span class="comp-tag">0.3 シャープ + 3色ペン</span>
         </div>
         <div class="comp">
           <div class="comp-no">02</div>
           <div class="comp-body">
-            <h4>暗記・要点まとめ</h4>
-            <p>色分けと蛍光線で記憶を補助。</p>
+            <h3>暗記・要点まとめ</h3>
+            <p>色分けと蛍光線で<wbr>記憶を補助。</p>
           </div>
-          <span class="comp-tag">→ 5色蛍光 + 消える黒</span>
+          <span class="comp-tag">5色蛍光 + 消える黒</span>
         </div>
         <div class="comp">
           <div class="comp-no">03</div>
           <div class="comp-body">
-            <h4>レポート・論文の清書</h4>
+            <h3>レポート・論文の清書</h3>
             <p>濃く・はっきり・滲まない。</p>
           </div>
-          <span class="comp-tag">→ 万年筆 F + 替インク</span>
+          <span class="comp-tag">万年筆 F + 替インク</span>
         </div>
         <div class="comp">
           <div class="comp-no">04</div>
           <div class="comp-body">
-            <h4>数学・物理の計算</h4>
+            <h3>数学・物理の計算</h3>
             <p>細く・消せる・式が整う。</p>
           </div>
-          <span class="comp-tag">→ 0.3 シャープ + 替芯HB</span>
+          <span class="comp-tag">0.5 シャープ + 替芯 HB</span>
         </div>
       </div>
     </section>
 
     <section id="memo" class="memo">
-      <div class="shou" style="padding-left:0">
+      <div class="shou">
         <h2>店主のメモ</h2>
         <span class="no">— SHOP NOTE</span>
       </div>
-      <blockquote>
-        筆記具は、 <span class="mark">手にしっくり来るものに替えるだけ</span> で、勉強が少し続くようになります。<br>
-        高くなくていい。100円のペンでも、自分の手に合っていれば十分です。気になる1本を、ぜひ試し書きしてください。
-      </blockquote>
-      <cite>店主 ・ 木下</cite>
+      <blockquote>筆記具は、<span class="mark">手にしっくり来る<wbr>ものに替えるだけ</span>で、勉強が<wbr>少し続くように<wbr>なります。<br>高くなくていい。100円のペンでも、自分の手に<wbr>合っていれば<wbr>十分です。気になる1本を、ぜひ試し書きしてください。</blockquote>
+      <cite>店主・木下</cite>
     </section>
 
     <section id="info" class="info">
-      <h3>店の案内</h3>
+      <div class="shou">
+        <h2>店の案内</h2>
+      </div>
       <dl>
         <dt>店名</dt><dd>1ページ目（IPPAGE）</dd>
-        <dt>住所</dt><dd>東京都新宿区西早稲田 2-1-5 / 1F</dd>
-        <dt>営業</dt><dd>平日 10:00 – 20:00 / 土日 11:00 – 19:00</dd>
+        <dt>住所</dt><dd><span class="ph">東京都新宿区西早稲田</span> <span class="ph">2-1-5 / 1F</span></dd>
+        <dt>営業</dt><dd class="hours"><span>平日 10:00 – 20:00</span><span>土日 11:00 – 19:00</span></dd>
         <dt>定休</dt><dd>祝日</dd>
         <dt>電話</dt><dd>03-xxxx-xxxx</dd>
       </dl>
@@ -531,7 +606,27 @@
 
 </main>
 
-<footer>© 2026 1ページ目 ・ IPPAGE / 架空店舗・デザイン研究用</footer>
+<footer>
+  <span>© 2026 1ページ目・IPPAGE</span>
+  <span>架空店舗・デザイン研究用</span>
+</footer>
+
+<script>
+  // メニュー：行き先を選んだとき・画面を横にして横並びに変わったときに閉じる
+  const menu=document.getElementById('site-menu');
+  const closeMenu=()=>{if(menu.matches(':popover-open'))menu.hidePopover()};
+  menu.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
+  matchMedia('(width>=45em)').addEventListener('change',closeMenu);
+
+  // 書き比べの札：下から少し上がった所で、蛍光マーカーを左から引く（文字は最初から読める）
+  const io=new IntersectionObserver(rows=>rows.forEach((r,i)=>{
+    if(!r.isIntersecting)return;
+    r.target.style.transitionDelay=i*.12+'s';   // 同時に見えた行は、上から順に引く
+    r.target.classList.remove('blank');
+    io.unobserve(r.target);
+  }),{threshold:.9,rootMargin:'0px 0px -12% 0px'});
+  document.querySelectorAll('.comp-tag').forEach(t=>{t.classList.add('blank');io.observe(t)});
+</script>
 
 </body>
 </html>

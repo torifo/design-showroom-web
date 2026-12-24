@@ -1,7 +1,7 @@
 /* ============================================================
    design-showroom — shell design system
    「意匠を陳列する書庫」: 暖かい漆黒 + シャンパンの差し色 + 多層シャドウ。
-   各デザインスタディ本体の CSS はここに含めない (studies/<id>/styles.css)。
+   各デザインスタディ本体の CSS はここに含めない (studies/<id>/index.html)。
    ============================================================ */
 
 /* ---------- Fonts (self-hosted, CDN 非依存) ---------- */
@@ -18,8 +18,7 @@
   /* canvas / ink */
   --bg: #0b0a0c;
   --ink: #f4f1ea;
-  --muted: #9d958a;
-  --faint: #6c655d;
+  --muted: #a39b90; /* 面の上でも 4.5:1 以上 */
 
   /* champagne accent */
   --accent: #e9d5a6;
@@ -30,13 +29,17 @@
   --surface-2: rgba(255, 255, 255, 0.045);
   --line: rgba(255, 255, 255, 0.09);
   --line-soft: rgba(255, 255, 255, 0.055);
+  --line-strong: rgba(255, 255, 255, 0.36); /* 押せる物の輪郭 (3:1 以上) */
   --hi: rgba(255, 255, 255, 0.06); /* top inset highlight */
 
   /* radii */
   --r-card: 20px;
   --r-panel: 16px;
-  --r-btn: 12px;
-  --r-pill: 999px;
+  --r-inner: 12px; /* 窓の中の面・知らせ */
+  --r-pill: 999px; /* ボタン・札はすべてこれ */
+
+  /* 押す場所の高さ。押したとき (scale .97) も 44px を割らない */
+  --tap: 46px;
 
   /* shadows (multi-layer) */
   --sh-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
@@ -50,10 +53,11 @@
     "Noto Sans JP", sans-serif;
   --font-body: ui-sans-serif, -apple-system, "SF Pro Text", "Helvetica Neue",
     "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
-  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, "Hiragino Sans", "Yu Gothic", Meiryo, monospace;
 
   --maxw: 1320px;
   --gap: clamp(0.85rem, 1.6vw, 1.4rem);
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 
 * {
@@ -73,6 +77,8 @@ body {
   font-family: var(--font-body);
   line-height: 1.55;
   letter-spacing: 0.005em;
+  line-break: strict;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -102,34 +108,106 @@ body::after {
   background: hsl(43 60% 60% / 0.3);
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Buttons (標準 16px / 小 14px。高さ・太さ・角丸は 1 種類) ---------- */
+.btn,
+.chip,
+.modal__tab {
+  min-height: var(--tap);
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn {
+  display: inline-grid;
+  place-items: center;
+  padding: 0 1.4rem;
+  font-size: 1rem;
+  color: var(--ink);
+  text-align: center;
+  text-decoration: none;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  transition: scale 0.15s ease, background-color 0.2s, border-color 0.2s;
+}
+
+.btn:active,
+.chip:active {
+  scale: 0.97;
+}
+
+.btn--primary {
+  color: #1a1610;
+  background: linear-gradient(180deg, var(--accent), var(--accent-deep));
+  border-color: transparent;
+  box-shadow: var(--sh-accent), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.btn--icon {
+  width: var(--tap);
+  padding: 0;
+}
+
+.btn--icon svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  transition: rotate 0.25s var(--ease);
+}
+
+.skip {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 60;
+  padding: 0.75rem 1.2rem;
+  color: #1a1610;
+  background: var(--accent);
+  border-radius: var(--r-pill);
+  translate: 0 -200%;
+  transition: translate 0.2s var(--ease);
+}
+
+.skip:focus {
+  translate: 0 0;
+}
+
 /* ---------- Shell / Header ---------- */
 .shell {
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: clamp(2rem, 6vw, 4.5rem) clamp(1rem, 4vw, 2.5rem) 5rem;
-}
-
-.shell__head {
-  margin-bottom: clamp(2rem, 5vw, 3.25rem);
+  padding: clamp(1.5rem, 6vw, 4.5rem) clamp(1rem, 4vw, 2.5rem) 3rem;
 }
 
 .shell__kicker {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.34em;
+  font-size: 0.75rem;
+  letter-spacing: min(0.34em, 0.9vw);
   text-transform: uppercase;
   color: var(--accent);
-  margin: 0 0 1rem;
-  opacity: 0.9;
+  margin: 0 0 clamp(0.4rem, 1.5vw, 1rem);
 }
 
 .shell__title {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(2.6rem, 8vw, 5.5rem);
-  line-height: 0.92;
+  font-size: clamp(2rem, 8vw + 0.5rem, 5.5rem);
+  line-height: 1;
   letter-spacing: -0.035em;
-  margin: 0 0 1.1rem;
+  margin: 0;
+  padding-bottom: 0.18em; /* g の足まで文字の色を塗る */
   background: linear-gradient(180deg, var(--ink) 30%, #b8b0a4);
   -webkit-background-clip: text;
   background-clip: text;
@@ -137,38 +215,50 @@ body::after {
 }
 
 .shell__lead {
-  max-width: 48ch;
   color: var(--muted);
-  font-size: clamp(0.95rem, 1.4vw, 1.08rem);
-  margin: 0;
+  font-size: clamp(1rem, 1.4vw, 1.08rem);
+  line-height: 1.7;
+  margin: 0.25rem 0 clamp(1.25rem, 4vw, 2.75rem);
+}
+
+.shell__lead span {
+  display: inline-block;
+}
+
+.shell__foot {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  color: var(--muted);
+  font-size: 0.875rem;
 }
 
 /* ---------- Filter bar ---------- */
 .filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: clamp(1rem, 3vw, 2.25rem);
-  padding: 1.1rem 1.35rem;
-  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
-  background: linear-gradient(180deg, var(--surface-2), var(--surface));
-  border: 1px solid var(--line);
-  border-radius: var(--r-panel);
-  box-shadow: var(--sh-md), inset 0 1px 0 var(--hi);
-  backdrop-filter: blur(10px);
+  position: relative;
+  margin-bottom: clamp(1.25rem, 4vw, 2.75rem);
 }
 
 .filter-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
 }
 
 .filter-group__legend {
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  color: var(--faint);
+  padding: 0;
+  margin-bottom: 0.6rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.filter-bar__count {
+  position: absolute;
+  top: 0;
+  right: 0;
+  margin: 0;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
 }
 
 .filter-group__options {
@@ -177,50 +267,100 @@ body::after {
   gap: 0.45rem;
 }
 
+@media (min-width: 640px) {
+  .filter-bar {
+    padding: 1.1rem 1.35rem 1.35rem;
+    background: linear-gradient(180deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--line);
+    border-radius: var(--r-panel);
+    box-shadow: var(--sh-md), inset 0 1px 0 var(--hi);
+  }
+
+  .filter-bar__count {
+    top: 1.1rem;
+    right: 1.35rem;
+  }
+}
+
 .chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.4rem 0.85rem;
-  font-size: 0.83rem;
-  color: var(--muted);
-  background: var(--surface-2);
-  border: 1px solid var(--line-soft);
-  border-radius: var(--r-pill);
-  box-shadow: var(--sh-sm), inset 0 1px 0 var(--hi);
-  cursor: pointer;
-  user-select: none;
-  transition: transform 0.16s ease, border-color 0.16s, color 0.16s,
-    background 0.16s, box-shadow 0.16s;
-}
-
-.chip:hover {
-  transform: translateY(-1px);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--tap);
+  padding: 0 0.875rem;
+  font-size: 0.875rem;
   color: var(--ink);
-  border-color: var(--line);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  transition: scale 0.15s ease, border-color 0.2s, color 0.2s;
 }
 
-.chip input {
+/* 札の全面が押せるチェックボックス。枠 (focus) もここに出る */
+.chip input,
+.modal__tab input {
   appearance: none;
-  width: 0;
-  height: 0;
-  margin: 0;
   position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: inherit;
+  cursor: pointer;
 }
 
-.chip:has(input:checked) {
+/* 選んだ印。余白の中に描くので、札の幅は変わらない */
+.chip__check {
+  position: absolute;
+  left: 0.35rem;
+  width: 10px;
+  height: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 13;
+  stroke-dashoffset: 13;
+  transition: stroke-dashoffset 0.2s;
+}
+
+.chip span {
+  transition: translate 0.2s var(--ease);
+}
+
+.chip:has(:checked) {
   color: #1a1610;
   background: linear-gradient(180deg, var(--accent), var(--accent-deep));
   border-color: transparent;
   box-shadow: var(--sh-accent), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-  font-weight: 600;
+}
+
+.chip:has(:checked) .chip__check {
+  stroke-dashoffset: 0;
+}
+
+.chip:has(:checked) span {
+  translate: 0.3rem 0;
 }
 
 /* ---------- Grid ---------- */
 #showroom-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--gap);
+  transition: opacity 0.15s;
+}
+
+@media (min-width: 640px) {
+  #showroom-grid {
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  }
+}
+
+/* 絞り込みの応答待ち。すぐ返るときはちらつかせない */
+.filter-bar.htmx-request + #showroom-grid {
+  opacity: 0.45;
+  transition-delay: 0.15s;
 }
 
 .card {
@@ -231,12 +371,22 @@ body::after {
   border: 1px solid var(--line-soft);
   border-radius: var(--r-card);
   overflow: hidden;
-  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
   box-shadow: var(--sh-md), inset 0 1px 0 var(--hi);
-  transition: transform 0.22s cubic-bezier(0.2, 0.7, 0.3, 1),
-    box-shadow 0.22s, border-color 0.22s;
+  transition: transform 0.22s var(--ease), scale 0.15s ease, box-shadow 0.22s,
+    border-color 0.22s;
   view-transition-name: var(--vt-name);
-  animation: card-in 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card:active {
+  scale: 0.98;
+}
+
+/* 無限スクロールで足した分 (1 ページ 10 枚) だけ現れる動きを付ける。最初の 10 枚と絞り込みの結果は待たせない */
+.card:nth-child(n + 11) {
+  animation: card-in 0.35s var(--ease);
 }
 
 @keyframes card-in {
@@ -246,84 +396,94 @@ body::after {
   }
 }
 
-.card:hover {
-  transform: translateY(-5px);
-  border-color: hsl(var(--hue, 40) 40% 55% / 0.45);
-  box-shadow: var(--sh-lg);
-}
-
 .card__preview {
   position: relative;
   aspect-ratio: 16 / 10;
-  display: flex;
-  align-items: flex-end;
-  padding: 0.85rem 1rem;
   background: #111014;
   overflow: hidden;
 }
 
 .card__preview-img {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.3, 1);
+  transition: transform 0.35s var(--ease), opacity 0.15s;
 }
 
-.card:hover .card__preview-img {
-  transform: scale(1.04);
-}
-
+/* 絵の上を通る光。触れたときに 1 回、開くのを待つ間は繰り返す */
 .card__preview::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.14) 50%, transparent 60%);
   transform: translateX(-120%);
-  transition: transform 0.6s ease;
 }
 
-.card:hover .card__preview::after {
-  transform: translateX(120%);
+@keyframes shine {
+  to {
+    transform: translateX(120%);
+  }
 }
 
-.card__preview-tone {
-  position: relative;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.82);
-  padding: 0.2rem 0.55rem;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: var(--r-pill);
-  background: rgba(0, 0, 0, 0.28);
-  backdrop-filter: blur(4px);
+.card.htmx-request .card__preview-img {
+  opacity: 0.6;
+}
+
+.card.htmx-request .card__preview::after {
+  animation: shine 0.9s ease infinite;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-5px);
+    border-color: hsl(var(--hue, 40) 40% 55% / 0.45);
+    box-shadow: var(--sh-lg);
+  }
+
+  .card:hover .card__preview-img {
+    transform: scale(1.04);
+  }
+
+  .card:hover .card__preview::after {
+    transform: translateX(120%);
+    transition: transform 0.35s ease;
+  }
+
+  .btn:hover,
+  .chip:hover {
+    border-color: var(--accent);
+  }
+
+  .btn--icon:hover svg {
+    rotate: 90deg;
+  }
 }
 
 .card__body {
+  flex: 1; /* 同じ段で、業種と作風の並びを下端にそろえる */
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  padding: 1.05rem 1.15rem 1.25rem;
+  gap: 0.45rem;
+  padding: 0.75rem 0.75rem 0.85rem;
 }
 
 .card__title {
   font-family: var(--font-display);
-  font-size: 1.18rem;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: -0.015em;
-  line-height: 1.15;
+  line-height: 1.25;
   margin: 0;
+  text-wrap: balance;
 }
 
+/* スマホの 2 列では、絵・名前・業種だけにする (ひとことは詳細の「解説」にある) */
 .card__summary {
-  font-size: 0.86rem;
+  font-size: 0.9rem;
   color: var(--muted);
   margin: 0;
-  display: -webkit-box;
+  display: none;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
@@ -332,225 +492,426 @@ body::after {
 .card__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 0.2rem;
+  gap: 0.25rem 0.4rem;
+  margin-top: auto;
 }
 
 .tag {
   font-family: var(--font-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  letter-spacing: 0;
   text-transform: uppercase;
   color: var(--muted);
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  padding: 0.14rem 0.5rem;
-  background: rgba(0, 0, 0, 0.2);
 }
 
 .tag--industry {
   color: var(--accent);
-  border-color: hsl(43 50% 60% / 0.3);
 }
 
-/* 無限スクロール番兵 (不可視) */
-.sentinel {
-  grid-column: 1 / -1;
-  height: 1px;
-}
+@media (min-width: 640px) {
+  .card__body {
+    gap: 0.5rem;
+    padding: 1.05rem 1.15rem 1.25rem;
+  }
 
-/* 空状態 */
-.empty {
-  grid-column: 1 / -1;
-  text-align: center;
-  padding: 5rem 1rem;
-  color: var(--muted);
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  letter-spacing: 0.01em;
-}
+  .card__title {
+    font-size: 1.18rem;
+  }
 
-/* ---------- Modal ---------- */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(6, 5, 7, 0.72);
-  backdrop-filter: blur(6px) saturate(120%);
-  display: grid;
-  place-items: center;
-  padding: clamp(0.75rem, 3vw, 2.5rem);
-  z-index: 50;
-  view-transition-name: modal;
-  animation: overlay-in 0.2s ease both;
-}
+  .card__summary {
+    display: -webkit-box;
+  }
 
-@keyframes overlay-in {
-  from {
-    opacity: 0;
+  .card__meta {
+    padding-top: 0.2rem;
+  }
+
+  .tag {
+    letter-spacing: 0.04em;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 0.14rem 0.5rem;
+    background: rgba(0, 0, 0, 0.2);
+  }
+
+  .tag--industry {
+    border-color: hsl(43 50% 60% / 0.3);
   }
 }
 
+/* 無限スクロール番兵。失敗したときは「続きを見る」のまま残る */
+.sentinel {
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin-top: 0.5rem;
+}
+
+.sentinel__busy,
+.sentinel.htmx-request .sentinel__idle {
+  display: none;
+}
+
+.sentinel.htmx-request .sentinel__busy {
+  display: inline;
+}
+
+/* 空状態・404 */
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: clamp(2.5rem, 8vw, 5rem) 1rem;
+  color: var(--muted);
+}
+
+.empty p {
+  margin: 0 0 1.5rem;
+  font-size: 1.1rem;
+}
+
+/* 通信の失敗の知らせ (空のときは出さない) */
+.notice {
+  position: fixed;
+  inset: auto 1rem 1rem;
+  z-index: 30;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 0.9rem 1.2rem;
+  color: #1a1610;
+  background: var(--accent);
+  border-radius: var(--r-inner);
+  box-shadow: var(--sh-lg);
+  white-space: pre-line;
+  animation: rise-in 0.25s var(--ease);
+}
+
+.notice:empty {
+  display: none;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* ---------- Modal ---------- */
+/* 暗転は残り続ける #modal-root が持つ。窓は閉じると外れるので、明るく戻る動きをここで見せる */
+#modal-root::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(6, 5, 7, 0.76);
+  backdrop-filter: blur(6px) saturate(120%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s, visibility 0.25s;
+}
+
+#modal-root:has(dialog[open])::before {
+  opacity: 1;
+  visibility: visible;
+}
+
 .modal {
-  position: relative;
-  width: min(980px, 100%);
-  max-height: 90vh;
-  display: flex;
-  flex-direction: column;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  width: min(1200px, 100% - 4rem);
+  max-width: none;
+  height: min(900px, 100dvh - 4rem);
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  color: var(--ink);
   background: linear-gradient(180deg, #1a181c, #131115);
   border: 1px solid var(--line);
   border-radius: var(--r-panel);
   overflow: hidden;
+  overscroll-behavior: contain; /* 窓の中の流しを後ろの一覧に伝えない */
   box-shadow: var(--sh-lg), inset 0 1px 0 var(--hi);
-  animation: modal-in 0.32s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.modal::backdrop {
+  background: none;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.modal[open] {
+  display: grid;
+  grid-template:
+    "head head" auto
+    "tabs open" auto
+    "body body" minmax(0, 1fr) / minmax(0, 1fr) auto;
+  gap: 0.9rem 1rem;
+  padding: 1rem 1.25rem 1.25rem;
+  animation: modal-in 0.28s var(--ease);
 }
 
 @keyframes modal-in {
   from {
     opacity: 0;
-    transform: translateY(18px) scale(0.97);
+    transform: translateY(18px) scale(0.98);
   }
 }
 
 .modal__head {
+  grid-area: head;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.15rem 1.4rem;
-  border-bottom: 1px solid var(--line-soft);
 }
 
-.modal__head strong {
+.modal__title {
+  margin: 0;
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: -0.01em;
+  line-height: 1.25;
+  outline: none; /* 開いたときにフォーカスを置く所。操作はできないので枠は出さない */
 }
 
+/* 3 つの札。選んだ印は 1 枚の紙で、札を移るたびに頁をめくるように返る。
+   動きの手本: UI Moments「Leaf Tabs」(MIT, (c) 2026 guanmo-ai) */
 .modal__tabs {
-  display: flex;
-  gap: 0.3rem;
-  padding: 0.7rem 1.4rem 0;
+  --i: 0;
+  grid-area: tabs;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: min(100%, 24rem);
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: var(--r-pill);
+  perspective: 520px;
+}
+
+.modal__tabs::before {
+  content: "";
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: calc((100% - 8px) / 3);
+  background: linear-gradient(100deg, #514a53, #3a343c 55%, #453f47);
+  border-radius: var(--r-pill);
+  box-shadow: var(--sh-sm), inset 0 0 0 1px var(--line-strong);
+  transform: translateX(calc(var(--i) * 100%)) rotateY(calc(var(--i) * -180deg));
+  transition: transform 0.35s cubic-bezier(0.45, 0.05, 0.25, 1);
+}
+
+.modal:has(#mtab-code:checked) .modal__tabs {
+  --i: 1;
+}
+
+.modal:has(#mtab-desc:checked) .modal__tabs {
+  --i: 2;
 }
 
 .modal__tab {
-  font: inherit;
-  font-size: 0.82rem;
-  padding: 0.45rem 0.95rem;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 10px 10px 0 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  font-size: 0.875rem;
   color: var(--muted);
-  cursor: pointer;
-  transition: color 0.15s, background 0.15s;
+  transition: color 0.2s 0.1s;
 }
 
+.modal__tab:has(:checked),
 .modal__tab:hover {
   color: var(--ink);
 }
 
+.modal__open {
+  grid-area: open;
+  align-self: center;
+}
+
 .modal__body {
-  flex: 1;
-  overflow: auto;
-  padding: 1.25rem 1.4rem 1.6rem;
-}
-
-.modal__preview {
-  width: 100%;
-  height: 60vh;
-  border: 1px solid var(--line);
-  border-radius: var(--r-btn);
-  background: #fff;
-  box-shadow: var(--sh-md);
-}
-
-.modal__code {
-  margin: 0;
-  white-space: pre;
-  overflow: auto;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  line-height: 1.7;
-  color: #d7d2c8;
-  background: #0c0b0e;
-  border: 1px solid var(--line);
-  border-radius: var(--r-btn);
-  padding: 1.1rem 1.2rem;
-  box-shadow: inset 0 1px 0 var(--hi);
-}
-
-.modal__close {
-  font: inherit;
-  font-size: 1.05rem;
-  display: grid;
-  place-items: center;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: var(--r-pill);
-  color: var(--ink);
-  width: 2.2rem;
-  height: 2.2rem;
-  cursor: pointer;
-  box-shadow: var(--sh-sm), inset 0 1px 0 var(--hi);
-  transition: transform 0.15s, background 0.15s, border-color 0.15s;
-}
-
-.modal__close:hover {
-  transform: rotate(90deg);
-  background: rgba(255, 255, 255, 0.08);
-  border-color: var(--muted);
-}
-
-.modal__panel--desc a,
-.modal__panel--desc p {
-  font-size: 0.92rem;
-}
-
-.modal__panel--desc a {
-  color: var(--accent);
-  text-decoration: none;
-  border-bottom: 1px solid hsl(43 50% 60% / 0.4);
-}
-
-/* CSS ラジオによるタブ切替 (JS なし)。:has() は Chrome/Safari/Firefox 対応。 */
-.modal__radio {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
+  grid-area: body;
 }
 
 .modal__panel {
   display: none;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--r-inner);
 }
 
 .modal:has(#mtab-preview:checked) .modal__panel--preview,
 .modal:has(#mtab-code:checked) .modal__panel--code,
 .modal:has(#mtab-desc:checked) .modal__panel--desc {
   display: block;
+  animation: panel-in 0.25s ease;
 }
 
-.modal:has(#mtab-preview:checked) label[for="mtab-preview"],
-.modal:has(#mtab-code:checked) label[for="mtab-code"],
-.modal:has(#mtab-desc:checked) label[for="mtab-desc"] {
-  color: var(--ink);
-  background: var(--surface-2);
-  border-color: var(--line-soft);
-  border-bottom-color: transparent;
+@keyframes panel-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* 実物が描かれるまでは、一覧の絵を暗くして下に敷いておく */
+.modal__panel--preview {
+  position: relative;
+  background: #55505a top / cover;
+  background-blend-mode: multiply;
+}
+
+.modal__wait {
+  position: absolute;
+  inset: 40% 0 auto;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 0.6rem 1.1rem;
+  background: rgba(11, 10, 12, 0.86);
+  border-radius: var(--r-pill);
+}
+
+.modal__preview {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  color-scheme: light; /* 読み込み中の枠を透けさせる */
+}
+
+.modal__code {
+  height: 100%;
+  margin: 0;
+  overflow: auto;
+  overscroll-behavior: none contain;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: #d7d2c8;
+  background: #0c0b0e;
+  border-radius: inherit;
+  padding: 1.1rem 1.2rem;
+}
+
+.modal__code:focus-visible {
+  outline-offset: -2px;
+}
+
+.modal__panel--desc {
+  overflow: auto;
+}
+
+.modal__panel--desc img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-inner);
+}
+
+.modal__panel--desc dl {
+  margin: 1.25rem 0 0;
+}
+
+.modal__panel--desc dt {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.modal__panel--desc dd {
+  margin: 0.1rem 0 1rem;
+}
+
+@media (min-width: 900px) {
+  .modal:has(#mtab-desc:checked) .modal__panel--desc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    align-items: start;
+    gap: 2rem;
+  }
+
+  .modal__panel--desc dl {
+    margin: 0.25rem 0 0;
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .modal {
+    width: 100%;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .modal[open] {
+    grid-template:
+      "head" auto
+      "tabs" auto
+      "body" minmax(0, 1fr)
+      "open" auto / minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.75rem 1rem 1rem;
+  }
+
+  .modal__tabs {
+    width: 100%;
+  }
+
+  .modal__open {
+    align-self: auto;
+  }
+}
+
+/* スマホの横向き。操作を 1 段にまとめて、実物の高さを残す */
+@media (min-width: 640px) and (max-height: 500px) {
+  .modal {
+    width: 100%;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .modal[open] {
+    grid-template:
+      "tabs open head" auto
+      "body body body" minmax(0, 1fr) / 18rem auto minmax(0, 1fr);
+    gap: 0.5rem 1rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .modal__title {
+    font-size: 1rem;
+  }
 }
 
 /* ---------- View Transitions ---------- */
 /* 非対応ブラウザでは単にフラグメントが差し替わる (グレースフルデグレード)。 */
-@media (prefers-reduced-motion: no-preference) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: 0.28s;
-  }
+/* 補間するのはカードだけ。頁全体を写し取ると、切り替えの途中に押した次の札が効かなくなる */
+:root {
+  view-transition-name: none;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.28s;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card,
-  .modal,
-  .modal-overlay {
-    animation: none;
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

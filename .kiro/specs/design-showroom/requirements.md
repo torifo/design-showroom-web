@@ -32,6 +32,9 @@ Bun + Hono で TSX フラグメントをレンダリングする。
 - IF 複数の業種またはトーンが選択される THEN THE SYSTEM SHALL いずれかに合致する
   スタディ (OR 条件、カテゴリ間は AND) を返す
 - WHEN フィルタが未選択である THE SYSTEM SHALL 全スタディを対象とする
+- WHEN フィルタが変わる THE SYSTEM SHALL 件数を表示し、選んだ業種を URL (`/?industry=`) に反映する。
+  その URL を開くと同じ一覧を返す
+- IF 通信に失敗する THEN THE SYSTEM SHALL 知らせを表示し、押したチェックを元に戻す
 
 ### US-003: 無限スクロールで追加読み込みする
 **As a** ショールーム閲覧者 **I want to** スクロールするだけで次のカードが読み込まれる
@@ -44,6 +47,7 @@ Bun + Hono で TSX フラグメントをレンダリングする。
   番兵要素も付けない
 - IF 追加読み込み時もフィルタ条件が指定されている THEN THE SYSTEM SHALL 同じフィルタ条件で
   ページネーションする
+- IF 追加読み込みの通信に失敗する THEN THE SYSTEM SHALL 「続きを見る」を残し、押すとやり直せるようにする
 
 ### US-004: 詳細モーダルでコードと解説を見る
 **As a** ショールーム閲覧者 **I want to** カードをクリックして詳細を開く
@@ -58,8 +62,9 @@ Bun + Hono で TSX フラグメントをレンダリングする。
   3 つの内容を提供する
 - WHEN 閲覧者がコードを表示する THE SYSTEM SHALL 当該スタディの TSX ソースを
   テキストとして返す (`/studies/:id/source`)
-- WHEN 閲覧者がブラウザの「戻る」を押す THE SYSTEM SHALL モーダルを閉じて
-  直前の一覧状態に戻る
+- WHEN 閲覧者がブラウザの「戻る」・×・Esc・外側のいずれかで閉じる THE SYSTEM SHALL 直前の一覧状態
+  (絞り込み・読み込んだ件数・スクロール位置) に戻り、開いたカードへフォーカスを返す
+- WHEN `/showroom/:id` を直接開く・読み直す THE SYSTEM SHALL 一覧にモーダルを重ねた完全な HTML を返す
 
 ### US-005: スタディ本体を単体表示する
 **As a** ショールーム閲覧者 **I want to** デザインスタディを自己完結したフルページで見る
@@ -87,7 +92,7 @@ WHEN `GET /components?industry=&tone=&page=N` を受ける THE SYSTEM SHALL フ�
 ### FR-003: 詳細モーダル配信
 **Priority:** P0 **Persona:** 閲覧者
 WHEN `GET /showroom/:id` を受ける THE SYSTEM SHALL モーダルフラグメント
-(プレビュー iframe・コードタブ・解説) を返す。
+(プレビュー iframe・コードタブ・解説) を返す。HTMX からの要求でなければ完全ページにして返す。
 **Rationale:** 詳細はオンデマンドで取得し初期ペイロードを軽くする。
 
 ### FR-004: スタディ本体・ソース配信
@@ -112,7 +117,7 @@ THE SYSTEM SHALL 既存 `design-*` スキル群 (8 業種 × 約 4 トーン) �
 
 - **Performance:** グリッド/モーダルの各フラグメントは 1 リクエスト 1 ラウンドトリップで完結する。
   ページサイズは最大 10 件。
-- **No client build:** クライアントに配信する JS は HTMX (同梱) のみ。WebPack/Vite 等の
+- **No client build:** クライアントに配信する JS は HTMX (同梱) と、属性に書く短い処理のみ。WebPack/Vite 等の
   クライアント側ビルドパイプラインを使用しない。
 - **Cross-browser:** 遷移は CSS View Transitions に依存するが、非対応ブラウザでも
   フラグメント差し替え自体は機能する (グレースフルデグレード)。

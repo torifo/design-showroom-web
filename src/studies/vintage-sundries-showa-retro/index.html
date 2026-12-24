@@ -3,26 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>喫茶 三日月 — KISSA MIKAZUKI｜昭和レトロの古道具と古レコード</title>
+  <title>喫茶　三日月 — KISSA MIKAZUKI｜昭和レトロの古道具と古レコード</title>
   <meta name="description" content="戦後昭和の純喫茶、その匂いのする道具を扱う。ガラス食器、レコード、看板、ホーロー。" />
+  <meta name="theme-color" content="#221208" />
+  <link rel="canonical" href="https://design.vintage-sundries-showa-retro.riumu.net/" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23221208'/><path d='M18.67 5.33A11 11 0 1 1 5.5 19.27 9.6 9.6 0 1 0 18.67 5.33z' fill='%23e89234'/></svg>" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="喫茶　三日月｜昭和の灯を、いまも一杯。" />
+  <meta property="og:description" content="戦後昭和の純喫茶、その匂いのする道具を扱う。ガラス食器、レコード、看板、ホーロー。" />
+  <meta property="og:url" content="https://design.vintage-sundries-showa-retro.riumu.net/" />
+  <meta property="og:image" content="https://design.vintage-sundries-showa-retro.riumu.net/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="「昭和の灯を、いまも一杯。」の看板文字と、クリームソーダ、レコードの挿絵" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Reggae+One&family=Hina+Mincho&family=Klee+One:wght@400;600&family=Yuji+Syuku&family=DotGothic16&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reggae+One&family=Hina+Mincho&family=Klee+One&family=Yuji+Syuku&family=DotGothic16&display=swap" rel="stylesheet">
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    :where(html,body){
-      line-break:strict;
-      word-break:normal;
-      overflow-wrap:break-word;
-      hanging-punctuation:allow-end;
-    }
-    :where(h1,h2,h3,h4,p,li,dt,dd,figcaption,blockquote,a,span,small,strong,em,button){
-      line-break:strict;
-      word-break:auto-phrase;
-      overflow-wrap:break-word;
-    }
-    :where(h1,h2,h3,h4,[class*=title],[class*=brand],[class*=label],[class*=tag],[class*=kanban],[class*=seal]){text-wrap:balance}
-    :where(p,li,dd,figcaption,blockquote){text-wrap:pretty}
     :root{
       --cha:#3a2418;          /* 深焙煎ブラウン */
       --cha-koi:#221208;       /* 焦げ茶 */
@@ -33,21 +32,32 @@
       --midori:#3a8f7e;        /* クリームソーダ */
       --orange:#e89234;        /* ランプの灯り */
       --shinchu:#b08940;       /* 真鍮 */
-      --kuro:#1a1212;
+      /* 上の色は線・丸・影の飾り用。文字と、文字を載せる地には濃いほうを使う（4.5:1 以上） */
+      --aka-koi:#b23030;
+      --midori-koi:#256b5d;
+      --shinchu-koi:#7a5a20;
       --font-kanban:'Reggae One','Hina Mincho',serif;
       --font-hina:'Hina Mincho',serif;
       --font-syuku:'Yuji Syuku','Hina Mincho',serif;
       --font-tegaki:'Klee One','Hina Mincho',serif;
       --font-dot:'DotGothic16',monospace;
+      --obi:68px;              /* 頭の帯の高さ */
+      --ma:4rem;               /* 節の間隔 */
+      --yoko:max(clamp(1.2rem,4vw,3rem),(100% - 1240px)/2);  /* 左右の余白 */
+      --furi:cubic-bezier(.3,1.5,.5,1);  /* ひもと札の戻り */
     }
-    html{scroll-behavior:smooth}
+    @media(min-width:760px){:root{--obi:80px;--ma:6rem}}
+    html{scroll-padding-top:calc(var(--obi) + 14px)}
     body{
       background:var(--butter);
       color:var(--cha);
       font-family:var(--font-tegaki);
       line-height:1.8;
-      overflow-x:hidden;
       letter-spacing:.04em;
+      line-break:strict;
+      word-break:normal;
+      overflow-wrap:break-word;
+      hanging-punctuation:allow-end;
       background-image:
         repeating-linear-gradient(0deg,
           transparent 0,transparent 32px,
@@ -65,47 +75,110 @@
       z-index:1;
     }
     main,header,footer,section{position:relative;z-index:2}
+    main>section{padding:var(--ma) var(--yoko)}
     a{color:inherit;text-decoration:none}
+    ul{list-style:none}
+    p,li,dd{text-wrap:pretty}
+    p{word-break:keep-all}  /* 本文は、句読点と <wbr> を入れた文節の切れ目だけで折る */
+    h2,h3{font-family:var(--font-kanban);font-weight:400;line-height:1.4;text-wrap:balance}
+    h2 small{
+      display:block;
+      font-family:var(--font-dot);
+      font-size:max(.4em,.8rem);
+      letter-spacing:.3em;
+      color:var(--shinchu-koi);
+      margin-top:.5em;
+    }
+    .ph{display:inline-block}  /* 折れてよい所で区切った語のまとまり */
+    :focus-visible{outline:3px solid var(--aka-koi);outline-offset:3px}
+    :is(header,.osh-band,footer) :focus-visible{outline-color:var(--orange)}
+    .skip{
+      position:fixed;top:0;left:1rem;z-index:60;
+      display:flex;align-items:center;min-height:48px;padding:0 1.4em;
+      background:var(--butter-asa);
+      font-family:var(--font-kanban);
+      translate:0 -110%;
+      transition:translate .2s;
+    }
+    .skip:focus{translate:0 0}
+
+    /* ─── ボタン（標準と小の 2 つ） ─── */
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:.6em;
+      min-height:48px;
+      padding:0 1.6em;
+      border:2px solid var(--butter);
+      border-radius:0;
+      background:var(--aka-koi);
+      color:var(--butter-asa);
+      box-shadow:4px 4px 0 var(--butter-asa);
+      font:400 1rem/1.2 var(--font-kanban);
+      letter-spacing:.15em;
+      white-space:nowrap;
+      cursor:pointer;
+      transition:translate .2s,box-shadow .2s;
+    }
+    .btn:active{translate:3px 3px;box-shadow:1px 1px 0 var(--butter-asa);transition-duration:.06s}
+    .btn-ko{font-size:.875rem;padding:0 .9em;background:none;color:var(--butter);box-shadow:none}
+    .btn-ko:active{translate:none;scale:.97;box-shadow:none}
+    @media(hover:hover){
+      .btn:hover:not(:active){translate:-2px -2px;box-shadow:6px 6px 0 var(--butter-asa)}
+      .btn-ko:hover:not(:active){translate:none;box-shadow:inset 0 0 0 2px var(--butter)}
+    }
+
+    /* 下線が伸びるリンク */
+    .ten a,.ashi a{
+      display:inline-flex;align-items:center;
+      min-height:48px;
+      white-space:nowrap;
+      background:linear-gradient(var(--aka),var(--aka)) 0 calc(50% + 1em)/0 2px no-repeat;
+      transition:background-size .25s,scale .15s;
+    }
+    .ten a:hover,.ashi a:hover{background-size:100% 2px}
+    .ten a:active,.ashi a:active{scale:.97}
 
     /* ─── 看板ヘッダー ─── */
     header{
       background:var(--cha-koi);
       color:var(--butter);
-      padding:.7rem clamp(1rem,4vw,3rem);
+      min-height:var(--obi);
+      padding-inline:var(--yoko);
       display:flex;
       align-items:center;
-      justify-content:space-between;
       gap:1rem;
       position:sticky;top:0;z-index:50;
       border-bottom:3px solid var(--aka);
       box-shadow:0 6px 0 var(--aka-yami);
     }
     .kanban{
-      font-family:var(--font-kanban);
-      font-size:clamp(1.4rem,2.5vw,1.9rem);
-      letter-spacing:.1em;
-      color:var(--butter);
       display:flex;
       align-items:center;
-      gap:.8rem;
+      gap:.5em;
+      min-height:48px;
+      font-family:var(--font-kanban);
+      font-size:clamp(1.2rem,6.2vw,1.4rem);
+      letter-spacing:.1em;
       white-space:nowrap;
     }
+    .kanban .na span{margin-left:.35em}
     .kanban .moon{
       width:1.4em;height:1.4em;
       border-radius:50%;
-      background:radial-gradient(circle at 35% 35%,var(--butter),var(--orange) 70%,transparent 71%);
-      box-shadow:inset -6px -6px 0 0 var(--cha-koi);
-      transform:rotate(-15deg);
+      background:radial-gradient(circle at 72% 72%,var(--butter),var(--orange) 60%);
+      mask:radial-gradient(circle .6em at 38% 38%,transparent 97%,#000);
+      rotate:-12deg;
+      transition:rotate .35s var(--furi);
     }
-    nav.ten ul{list-style:none;display:flex;gap:clamp(1rem,2vw,1.8rem);font-family:var(--font-hina);font-size:.85rem;letter-spacing:.25em}
-    nav.ten li,nav.ten a{white-space:nowrap}
-    nav.ten a{color:var(--butter);padding-bottom:.2em;border-bottom:2px solid transparent;transition:border-color .3s}
-    nav.ten a:hover{border-bottom-color:var(--aka)}
+    .kanban:hover .moon{rotate:14deg}
+    .kanban:active .moon{scale:.9}
+    .ten{margin-left:auto}
+    .ten ul{font-family:var(--font-hina);letter-spacing:.25em}
     .open-rondo{
       font-family:var(--font-dot);
-      font-size:.78rem;
+      font-size:.85rem;
       letter-spacing:.15em;
       color:var(--butter-asa);
+      white-space:nowrap;
       display:flex;align-items:center;gap:.5em;
     }
     .open-rondo::before{
@@ -114,86 +187,211 @@
       animation:blink 1.6s ease-in-out infinite;
     }
     @keyframes blink{50%{opacity:.4}}
+    #site-menu{inset:auto;width:auto;border:0;background:none;color:inherit;overflow:visible}
+
+    /* 狭い画面：お品書きの札が、ひもに吊られて帯から下りてくる */
+    @media(max-width:759.98px){
+      .menu-btn path{transform-box:fill-box;transform-origin:center;transition:translate .25s,rotate .25s}
+      .ten:has(#site-menu:popover-open) path:first-child{translate:0 4px;rotate:45deg}
+      .ten:has(#site-menu:popover-open) path:last-child{translate:0 -4px;rotate:-45deg}
+      #site-menu{
+        position:fixed;top:calc(var(--obi) + 6px);right:var(--yoko);
+        width:15rem;padding:16px 4px 4px 0;
+        background:
+          linear-gradient(var(--cha-koi),var(--cha-koi)) 2rem 0/2px calc(100% - 2rem) no-repeat,
+          linear-gradient(var(--cha-koi),var(--cha-koi)) calc(100% - 2.25rem) 0/2px calc(100% - 2rem) no-repeat;
+        opacity:0;translate:0 -18px;
+        transition-property:opacity,translate,display,overlay;
+        transition-duration:.28s;
+        transition-timing-function:var(--furi);
+        transition-behavior:allow-discrete;
+      }
+      #site-menu:popover-open{opacity:1;translate:0 0}
+      #site-menu::backdrop{
+        top:calc(var(--obi) + 6px);
+        background:rgba(34,18,8,.55);
+        opacity:0;
+        transition-property:opacity,display,overlay;
+        transition-duration:.28s;
+        transition-behavior:allow-discrete;
+      }
+      #site-menu:popover-open::backdrop{opacity:1}
+      #site-menu li{transition:translate .28s var(--furi)}
+      #site-menu li:nth-child(2){transition-delay:.03s}
+      #site-menu li:nth-child(3){transition-delay:.06s}
+      #site-menu li:nth-child(4){transition-delay:.09s}
+      @starting-style{
+        #site-menu:popover-open{opacity:0;translate:0 -18px}
+        #site-menu:popover-open::backdrop{opacity:0}
+        #site-menu:popover-open li{translate:0 -14px}
+      }
+      #site-menu ul{display:grid;gap:10px}
+      #site-menu a,.open-rondo{
+        justify-content:center;
+        border:2px solid var(--cha-koi);
+        box-shadow:4px 4px 0 var(--cha-koi);
+      }
+      #site-menu a{
+        display:flex;
+        min-height:52px;
+        color:var(--cha-koi);
+        font-size:1.125rem;
+        background:
+          radial-gradient(circle at 31px 8px,var(--cha-koi) 2.4px,transparent 3px),
+          radial-gradient(circle at calc(100% - 31px) 8px,var(--cha-koi) 2.4px,transparent 3px),
+          repeating-linear-gradient(177deg,transparent 0 8px,rgba(122,90,32,.16) 8px 9px),
+          var(--butter);
+      }
+      #site-menu a:active{background-color:var(--butter-asa)}
+      #site-menu a:focus-visible{outline-color:var(--aka-koi);outline-offset:-7px}
+      .open-rondo{min-height:44px;margin-top:10px;background:var(--cha-koi);border-color:var(--butter)}
+    }
+    @media(min-width:760px){
+      .kanban{font-size:clamp(1.4rem,2.5vw,1.9rem)}
+      .menu-btn{display:none}
+      .ten{flex:1}
+      #site-menu{position:static;display:flex;align-items:center;justify-content:space-between}
+      #site-menu ul{display:flex;gap:clamp(1rem,2vw,1.8rem);margin-inline:auto;font-size:.9rem}
+    }
 
     /* ─── ヒーロー（看板広告風） ─── */
     .hero{
-      padding:clamp(3rem,6vw,5rem) clamp(1.2rem,4vw,3rem) clamp(4rem,7vw,6rem);
+      --ji:clamp(2.4rem,12.4vw,4.4rem);  /* 大見出しの字の大きさ。ひもと光の位置もこれで決まる */
+      padding-top:clamp(2.25rem,6vw,5rem);
       display:grid;
-      grid-template-columns:1fr;
+      grid-template-columns:minmax(0,1fr);
       gap:clamp(2rem,4vw,3.5rem);
       align-items:center;
     }
-    @media(min-width:880px){.hero{grid-template-columns:1.2fr .9fr}}
-    .hero-title{
-      position:relative;
-    }
+    @media(min-width:880px){.hero{--ji:min(7.4vw,6.2rem);grid-template-columns:1.2fr .9fr}}
     .ribbon{
       display:inline-block;
-      background:var(--aka);
+      background:var(--aka-koi);
       color:var(--butter);
       font-family:var(--font-kanban);
       font-size:.95rem;
-      letter-spacing:.45em;
+      letter-spacing:clamp(.2em,(100vw - 18rem)*.1,.45em);
+      white-space:nowrap;
       padding:.6em 1.6em .6em 2em;
-      position:relative;
-      clip-path:polygon(0 0, 100% 0, 95% 50%, 100% 100%, 0 100%);
+      clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%);
       margin-bottom:1.5rem;
-      box-shadow:4px 4px 0 var(--cha-koi);
+      position:relative;z-index:1;  /* 灯の明るみより手前 */
     }
     .hero h1{
-      font-family:var(--font-kanban);
-      font-weight:400;
-      font-size:clamp(2.8rem,8vw,6.2rem);
-      line-height:1.1;
+      font:400 var(--ji)/1.1 var(--font-kanban);
       color:var(--aka-yami);
       letter-spacing:.02em;
       text-shadow:
-        3px 3px 0 var(--butter-asa),
-        6px 6px 0 var(--cha-koi);
+        .03em .03em 0 var(--butter-asa),
+        .06em .06em 0 var(--cha-koi);
     }
     .hero h1 .row2{
       display:block;
       color:var(--cha);
-      text-shadow:3px 3px 0 var(--butter-asa);
+      text-shadow:.03em .03em 0 var(--butter-asa);
       margin-top:.1em;
     }
+    .hero h1 .ippai{margin-left:.38em}  /* ひもが通るすき間 */
     .hero h1 .neon{
-      color:var(--midori);
-      text-shadow:
-        0 0 4px rgba(58,143,126,.8),
-        0 0 12px rgba(58,143,126,.5),
-        3px 3px 0 var(--cha-koi);
+      color:#33826f;
+      text-shadow:.03em .03em 0 var(--cha-koi);
       font-family:var(--font-syuku);
+      transition:color .35s;
     }
+
+    /* 灯：ひもを引くと、つく・消える（.kie が消えた姿） */
+    .akari{position:relative;isolation:isolate}
+    .akari::before,.akari::after{content:"";position:absolute;z-index:-1;pointer-events:none;transition:opacity .35s}
+    .akari::before{  /* 落ちる光 */
+      --naga:calc(var(--ji)*1.4 + 17rem);
+      --naka:calc(var(--ji)*3.57 + var(--yoko));
+      inset:calc(var(--ji)*.95) calc(-1*var(--yoko)) auto;
+      height:var(--naga);
+      background:conic-gradient(from 149deg at var(--naka) 0,transparent,rgba(255,205,110,.75) 9deg 53deg,transparent 62deg);
+      mask:radial-gradient(circle var(--naga) at var(--naka) 0,#000 8%,transparent);
+    }
+    .akari::after{  /* 灯のまわりの明るみ */
+      left:calc(var(--ji)*2.17);top:calc(var(--ji)*-.78);
+      width:calc(var(--ji)*2.8);aspect-ratio:1;
+      background:radial-gradient(circle closest-side,rgba(255,214,120,.95),rgba(255,196,94,.5) 45%,transparent);
+    }
+    .hero::before{  /* 消えたときの薄暗がり */
+      content:"";position:absolute;inset:0;z-index:-1;
+      background:linear-gradient(rgba(84,44,14,.36),rgba(84,44,14,.24) 65%,transparent);
+      opacity:0;
+      pointer-events:none;
+      transition:opacity .35s;
+    }
+    .hero-art{transition:filter .35s}
+    .kie::before{opacity:1}
+    .kie .akari::before,.kie .akari::after{opacity:0}
+    .kie h1 .neon{color:#1f5a4d}
+    .kie .hero-art{filter:brightness(.78)}
+    .kie .record::before{animation-play-state:paused}
+    .himo{
+      --tama:calc(11px + var(--ji)*.09);
+      position:absolute;
+      left:calc(var(--ji)*3.25);top:calc(var(--ji)*.88);
+      height:calc(var(--ji)*1.42);
+      transform-origin:50% 0;
+      clip-path:inset(0 -60px -70px);  /* ひもの上の端は灯の字の下に隠す */
+    }
+    #himo{
+      position:absolute;left:-24px;bottom:-24px;
+      width:48px;height:48px;
+      border:0;border-radius:50%;
+      background:none;
+      font:inherit;
+      cursor:grab;
+      touch-action:none;user-select:none;
+      -webkit-tap-highlight-color:transparent;
+      transition:translate .45s var(--furi);
+    }
+    #himo::before{
+      content:"";position:absolute;left:23px;bottom:24px;
+      width:2px;height:calc(var(--ji)*1.42 + 50px);
+      background:var(--shinchu-koi);
+    }
+    #himo::after{
+      content:"";position:absolute;inset:calc(50% - var(--tama)/2);
+      border:2px solid var(--cha-koi);border-radius:50%;
+      background:var(--orange);
+      box-shadow:2px 2px 0 var(--cha-koi);
+      transition:background-color .3s;
+    }
+    .kie #himo::after{background-color:var(--shinchu)}
+    @media(hover:hover){#himo:hover{translate:0 5px}}
+    #himo:active{translate:0 8px;transition-duration:.08s;cursor:grabbing}
+
     .hero-sub{
       font-family:var(--font-hina);
       font-size:clamp(1rem,1.4vw,1.15rem);
-      margin-top:2rem;
+      margin-top:calc(var(--ji)*.14 + 2.1rem);
       max-width:36em;
       line-height:2.1;
-      color:var(--cha);
     }
     .hero-stamps{
-      margin-top:2.5rem;
-      display:flex;flex-wrap:wrap;gap:1rem 1.5rem;
+      margin-top:2.25rem;
+      display:flex;flex-wrap:wrap;gap:.9rem 1rem;
     }
     .stamp{
       font-family:var(--font-dot);
-      font-size:.78rem;
-      letter-spacing:.15em;
-      padding:.6em 1.2em;
+      font-size:.82rem;
+      letter-spacing:.08em;
+      padding:.5em 1.1em;
       border:2px dashed var(--cha);
-      color:var(--cha);
       transform:rotate(-2deg);
-      background:rgba(244,228,193,.6);
+      background:var(--butter);
     }
-    .stamp:nth-child(2){transform:rotate(1.5deg);border-color:var(--aka);color:var(--aka)}
-    .stamp:nth-child(3){transform:rotate(-1deg);border-color:var(--midori);color:var(--midori)}
+    .stamp:nth-child(2){transform:rotate(1.5deg);border-color:var(--aka);color:var(--aka-koi)}
+    .stamp:nth-child(3){transform:rotate(-1deg);border-color:var(--midori);color:var(--midori-koi)}
 
     /* ヒーロー画 — レコード盤 + クリームソーダ */
     .hero-art{
       position:relative;
-      height:clamp(280px,40vw,420px);
+      width:100%;max-width:32rem;
+      aspect-ratio:8/7;  /* 高さを画面の幅から決めると、中くらいの画面で盤とグラスが枠からはみ出す */
+      margin-inline:auto;
     }
     .record{
       position:absolute;
@@ -201,33 +399,35 @@
       width:75%;aspect-ratio:1;
       border-radius:50%;
       background:
-        radial-gradient(circle,var(--aka) 0,var(--aka-yami) 15%,var(--aka-yami) 17%,var(--cha-koi) 18%,var(--cha-koi) 100%);
-      box-shadow:8px 8px 0 var(--cha-koi),0 12px 30px rgba(0,0,0,.25);
+        conic-gradient(from 18deg,transparent,rgba(255,255,255,.1) 22deg,transparent 48deg 180deg,rgba(255,255,255,.08) 206deg,transparent 232deg),
+        repeating-radial-gradient(circle,rgba(255,255,255,.04) 0 2px,transparent 2px 6px),
+        var(--cha-koi);
+      box-shadow:8px 8px 0 rgba(34,18,8,.3),0 12px 30px rgba(0,0,0,.18);
+    }
+    .record::before{  /* 回るのは中央のラベルだけ。影ごと回すと盤がぶれて見える */
+      content:"";position:absolute;inset:37.5%;border-radius:50%;
+      background:
+        radial-gradient(circle closest-side,var(--orange) 31%,var(--cha-koi) 33% 40%,transparent 42%),
+        linear-gradient(var(--butter),var(--butter)) 50% 15%/40% 2px no-repeat,
+        linear-gradient(var(--butter),var(--butter)) 50% 23%/24% 2px no-repeat,
+        linear-gradient(var(--butter),var(--butter)) 50% 84%/30% 2px no-repeat,
+        radial-gradient(circle closest-side,var(--aka),var(--aka-yami));
       animation:spin 12s linear infinite;
-    }
-    .record::before{
-      content:"";position:absolute;inset:8%;border-radius:50%;
-      background:repeating-radial-gradient(circle,
-        rgba(255,255,255,.04) 0 2px,transparent 2px 6px);
-    }
-    .record::after{
-      content:"";position:absolute;top:46%;left:46%;width:8%;height:8%;border-radius:50%;
-      background:var(--orange);box-shadow:0 0 0 4px var(--cha-koi);
     }
     @keyframes spin{to{transform:rotate(360deg)}}
     .soda{
       position:absolute;
       bottom:0;left:0;
-      width:48%;height:auto;
+      width:48%;
     }
-    .soda svg{width:100%;height:auto}
+    .soda svg{display:block;width:100%;height:auto}
 
     /* 章タイトル */
     .shou{
-      padding:clamp(2.5rem,5vw,4rem) clamp(1.2rem,4vw,3rem) clamp(1.5rem,2.5vw,2rem);
       display:flex;
       flex-direction:column;
-      gap:.4rem;
+      gap:.6rem;
+      margin-bottom:clamp(1.75rem,3vw,2.25rem);
     }
     @media(min-width:600px){
       .shou{flex-direction:row;align-items:baseline;gap:2rem}
@@ -238,32 +438,20 @@
       color:var(--aka);
       letter-spacing:.05em;
       line-height:1;
-      white-space:nowrap;
     }
     .shou h2{
-      font-family:var(--font-kanban);
       font-size:clamp(1.6rem,3vw,2.2rem);
-      font-weight:400;
-      color:var(--cha);
       letter-spacing:.18em;
-    }
-    .shou h2 small{
-      display:block;
-      font-family:var(--font-dot);
-      font-size:.4em;
-      letter-spacing:.3em;
-      color:var(--shinchu);
-      margin-top:.6em;
     }
 
     /* ─── メニュー表（商品） ─── */
+    #menu,.matchcoll{padding-top:0}
     .menu{
-      padding:0 clamp(1.2rem,4vw,3rem) clamp(4rem,7vw,6rem);
       display:grid;
-      grid-template-columns:1fr;
+      grid-template-columns:minmax(0,1fr);
       gap:clamp(2rem,4vw,3rem);
     }
-    @media(min-width:780px){.menu{grid-template-columns:repeat(2,1fr)}}
+    @media(min-width:780px){.menu{grid-template-columns:repeat(2,minmax(0,1fr))}}
     .item{
       background:var(--butter-asa);
       border:2px solid var(--cha);
@@ -283,15 +471,13 @@
     }
     .item-no{
       font-family:var(--font-dot);
-      font-size:.75rem;
+      font-size:.85rem;
       letter-spacing:.3em;
-      color:var(--shinchu);
-      margin-bottom:.5rem;
+      color:var(--shinchu-koi);
+      margin-bottom:.4rem;
     }
     .item h3{
-      font-family:var(--font-kanban);
       font-size:1.5rem;
-      font-weight:400;
       color:var(--cha-koi);
       letter-spacing:.08em;
       line-height:1.3;
@@ -299,32 +485,26 @@
     }
     .item .yomi{
       font-family:var(--font-dot);
-      font-size:.7rem;
-      letter-spacing:.35em;
-      color:var(--shinchu);
-      margin-bottom:1.2rem;
+      font-size:.8rem;
+      letter-spacing:.2em;
+      color:var(--shinchu-koi);
+      margin-bottom:1rem;
     }
     .item .price{
       display:inline-block;
       font-family:var(--font-syuku);
       font-size:1.4rem;
-      color:var(--aka);
-      padding:.2em .8em;
+      color:var(--aka-koi);
+      padding:.2em 1.2em .2em 0;
       border-bottom:3px double var(--aka);
       margin-bottom:1rem;
     }
-    .item .price small{font-size:.6em;color:var(--cha);margin-right:.2em}
-    .item p{
-      font-family:var(--font-tegaki);
-      font-size:.92rem;
-      line-height:1.95;
-      color:var(--cha);
-    }
+    .item .price small{font-size:.65em;color:var(--cha);margin-right:.2em}
     .item .matchbox{
-      margin-top:1.5rem;
+      margin-top:1.25rem;
       display:inline-block;
       font-family:var(--font-dot);
-      font-size:.7rem;
+      font-size:.8rem;
       letter-spacing:.2em;
       padding:.3em .8em;
       background:var(--cha-koi);
@@ -333,125 +513,113 @@
     }
 
     /* ─── おしながき帯 ─── */
-    .osh-band{
+    main>.osh-band{
       background:var(--cha-koi);
       color:var(--butter);
-      padding:clamp(2rem,4vw,3rem) clamp(1.2rem,4vw,3rem);
+      padding-block:clamp(2rem,4vw,3rem);
       display:grid;
-      grid-template-columns:1fr;
-      gap:1.5rem;
+      gap:1.5rem clamp(1.5rem,3vw,2.5rem);
       align-items:center;
       border-top:4px solid var(--aka);
       border-bottom:4px solid var(--aka);
-      position:relative;
     }
-    @media(min-width:780px){.osh-band{grid-template-columns:auto 1fr auto}}
+    @media(min-width:780px){main>.osh-band{grid-template-columns:auto 1fr auto}}
     .osh-band::before,.osh-band::after{
       content:"";position:absolute;left:0;right:0;height:6px;
       background:repeating-linear-gradient(45deg,var(--butter) 0,var(--butter) 8px,var(--cha-koi) 8px,var(--cha-koi) 16px);
     }
     .osh-band::before{top:-10px}
     .osh-band::after{bottom:-10px}
-    .osh-band h3{
-      font-family:var(--font-kanban);
+    .osh-band h2{
       font-size:clamp(1.6rem,3vw,2.4rem);
       color:var(--orange);
       letter-spacing:.15em;
     }
-    .osh-band p{font-family:var(--font-hina);font-size:1rem;line-height:2;letter-spacing:.08em}
-    .osh-band a{
-      display:inline-block;
-      font-family:var(--font-kanban);
-      background:var(--aka);
-      color:var(--butter);
-      padding:.8em 1.6em;
-      letter-spacing:.2em;
-      border:2px solid var(--butter);
-      box-shadow:4px 4px 0 var(--butter-asa);
-      white-space:nowrap;
-    }
+    .osh-band h2 small{color:var(--butter-asa)}
+    @media(min-width:600px){.osh-band .btn{justify-self:start}}
+    .osh-band p{font-family:var(--font-hina);line-height:2;letter-spacing:.08em}
 
     /* ─── 棚（レコード・古本） ─── */
-    .tana{
-      padding:0 clamp(1.2rem,4vw,3rem) clamp(4rem,7vw,6rem);
-    }
+    .tana{overflow-x:clip}  /* 端の盤が滑り出た分だけを切る */
     .tana-grid{
       display:grid;
-      grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));
-      gap:1.5rem;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:1.25rem;
     }
+    @media(min-width:760px){.tana-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.75rem}}
     .lp{
       position:relative;
+      isolation:isolate;
       aspect-ratio:1;
       background:var(--cha);
       border:2px solid var(--cha-koi);
       display:flex;
       align-items:center;
       justify-content:center;
-      transition:transform .4s cubic-bezier(.2,.7,.2,1);
-      cursor:pointer;
+      transition:translate .3s cubic-bezier(.2,.7,.2,1);
     }
-    .lp:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--cha-koi)}
     .lp::after{
       content:"";
       position:absolute;
       right:-12px;top:50%;
       width:60%;aspect-ratio:1;
       border-radius:50%;
-      transform:translateY(-50%);
+      translate:0 -50%;
       background:radial-gradient(circle,#080808 30%,#181818 31%,#080808 60%);
       box-shadow:0 4px 12px rgba(0,0,0,.3);
-      transition:right .4s;
+      transition:translate .35s cubic-bezier(.2,.7,.2,1);
       z-index:-1;
     }
-    .lp:hover::after{right:-50%}
+    @media(hover:hover){
+      .lp:hover{z-index:1;translate:-4px -4px;box-shadow:8px 8px 0 var(--cha-koi)}
+      .lp:hover::after{translate:60% -50%}
+    }
     .lp-jacket{
       position:relative;
       width:90%;height:90%;
-      padding:1rem;
+      padding:clamp(.75rem,1.6vw,1.5rem);
       display:flex;
       flex-direction:column;
       justify-content:space-between;
       color:var(--butter);
     }
-    .lp-1{background:linear-gradient(135deg,var(--midori),var(--cha-koi))}
-    .lp-2{background:linear-gradient(135deg,var(--orange),var(--aka-yami))}
-    .lp-3{background:linear-gradient(135deg,var(--aka),var(--cha))}
-    .lp-4{background:linear-gradient(135deg,var(--shinchu),var(--cha-koi))}
-    .lp-5{background:linear-gradient(135deg,var(--cha-koi),var(--midori))}
+    .lp-1{background:linear-gradient(135deg,var(--midori-koi),var(--cha-koi))}
+    .lp-2{background:linear-gradient(135deg,var(--orange) 35%,#d67a30 78%,#b8542c 105%);color:var(--cha-koi)}
+    .lp-3{background:linear-gradient(135deg,var(--aka-koi),var(--cha))}
+    .lp-4{background:linear-gradient(135deg,var(--shinchu-koi),var(--cha-koi))}
+    .lp-5{background:linear-gradient(135deg,var(--cha-koi),var(--midori-koi))}
     .lp-6{background:linear-gradient(135deg,var(--butter-asa),var(--orange));color:var(--cha)}
     .lp-art{
       font-family:var(--font-kanban);
-      font-size:clamp(1rem,2vw,1.4rem);
+      font-size:clamp(1rem,2.1vw,1.7rem);
       letter-spacing:.15em;
-      line-height:1.3;
+      line-height:1.35;
     }
     .lp-meta{
       font-family:var(--font-dot);
-      font-size:.65rem;
-      letter-spacing:.3em;
-      opacity:.85;
+      font-size:clamp(.8rem,1.2vw,.95rem);
+      letter-spacing:.1em;
+      white-space:nowrap;
     }
 
     /* ─── マッチ箱コレクション ─── */
-    .matchcoll{
-      padding:0 clamp(1.2rem,4vw,3rem) clamp(4rem,7vw,6rem);
-    }
     .match-grid{
       display:grid;
-      grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+      grid-template-columns:repeat(2,minmax(0,1fr));
       gap:1rem;
     }
+    @media(min-width:600px){.match-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    @media(min-width:1100px){.match-grid{grid-template-columns:repeat(8,minmax(0,1fr))}}
     .match{
       aspect-ratio:5/8;
-      padding:.8rem .6rem;
+      padding:1rem .5rem;
       border:1.5px solid var(--cha-koi);
       display:flex;
       flex-direction:column;
       justify-content:space-between;
       font-family:var(--font-kanban);
-      font-size:.85rem;
-      line-height:1.3;
+      font-size:1.05rem;
+      line-height:1.4;
       letter-spacing:.1em;
       text-align:center;
       position:relative;
@@ -459,10 +627,8 @@
     }
     .match small{
       font-family:var(--font-dot);
-      font-size:.55rem;
-      letter-spacing:.3em;
-      opacity:.7;
-      font-weight:400;
+      font-size:.75rem;
+      letter-spacing:.2em;
     }
     .match::before{
       content:"";
@@ -470,32 +636,27 @@
       bottom:-3px;left:8%;right:8%;height:6px;
       background:repeating-linear-gradient(90deg,var(--cha-koi) 0,var(--cha-koi) 3px,transparent 3px,transparent 6px);
     }
-    .m-1{background:var(--aka);color:var(--butter)}
-    .m-2{background:var(--midori);color:var(--butter)}
+    .m-1{background:var(--aka-koi);color:var(--butter)}
+    .m-2{background:var(--midori-koi);color:var(--butter)}
     .m-3{background:var(--butter);color:var(--cha)}
     .m-4{background:var(--cha-koi);color:var(--butter)}
     .m-5{background:var(--orange);color:var(--cha-koi)}
-    .m-6{background:var(--butter-asa);color:var(--aka)}
+    .m-6{background:var(--butter-asa);color:var(--aka-koi)}
     .m-7{background:var(--shinchu);color:var(--cha-koi)}
     .m-8{background:var(--cha);color:var(--butter)}
 
     /* ─── 店主の手記 ─── */
-    .shuki{
-      padding:clamp(4rem,6vw,5rem) clamp(1.2rem,4vw,3rem);
-      background:var(--cha-koi);
-      color:var(--butter);
-      position:relative;
-    }
+    .shuki{background:var(--cha-koi)}
     .shuki .wrap{
       max-width:780px;
       margin:0 auto;
       background:var(--butter);
-      color:var(--cha);
-      padding:clamp(2rem,4vw,3.5rem);
+      padding:clamp(2.25rem,4vw,3.5rem) clamp(1.5rem,4vw,3.5rem);
       box-shadow:8px 8px 0 var(--aka);
       transform:rotate(-.4deg);
       position:relative;
     }
+    .shuki .bun{transform:rotate(.4deg)}  /* 傾けるのは紙だけ。文字はまっすぐ */
     .shuki .wrap::before{
       content:"";
       position:absolute;
@@ -505,52 +666,45 @@
       background:var(--orange);
       opacity:.7;
     }
-    .shuki h3{
-      font-family:var(--font-kanban);
+    .shuki h2{
       font-size:clamp(1.4rem,2.5vw,1.9rem);
       color:var(--aka-yami);
       letter-spacing:.15em;
-      margin-bottom:.6rem;
+      margin-bottom:.4rem;
     }
+    .shuki p{line-height:2.05;margin-bottom:1.2rem}
     .shuki .date-w{
       font-family:var(--font-dot);
-      font-size:.75rem;
-      letter-spacing:.4em;
-      color:var(--shinchu);
-      margin-bottom:1.8rem;
-    }
-    .shuki p{
-      font-family:var(--font-tegaki);
-      font-size:1rem;
-      line-height:2.05;
-      margin-bottom:1.2rem;
+      font-size:.85rem;
+      letter-spacing:.2em;
+      line-height:1.8;
+      color:var(--shinchu-koi);
+      margin-bottom:1.6rem;
     }
     .shuki .sign{
       text-align:right;
       font-family:var(--font-kanban);
       font-size:1.1rem;
+      line-height:1.6;
       color:var(--aka-yami);
-      letter-spacing:.2em;
-      margin-top:2rem;
+      letter-spacing:.15em;
+      margin:2rem 0 0;
     }
 
     /* ─── 店の案内 ─── */
     .annai{
-      padding:clamp(4rem,7vw,6rem) clamp(1.2rem,4vw,3rem);
       display:grid;
-      grid-template-columns:1fr;
+      grid-template-columns:minmax(0,1fr);
       gap:2rem;
     }
-    @media(min-width:780px){.annai{grid-template-columns:1fr 1fr}}
+    @media(min-width:780px){.annai{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .annai-card,.map-card{padding:clamp(1.5rem,3vw,2.5rem) clamp(1.25rem,3vw,2.5rem)}
     .annai-card{
-      padding:clamp(1.8rem,3vw,2.5rem);
       background:var(--butter-asa);
       border:2px solid var(--cha);
       box-shadow:6px 6px 0 var(--aka);
-      position:relative;
     }
-    .annai-card h3{
-      font-family:var(--font-kanban);
+    .annai-card h2{
       font-size:clamp(1.6rem,2.5vw,2rem);
       color:var(--aka-yami);
       letter-spacing:.18em;
@@ -561,24 +715,21 @@
     .annai-card dl{
       display:grid;
       grid-template-columns:auto 1fr;
-      gap:.8rem 1.5rem;
+      align-items:baseline;
+      gap:.7rem 1rem;
       font-family:var(--font-hina);
-      font-size:.92rem;
-      line-height:1.9;
+      line-height:1.75;
     }
     .annai-card dt{
-      color:var(--aka);
-      letter-spacing:.2em;
+      color:var(--aka-koi);
+      letter-spacing:.15em;
       font-family:var(--font-kanban);
       white-space:nowrap;
     }
-    .annai-card dd{color:var(--cha)}
     .map-card{
-      padding:clamp(1.8rem,3vw,2.5rem);
       background:var(--cha-koi);
       color:var(--butter);
       position:relative;
-      overflow:hidden;
     }
     .map-card::before{
       content:"";
@@ -587,99 +738,104 @@
         repeating-linear-gradient(0deg,transparent 0,transparent 38px,rgba(244,228,193,.06) 38px,rgba(244,228,193,.06) 39px),
         repeating-linear-gradient(90deg,transparent 0,transparent 38px,rgba(244,228,193,.06) 38px,rgba(244,228,193,.06) 39px);
     }
+    .map-card>*{position:relative}
     .map-card h3{
-      font-family:var(--font-kanban);
       font-size:1.4rem;
       letter-spacing:.2em;
       color:var(--orange);
-      position:relative;
-      margin-bottom:1rem;
     }
-    .map-card .road{
-      position:relative;
-      height:160px;margin:1rem 0;
-    }
-    .map-card .road svg{width:100%;height:100%}
-    .map-card .road-note{
-      position:relative;
-      font-family:var(--font-tegaki);
-      font-size:.88rem;
-      line-height:1.9;
-      color:var(--butter-asa);
-    }
+    .map-card svg{display:block;width:100%;max-width:26rem;height:auto;margin:1rem 0 1.25rem}
+    .map-card .road-note{line-height:1.9;color:var(--butter-asa)}
 
     /* フッター */
     footer{
       background:var(--cha-koi);
       color:var(--butter);
-      padding:2.5rem clamp(1.2rem,4vw,3rem) 1.5rem;
+      padding:2rem var(--yoko) 1.5rem;
       border-top:6px solid var(--aka);
     }
     footer .end{
       display:grid;
-      grid-template-columns:1fr;
-      gap:1.5rem;
-      padding-bottom:1.5rem;
+      gap:.75rem 2rem;
+      padding-bottom:1.25rem;
       border-bottom:1px dashed rgba(244,228,193,.3);
-      margin-bottom:1.5rem;
+      margin-bottom:1.25rem;
     }
     @media(min-width:780px){footer .end{grid-template-columns:1fr auto}}
-    footer .kanban{color:var(--butter)}
+    .ashi{
+      font-family:var(--font-hina);
+      font-size:.9rem;
+      letter-spacing:.2em;
+    }
+    .ashi ul{display:flex;flex-wrap:wrap;column-gap:clamp(1rem,2.4vw,2rem)}
+    .ashi p{
+      margin-top:.5rem;
+      font-family:var(--font-dot);
+      font-size:.8rem;
+      color:var(--orange);
+    }
     footer .copyr{
       font-family:var(--font-dot);
-      font-size:.65rem;
-      letter-spacing:.4em;
-      color:var(--butter-asa);
-      opacity:.6;
+      font-size:.8rem;
+      letter-spacing:.08em;
+      color:#cdb992;
     }
+    footer .copyr .ph{margin-right:1.5em}
 
     /* 出現アニメ */
     @keyframes pop{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
     .pop{animation:pop 1s cubic-bezier(.2,.7,.2,1) both}
     .d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}.d5{animation-delay:.75s}
+    /* 灯のひもが、開いたときに一度だけ揺れる（引けることの合図） */
+    .himo{animation:yure 1.5s 1.2s ease-in-out}
+    @keyframes yure{20%{rotate:4deg}45%{rotate:-3deg}70%{rotate:1.5deg}}
 
+    @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
     @media(prefers-reduced-motion:reduce){
-      *,*::before,*::after{animation-duration:0!important;transition:none!important}
-      .record{animation:none}
+      *,*::before,*::after,::backdrop{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}
     }
   </style>
 </head>
 <body>
 
+<a class="skip" href="#main">本文へ</a>
+
 <header>
-  <a class="kanban" href="../">
-    <span class="moon" aria-hidden="true"></span>
-    喫茶 三日月
-  </a>
-  <nav class="ten">
-    <ul>
-      <li><a href="#menu">品書</a></li>
-      <li><a href="#tana">音盤棚</a></li>
-      <li><a href="#shuki">店主の手記</a></li>
-      <li><a href="#annai">店の案内</a></li>
-    </ul>
+  <a class="kanban" href="#main"><span class="moon" aria-hidden="true"></span><span class="na">喫茶<span>三日月</span></span></a>
+  <nav class="ten" aria-label="ページ内">
+    <button class="btn btn-ko menu-btn" type="button" popovertarget="site-menu" aria-controls="site-menu">
+      <svg viewBox="0 0 18 14" width="18" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 3h18"/><path d="M0 11h18"/></svg><span>メニュー</span>
+    </button>
+    <div id="site-menu" popover="auto">
+      <ul>
+        <li><a href="#menu">品書</a></li>
+        <li><a href="#tana">音盤棚</a></li>
+        <li><a href="#shuki">店主の手記</a></li>
+        <li><a href="#annai">店の案内</a></li>
+      </ul>
+      <p class="open-rondo">OPEN 十一時</p>
+    </div>
   </nav>
-  <span class="open-rondo">OPEN 一一時</span>
 </header>
 
-<main>
+<main id="main">
 
   <section class="hero">
     <div class="hero-title">
       <span class="ribbon pop">珈琲とジャズと、思い出と</span>
-      <h1 class="pop d1">
-        昭和の<span class="neon">灯</span>を、<br>
-        <span class="row2">いまも 一杯。</span>
-      </h1>
-      <p class="hero-sub pop d2">
-        ナポリタンのお皿、サイフォンの硝子、青いソーダのコップ。<br>
-        昭和三〇年代から五〇年代の純喫茶で使われていた古道具を、東京・神保町の古い喫茶店を改装した店で扱っています。レコードと文庫本もいっぷく付き。
-      </p>
-      <div class="hero-stamps pop d3">
-        <span class="stamp">創業 ・ 平成廿八年</span>
-        <span class="stamp">古物商許可 ・ 神奈川 第○○○○号</span>
-        <span class="stamp">毎月第三土曜 ・ 蚤の市</span>
+      <div class="akari pop d1">
+        <h1>昭和の<span class="neon">灯</span>を、<span class="row2">いまも<span class="ippai">一杯。</span></span></h1>
+        <span class="himo" hidden><button id="himo" type="button" role="switch" aria-checked="true" aria-label="灯り" title="ひもを引く"></button></span>
       </div>
+      <p class="hero-sub pop d2">
+        ナポリタンの<wbr>お皿、サイフォンの<wbr>硝子、青い<wbr>ソーダの<wbr>コップ。<br>
+        昭和三十年代から<wbr>五十年代の<wbr>純喫茶で<wbr>使われていた<wbr>古道具を、<span class="ph">東京・神保町の</span>古い<wbr>喫茶店を<wbr>改装した店で<wbr>扱っています。レコードと<wbr>文庫本も<wbr>いっぷく付き。
+      </p>
+      <ul class="hero-stamps pop d3">
+        <li class="stamp">創業・平成廿八年</li>
+        <li class="stamp">古物商許可・東京　第○○○○○○号</li>
+        <li class="stamp">毎月第三土曜・蚤の市</li>
+      </ul>
     </div>
     <div class="hero-art pop d2">
       <div class="record" aria-hidden="true"></div>
@@ -718,91 +874,91 @@
 
   <section id="menu">
     <div class="shou">
-      <span class="ban">一</span>
-      <h2>本日のお品書き<small>HONJITSU NO SHINAGAKI</small></h2>
+      <span class="ban" aria-hidden="true">一</span>
+      <h2>本日のお品書き<small aria-hidden="true">HONJITSU NO SHINAGAKI</small></h2>
     </div>
     <div class="menu">
       <article class="item pop">
-        <div class="item-no">No. 0 0 1</div>
-        <h3>クリームソーダ用 縦縞グラス</h3>
+        <div class="item-no">No.001</div>
+        <h3><span class="ph">クリームソーダ用</span><span class="ph">縦縞グラス</span></h3>
         <p class="yomi">CREAM SODA GLASS · SHOWA 40s</p>
         <span class="price"><small>¥</small>3,800</span>
-        <p>佐々木ガラス。昭和四十年代、純喫茶でよく使われた縦縞の硝子。底のへんの厚みで、シロップが沈むのが綺麗に見えるやつ。</p>
-        <span class="matchbox">硝子 ・ 一脚</span>
+        <p>佐々木ガラス。昭和四十年代、純喫茶で<wbr>よく使われた<wbr>縦縞の<wbr>硝子。底の<wbr>へんの<wbr>厚みで、シロップが<wbr>沈むのが<wbr>綺麗に<wbr>見えるやつ。</p>
+        <span class="matchbox">硝子・一脚</span>
       </article>
       <article class="item pop d1">
-        <div class="item-no">No. 0 0 2</div>
-        <h3>ナポリタン皿 だ円・縁赤</h3>
+        <div class="item-no">No.002</div>
+        <h3><span class="ph">ナポリタン皿</span><span class="ph">（だ円・縁赤）</span></h3>
         <p class="yomi">NAPOLITAN PLATE · ENBANA-AKA</p>
         <span class="price"><small>¥</small>2,400</span>
-        <p>カネスズ。だ円の縁が赤で引いてある、昭和五十年代によく見たやつ。粉チーズと一緒に、家でも喫茶店の味になる。</p>
-        <span class="matchbox">陶器 ・ 一枚</span>
+        <p>カネスズ。だ円の<wbr>縁が<wbr>赤で<wbr>引いてある、昭和五十年代に<wbr>よく見たやつ。粉チーズと<wbr>一緒に、家でも<wbr>喫茶店の<wbr>味になる。</p>
+        <span class="matchbox">陶器・一枚</span>
       </article>
       <article class="item pop d2">
-        <div class="item-no">No. 0 0 3</div>
-        <h3>サイフォン 二人用</h3>
+        <div class="item-no">No.003</div>
+        <h3><span class="ph">サイフォン</span><span class="ph">（二人用）</span></h3>
         <p class="yomi">SIPHON COFFEE MAKER</p>
         <span class="price"><small>¥</small>12,000</span>
-        <p>ハリオ。昭和四十年代後半。木の柄が握りやすい。ガラスに僅か曇りあるが、現役で使える。フラスコ未割れ。</p>
+        <p>ハリオ。昭和四十年代後半。木の柄が<wbr>握りやすい。ガラスに<wbr>僅かな<wbr>曇りが<wbr>あるが、現役で<wbr>使える。フラスコ<wbr>未割れ。</p>
         <span class="matchbox">珈琲器具</span>
       </article>
       <article class="item pop d3">
-        <div class="item-no">No. 0 0 4</div>
-        <h3>ホーロー看板 「コカ ・ コーラ」</h3>
+        <div class="item-no">No.004</div>
+        <h3><span class="ph">ホーロー看板</span><span class="ph">「コカ・コーラ」</span></h3>
         <p class="yomi">HORO KANBAN · SHOWA-CHUKI</p>
         <span class="price"><small>¥</small>28,000</span>
-        <p>昭和三十年代終わり。タバコ屋の壁から外したもの。錆と退色は時代の証拠と思ってください。壁掛け用の穴 ・ 四隅にあり。</p>
-        <span class="matchbox">看板 ・ 横六〇センチ</span>
+        <p>昭和三十年代終わり。タバコ屋の<wbr>壁から<wbr>外したもの。錆と<wbr>退色は<wbr>時代の<wbr>証拠と<wbr>思ってください。壁掛け用の<wbr>穴、四隅にあり。</p>
+        <span class="matchbox">看板・横六十センチ</span>
       </article>
     </div>
   </section>
 
   <section class="osh-band">
-    <h3>本日の珈琲<br><small style="font-family:var(--font-dot);font-size:.5em;letter-spacing:.3em;color:var(--butter-asa);font-weight:400;display:block;margin-top:.4em">HONJITSU NO COFFEE</small></h3>
-    <p>古道具をご覧いただきながら、ハンドドリップを一杯。<br>店内で使うお皿は、ぜんぶこの棚から出てきた品です。気に入ったら、そのまま持って帰れます。</p>
-    <a href="#annai">お席を予約する</a>
+    <h2>本日の珈琲<small aria-hidden="true">HONJITSU NO COFFEE</small></h2>
+    <p>古道具を<wbr>ご覧いただきながら、ハンドドリップを<wbr>一杯。<br>店内で<wbr>使うお皿は、ぜんぶ<wbr>この棚から<wbr>出てきた<wbr>品です。気に入ったら、そのまま<wbr>持って<wbr>帰れます。</p>
+    <a class="btn" href="#annai">お席を予約する</a>
   </section>
 
   <section id="tana" class="tana">
     <div class="shou">
-      <span class="ban">二</span>
-      <h2>音盤棚 / 邦楽中古LP<small>NIPPON LP COLLECTION</small></h2>
+      <span class="ban" aria-hidden="true">二</span>
+      <h2>音盤棚 / <span class="ph">邦楽中古LP</span><small aria-hidden="true">NIPPON LP COLLECTION</small></h2>
     </div>
     <div class="tana-grid">
       <article class="lp pop">
         <div class="lp-jacket lp-1">
           <div class="lp-art">夜の<br>ヨコハマ</div>
-          <div class="lp-meta">1976 ・ ¥4,200</div>
+          <div class="lp-meta">1976・¥4,200</div>
         </div>
       </article>
       <article class="lp pop d1">
         <div class="lp-jacket lp-2">
-          <div class="lp-art">海岸通り<br>を歩く</div>
-          <div class="lp-meta">1981 ・ ¥6,800</div>
+          <div class="lp-art">海岸通りを<br>歩く</div>
+          <div class="lp-meta">1981・¥6,800</div>
         </div>
       </article>
       <article class="lp pop d2">
         <div class="lp-jacket lp-3">
           <div class="lp-art">三日月<br>歌謡集</div>
-          <div class="lp-meta">1973 ・ ¥3,400</div>
+          <div class="lp-meta">1973・¥3,400</div>
         </div>
       </article>
       <article class="lp pop d3">
         <div class="lp-jacket lp-4">
           <div class="lp-art">珈琲と<br>煙草</div>
-          <div class="lp-meta">1979 ・ ¥2,800</div>
+          <div class="lp-meta">1979・¥2,800</div>
         </div>
       </article>
       <article class="lp pop d4">
         <div class="lp-jacket lp-5">
           <div class="lp-art">日比谷<br>夜想曲</div>
-          <div class="lp-meta">1984 ・ ¥5,200</div>
+          <div class="lp-meta">1984・¥5,200</div>
         </div>
       </article>
       <article class="lp pop d5">
         <div class="lp-jacket lp-6">
           <div class="lp-art">サマー<br>サンセット</div>
-          <div class="lp-meta">1982 ・ ¥7,600</div>
+          <div class="lp-meta">1982・¥7,600</div>
         </div>
       </article>
     </div>
@@ -810,11 +966,11 @@
 
   <section class="matchcoll">
     <div class="shou">
-      <span class="ban">三</span>
-      <h2>マッチ箱コレクション<small>MATCHBOX COLLECTION</small></h2>
+      <span class="ban" aria-hidden="true">三</span>
+      <h2>マッチ箱<span class="ph">コレクション</span><small aria-hidden="true">MATCHBOX COLLECTION</small></h2>
     </div>
     <div class="match-grid">
-      <div class="match m-1 pop">純喫茶<br>三日月<small>SHIBUYA</small></div>
+      <div class="match m-1 pop">純喫茶<br>三日月<small>JIMBO-CHO</small></div>
       <div class="match m-2 pop d1">珈琲<br>ろまん<small>SHIMBASHI</small></div>
       <div class="match m-3 pop d2">喫茶<br>美少年<small>JIMBO-CHO</small></div>
       <div class="match m-4 pop d3">バー<br>ローズ<small>SHINJUKU</small></div>
@@ -827,44 +983,44 @@
 
   <section id="shuki" class="shuki">
     <div class="wrap">
-      <h3>こんなお店です</h3>
-      <p class="date-w">店主 ・ 中村 涼太 のおぼえがき</p>
-      <p>祖父がやっていた中野の純喫茶を、たまに思い出します。サイフォンが沸く音、有線から流れる山下達郎、お客のすぼめた背中。あの店の道具を僕は捨てられず、結局ぜんぶ抱えて越してきました。</p>
-      <p>「昭和」と一口に言っても、戦後すぐと、東京オリンピックの頃と、バブルの直前では、まったく違う匂いがします。うちが扱うのは、だいたい昭和四十〇年代から五十年代の終わり頃まで。あの時代のささやかな贅沢が、いちばん馴染みが良いと思っています。</p>
-      <p>「中古」とか「アンティーク」とか、いろんな呼び方がありますが、僕はやっぱり「古道具」が一番しっくりきます。誰かが毎日使って、いつのまにか手放した。その続きを、あなたが受け取ってくださる——そういう商いです。</p>
-      <p class="sign">三日月 店主 ・ 中村 涼太</p>
+      <div class="bun">
+        <h2>こんなお店です</h2>
+        <p class="date-w">店主・中村　涼太の<span class="ph">おぼえがき</span></p>
+        <p>祖父が<wbr>やっていた<wbr>中野の<wbr>純喫茶を、たまに<wbr>思い出します。サイフォンが<wbr>沸く音、有線から<wbr>流れる<wbr>山下達郎、お客の<wbr>すぼめた<wbr>背中。あの店の<wbr>道具を<wbr>僕は<wbr>捨てられず、結局<wbr>ぜんぶ<wbr>抱えて<wbr>越してきました。</p>
+        <p>「昭和」と<wbr>一口に<wbr>言っても、戦後すぐと、東京オリンピックの<wbr>頃と、バブルの<wbr>直前では、まったく<wbr>違う<wbr>匂いが<wbr>します。うちが<wbr>扱うのは、だいたい<wbr>昭和四十年代から<wbr>五十年代の<wbr>終わり頃まで。あの時代の<wbr>ささやかな<wbr>贅沢が、いちばん<wbr>馴染みが<wbr>良いと<wbr>思っています。</p>
+        <p>「中古」とか「アンティーク」とか、いろんな<wbr>呼び方が<wbr>ありますが、僕は<wbr>やっぱり「古道具」が<wbr>一番<wbr>しっくりきます。誰かが<wbr>毎日<wbr>使って、いつのまにか<wbr>手放した。その続きを、あなたが<wbr>受け取って<wbr>くださる——そういう<wbr>商いです。</p>
+        <p class="sign"><span class="ph">三日月店主・</span><span class="ph">中村　涼太</span></p>
+      </div>
     </div>
   </section>
 
   <section id="annai" class="annai">
     <div class="annai-card">
-      <h3>店の案内</h3>
+      <h2>店の案内</h2>
       <dl>
-        <dt>店名</dt><dd>喫茶 三日月（古道具部）</dd>
-        <dt>店主</dt><dd>中村 涼太（なかむら りょうた）</dd>
-        <dt>住所</dt><dd>東京都千代田区神田神保町二 ─ 三 ─ 一一<br>古書ビル 二階</dd>
-        <dt>電話</dt><dd>○三 ─ 五六三五 ─ ××○○</dd>
-        <dt>営業</dt><dd>火〜日 ・ 一一時 ─ 二一時</dd>
-        <dt>定休</dt><dd>月曜日（祝日の場合は翌日）</dd>
-        <dt>古物商</dt><dd>東京都公安委員会 第○○○○○○号</dd>
+        <dt>店名</dt><dd><span class="ph">喫茶　三日月</span><span class="ph">（古道具部）</span></dd>
+        <dt>店主</dt><dd><span class="ph">中村　涼太</span><span class="ph">（なかむら　りょうた）</span></dd>
+        <dt>住所</dt><dd><span class="ph">東京都千代田区</span><span class="ph">神田神保町二ノ三ノ十一</span><br>古書ビル二階</dd>
+        <dt>電話</dt><dd>〇三（五六三五）××○○</dd>
+        <dt>営業</dt><dd><span class="ph">火〜日　</span><span class="ph">十一時〜二十一時</span></dd>
+        <dt>定休</dt><dd><span class="ph">月曜日</span><span class="ph">（祝日の場合は翌日）</span></dd>
+        <dt>古物商</dt><dd><span class="ph">東京都公安委員会　</span><span class="ph">第○○○○○○号</span></dd>
       </dl>
     </div>
     <div class="map-card">
       <h3>道順</h3>
-      <div class="road">
-        <svg viewBox="0 0 400 160" preserveAspectRatio="none">
-          <line x1="20" y1="80" x2="380" y2="80" stroke="#f4e4c1" stroke-width="2" stroke-dasharray="6 6"/>
-          <line x1="100" y1="20" x2="100" y2="140" stroke="#f4e4c1" stroke-width="2" stroke-dasharray="6 6"/>
-          <line x1="280" y1="20" x2="280" y2="140" stroke="#f4e4c1" stroke-width="2" stroke-dasharray="6 6"/>
-          <rect x="220" y="60" width="40" height="40" fill="#c93b3b" stroke="#f4e4c1" stroke-width="2"/>
-          <text x="240" y="116" fill="#f4e4c1" font-family="Hina Mincho" font-size="10" text-anchor="middle" letter-spacing="2">三日月</text>
-          <text x="100" y="14" fill="#e89234" font-family="DotGothic16" font-size="9" text-anchor="middle" letter-spacing="2">A5出口</text>
-          <text x="380" y="76" fill="#e89234" font-family="DotGothic16" font-size="9" text-anchor="end" letter-spacing="2">靖国通り→</text>
-          <circle cx="100" cy="80" r="5" fill="#3a8f7e"/>
-          <path d="M105 80 L218 80 L218 79" stroke="#3a8f7e" stroke-width="2" fill="none" stroke-dasharray="2 3"/>
-        </svg>
-      </div>
-      <p class="road-note">都営三田線「神保町」駅 A5出口を出て、靖国通りを御茶ノ水方向へ三軒目の古書ビルの二階です。<br>看板は小さいですが、窓に三日月のステンドグラスが見えます。</p>
+      <svg viewBox="0 0 320 128" role="img" aria-label="神保町駅のA5出口から靖国通りを御茶ノ水方向へ進み、三日月に着くまでの略図">
+        <path d="M10 72H64M198 72H310M64 30V122M216 30V122" stroke="#f4e4c1" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+        <path d="M78 72H156" stroke="#3a8f7e" stroke-width="5" stroke-dasharray=".1 11" stroke-linecap="round"/>
+        <circle cx="64" cy="72" r="6" fill="#3a8f7e"/>
+        <rect x="164" y="55" width="34" height="34" fill="#c93b3b" stroke="#f4e4c1" stroke-width="2"/>
+        <g font-size="14" letter-spacing="1">
+          <text x="181" y="109" fill="#f4e4c1" font-family="Hina Mincho" text-anchor="middle">三日月</text>
+          <text x="64" y="18" fill="#e89234" font-family="DotGothic16" text-anchor="middle">A5出口</text>
+          <text x="310" y="62" fill="#e89234" font-family="DotGothic16" text-anchor="end">靖国通り→</text>
+        </g>
+      </svg>
+      <p class="road-note">都営三田線「神保町」駅の<wbr>A5出口を<wbr>出て、靖国通りを<wbr>御茶ノ水方向へ<wbr>三軒目の<wbr>古書ビルの<wbr>二階です。<br>看板は<wbr>小さいですが、窓に<wbr>三日月の<wbr>ステンドグラスが<wbr>見えます。</p>
     </div>
   </section>
 
@@ -872,20 +1028,67 @@
 
 <footer>
   <div class="end">
-    <a class="kanban" href="../">
-      <span class="moon" aria-hidden="true"></span>
-      喫茶 三日月
-    </a>
-    <div style="display:flex;gap:1.5rem 2rem;flex-wrap:wrap;font-family:var(--font-hina);font-size:.8rem;letter-spacing:.25em">
-      <a href="#menu">品書</a>
-      <a href="#tana">音盤棚</a>
-      <a href="#shuki">手記</a>
-      <a href="#annai">店</a>
-      <a href="../">他三店</a>
-    </div>
+    <a class="kanban" href="#main"><span class="moon" aria-hidden="true"></span><span class="na">喫茶<span>三日月</span></span></a>
+    <nav class="ashi" aria-label="フッター">
+      <ul>
+        <li><a href="#menu">品書</a></li>
+        <li><a href="#tana">音盤棚</a></li>
+        <li><a href="#shuki">店主の手記</a></li>
+        <li><a href="#annai">店の案内</a></li>
+      </ul>
+      <p>ほかの三店</p>
+      <ul>
+        <li><a href="https://design.vintage-sundries-mingei.riumu.net/">土と糸</a></li>
+        <li><a href="https://design.vintage-sundries-zakka.riumu.net/">日々雑貨</a></li>
+        <li><a href="https://design.vintage-sundries-kottou.riumu.net/">古美術　一徳</a></li>
+      </ul>
+    </nav>
   </div>
-  <div class="copyr">© 喫茶 三日月 ・ KISSA MIKAZUKI ─ 昭和レトロデザイン研究のための架空店舗です</div>
+  <p class="copyr"><span class="ph">© 喫茶　三日月　KISSA MIKAZUKI</span><span class="ph">昭和レトロデザイン研究のための架空店舗です</span></p>
 </footer>
+
+<script>
+  const menu=document.getElementById('site-menu');
+  menu.addEventListener('click',e=>{if(e.target.closest('a')&&menu.matches(':popover-open'))menu.hidePopover()});
+  matchMedia('(min-width:760px)').addEventListener('change',()=>{if(menu.matches(':popover-open'))menu.hidePopover()});  // 開いたまま画面を回したとき
+
+  // 灯のひも：引く・押す・キーのどれでも、灯がつく・消える
+  const himo=document.getElementById('himo');
+  himo.parentElement.hidden=false;
+  let y0=null,hiita=false;
+  const kirikae=()=>{
+    const tomoru=himo.getAttribute('aria-checked')!=='true';
+    himo.setAttribute('aria-checked',tomoru);
+    himo.closest('.hero').classList.toggle('kie',!tomoru);
+    navigator.vibrate?.(10);
+  };
+  himo.addEventListener('pointerdown',e=>{
+    if(e.button)return;
+    y0=e.clientY;hiita=false;
+    himo.setPointerCapture(e.pointerId);
+    himo.style.transition='none';
+  });
+  himo.addEventListener('pointermove',e=>{
+    if(y0===null)return;
+    const d=e.clientY-y0,x=(d-24)*.35;  // 24px を越えると重くなり、34px より先（本文の上）へは伸びない
+    himo.style.translate=`0 ${d<24?Math.max(8,d):24+10*x/(10+x)}px`;
+  });
+  const hanasu=e=>{
+    if(y0===null)return;
+    hiita=e.type==='pointerup'&&e.clientY-y0>18;
+    y0=null;
+    himo.style.transition=himo.style.translate='';
+    if(hiita)kirikae();
+  };
+  himo.addEventListener('pointerup',hanasu);
+  himo.addEventListener('pointercancel',hanasu);
+  himo.addEventListener('click',e=>{
+    if(e.detail&&hiita)return;  // 引いて離したときは pointerup で済んでいる
+    if(!matchMedia('(prefers-reduced-motion:reduce)').matches)
+      himo.animate([{translate:'0 0',easing:'ease-out'},{translate:'0 18px',offset:.35,easing:'cubic-bezier(.3,1.5,.5,1)'},{translate:'0 0'}],380);
+    kirikae();
+  });
+</script>
 
 </body>
 </html>

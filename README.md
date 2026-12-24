@@ -19,11 +19,11 @@
 
 ## コア体験
 - **JS ビルドなし**: WebPack/Vite 等のクライアント側パイプラインを排除。素の HTML/CSS + HTMX。
-- **動的フィルタリング**: 業種チェックボックスの変更で `#showroom-grid` だけを差し替え。
+- **動的フィルタリング**: 業種チェックボックスの変更で `#showroom-grid` だけを差し替え。選んだ業種は URL(`/?industry=`)にも残る。
 - **滑らかな遷移**: CSS View Transitions API による補間。**遷移用 JS は 1 行も書かない**。
-- **無限スクロール**: 末尾の番兵が画面内に入ると次バッチを自動追記(`hx-trigger="revealed"`)。
-- **詳細モーダル**: カードクリックで暗転 → プレビュー/コード/解説。URL も `/showroom/:id` に更新され、
-  ブラウザの「戻る」で閉じられる(`hx-push-url`)。
+- **無限スクロール**: 末尾の番兵が画面内に入ると次バッチを自動追記(`hx-trigger="revealed, click"`)。通信に失敗すると「続きを見る」が残り、押してやり直せる。
+- **詳細モーダル**: カードクリックで暗転 → プレビュー/コード/解説(`<dialog>`)。URL も `/showroom/:id` に更新され、
+  ×・Esc・外側・ブラウザの「戻る」のどれで閉じても、一覧の同じ位置に戻る。この URL は直接開いても同じ画面になる。
 - **グレースフルデグレード**: View Transitions 非対応ブラウザでもフラグメント差し替えは機能する。
 
 ## スタック
@@ -46,7 +46,7 @@ brew install oven-sh/bun/bun
 ### 2. 依存とテスト
 ```sh
 bun install
-bun test            # manifest単体 + ルート統合 + 全32スモーク(61件)
+bun test            # manifest単体 + ルート統合 + 全32スモーク(66件)
 ```
 
 ### 3. 起動
@@ -60,18 +60,19 @@ PORT=9000 bun run start     # ポート変更
 ## 主要ルート
 | メソッド/パス | 内容 |
 |---|---|
-| `GET /` | ダッシュボード完全ページ(フィルタ + グリッド 1 ページ目) |
+| `GET /?industry=` | ダッシュボード完全ページ(フィルタ + グリッド 1 ページ目) |
 | `GET /components?industry=&tone=&page=N` | グリッドフラグメント(カード群 + 任意の無限スクロール番兵) |
-| `GET /showroom/:id` | 詳細モーダルフラグメント(URL を push) |
+| `GET /showroom/:id` | HTMX には詳細モーダルのフラグメント、直接開くと一覧に重ねた完全ページ |
 | `GET /studies/:id` | スタディ本体の自己完結フルページ(`text/html`・iframe プレビュー / 別タブ用) |
 | `GET /studies/:id/source` | スタディの HTML ソース(コードタブ用、`text/plain`) |
 | `GET /studies/:id/thumb.jpg` | 実ページのスクリーンショット(カード用サムネ) |
+| `GET /og.jpg` | 共有画像 1200×630(`src/public/og.jpg`) |
 
 `industry` は複数指定可(OR)。トーンは各スタディ固有のためカードのタグ表示に留め、フィルタ軸からは外している(`tone` クエリ自体はサーバー側で引き続き有効)。
 
 ## プロジェクト構成
 - `src/server.tsx` … Hono アプリ・全ルート
-- `src/layout.tsx` … ダッシュボード / スタディページのシェル(`htmlDoc` ヘルパ)
+- `src/layout.tsx` … 全ページの外枠・ダッシュボード・404(`htmlDoc` ヘルパ)
 - `src/components/filter-bar.tsx` … 業種フィルタフォーム
 - `src/components/card.tsx` … グリッド 1 枚(モーダルを開く)
 - `src/components/grid.tsx` … グリッド断片 + 無限スクロール番兵
@@ -85,7 +86,8 @@ PORT=9000 bun run start     # ポート変更
 ## デザインスタディ (32)
 
 8 業種 × 4 トーン。各スタディは `design-*` スキルを審美ソースにした自己完結ページ。
-カードのサムネは各ページの実スクリーンショット(`bun run thumbs`)。
+カードのサムネは各ページの実スクリーンショット。サーバーを動かしたまま `bun run thumbs` で撮り直す
+(3000 番以外なら `BASE_URL=http://localhost:9000 bun run thumbs`)。
 
 - **apparel** — FORM(minimal) / ARCH(street) / LUEUR(trend) / FRAY(vintage)
 - **art-gallery** — NORE(bluechip) / HEX(digital) / HALF(emerging) / MASS(institutional)
@@ -105,4 +107,7 @@ GitHub Pages 等の静的ホストでは動かない（`/components` が動的�
 認証 / ユーザー管理 / DB / クライアント側ビルドパイプライン / 特定ホスティング設定。
 
 ## ライセンス
-個人プロジェクト — 閲覧・実行・学習は自由。
+
+© 2026 torifo. All rights reserved.
+
+無断での利用・改変・再配布はできません。同梱の書体 Bricolage Grotesque は、SIL Open Font License 1.1 です（`src/public/fonts/OFL.txt`）。

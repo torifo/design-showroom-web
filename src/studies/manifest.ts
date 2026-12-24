@@ -12,6 +12,18 @@ export type Industry =
   | "stationery"
   | "vintage-sundries";
 
+/** 画面に出す業種の名前。 */
+export const INDUSTRY_LABEL: Record<Industry, string> = {
+  apparel: "服",
+  "art-gallery": "画廊",
+  "beauty-salon": "美容室",
+  "fitness-gym": "ジム",
+  furniture: "家具",
+  "seaside-bookshop": "海辺の本屋",
+  stationery: "文房具",
+  "vintage-sundries": "古道具",
+};
+
 export interface Study {
   /** url-safe で一意。例 "apparel-minimal" */
   id: string;
@@ -36,6 +48,8 @@ export interface Page {
   items: Study[];
   /** 続きがあるか (無限スクロールの sentinel を出すか) */
   hasNext: boolean;
+  /** 条件に合う全件数 (ページをまたいだ数) */
+  total: number;
 }
 
 /**
@@ -59,7 +73,7 @@ export function filterStudies(
 export function paginate(items: Study[], page: number, size: number = PAGE_SIZE): Page {
   const start = (Math.max(1, page) - 1) * size;
   const slice = items.slice(start, start + size);
-  return { items: slice, hasNext: start + size < items.length };
+  return { items: slice, hasNext: start + size < items.length, total: items.length };
 }
 
 export function getStudyById(id: string): Study | undefined {
@@ -109,6 +123,13 @@ export function serializeQuery(q: FilterQuery): string {
   for (const tone of q.tones) p.append("tone", tone);
   p.set("page", String(q.page));
   return p.toString();
+}
+
+/** FilterQuery → 一覧の頁の URL。1 ページ目には page を付けない。 */
+export function listUrl(q: FilterQuery): string {
+  const p = new URLSearchParams(serializeQuery(q));
+  if (q.page === 1) p.delete("page");
+  return p.size ? `/?${p}` : "/";
 }
 
 // 全 32 スタディ (8 業種 × 4 トーン)。各 design-* スキルの index.html を src/studies/<id>/index.html に同梱。

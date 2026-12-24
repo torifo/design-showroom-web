@@ -4,41 +4,267 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>冬凪書房 — 日本海側の冬に読む本屋</title>
+  <meta name="description" content="荒れる日は、長い本を。日本海側の古い漁具倉庫を直した、冬の海辺の架空書店。郷土史、民俗、長編小説、冬の料理本を深く置いています。" />
+  <meta name="theme-color" content="#17202a" />
+  <link rel="canonical" href="https://design.seasidebookshop-fuyunagi.riumu.net/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2317202a' d='M0 0h32v32H0z'/%3E%3Cpath fill='none' stroke='%23e8e5dd' stroke-width='2.2' stroke-linejoin='round' d='M5 10c4-2.600 8-2.200 11 1 3-3.200 7-3.600 11-1v13c-4-2.600-8-2.200-11 1-3-3.200-7-3.600-11-1z'/%3E%3Cpath stroke='%23e2b0a9' stroke-width='2.2' d='M16 11v13'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="冬凪書房 — 荒れる日は、長い本を。" />
+  <meta property="og:description" content="日本海側の古い漁具倉庫を直した、冬の海辺の架空書店。郷土史、民俗、長編小説、冬の料理本を深く置いています。" />
+  <meta property="og:url" content="https://design.seasidebookshop-fuyunagi.riumu.net/" />
+  <meta property="og:image" content="https://design.seasidebookshop-fuyunagi.riumu.net/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="濃墨の地に太い明朝で「荒れる日は、長い本を。」、右に白波の立つ荒れた海の写真" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDMincho:wght@400;700&family=Noto+Serif+JP:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDMincho:wght@400;700&family=Noto+Serif+JP:wght@700;900&family=Zen+Kaku+Gothic+New&display=swap" rel="stylesheet">
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    :root{--ink:#17202a;--snow:#e8e5dd;--ash:#a9b0ae;--wood:#4d3429;--red:#9e342b;--line:#6d7374}
-    html{scroll-behavior:smooth;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
-    body{background:var(--ink);color:var(--snow);font-family:"Zen Kaku Gothic New",sans-serif;line-height:1.85;overflow-x:hidden}
-    a{color:inherit;text-decoration:none}img{display:block;width:100%;height:100%;object-fit:cover}
-    .mast{display:grid;grid-template-columns:1fr auto 1fr;gap:1rem;align-items:center;padding:1rem clamp(1rem,4vw,3rem);border-bottom:1px solid rgba(232,229,221,.26);font-family:"BIZ UDMincho",serif;color:#c9c7bf}
-    .mast h1{font-family:"Noto Serif JP",serif;font-size:clamp(2.2rem,5vw,5rem);font-weight:900;letter-spacing:.08em;color:var(--snow)}.mast p:last-child{text-align:right}.mast a{color:#c9c7bf}
-    .hero{display:grid;grid-template-columns:1fr 1fr;min-height:82svh;border-bottom:1px solid rgba(232,229,221,.26)}
-    .hero-copy{padding:clamp(1.4rem,4vw,4rem);display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 20% 20%,rgba(232,229,221,.08),transparent 36%),var(--ink)}
-    .hero-copy h2{font-family:"Noto Serif JP",serif;font-size:clamp(3.2rem,8vw,8rem);line-height:1.08;font-weight:900;letter-spacing:.04em}.lead{max-width:34rem;color:#cbc9c0}
-    .hero-img{min-height:520px;position:relative;overflow:hidden}.hero-img img{filter:grayscale(.35) contrast(1.1) brightness(.74)}.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,32,42,.08),rgba(23,32,42,.62))}
-    .notice{position:absolute;left:1rem;bottom:1rem;right:1rem;background:rgba(23,32,42,.78);border:1px solid rgba(232,229,221,.24);padding:1rem}
-    .section{padding:clamp(3.5rem,8vw,7rem) clamp(1rem,4vw,3rem);border-bottom:1px solid rgba(232,229,221,.22)}
-    .head{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;align-items:end;margin-bottom:2rem}
-    h3{font-family:"Noto Serif JP",serif;font-size:clamp(2.7rem,6vw,6rem);line-height:1.12;font-weight:900}.head p{color:#c4c1b8}
-    .stacks{display:grid;grid-template-columns:1.1fr .9fr 1fr;gap:1px;background:rgba(232,229,221,.28);border:1px solid rgba(232,229,221,.28)}
-    .stack{background:#202b36;padding:1.2rem;min-height:360px;display:flex;flex-direction:column;justify-content:space-between}.stack:nth-child(2){background:#2c2724}.stack b{font-family:"BIZ UDMincho",serif;color:#e2b0a9}.stack strong{font-family:"Noto Serif JP",serif;font-size:2.3rem;line-height:1.18}.stack p{color:#cbc9c0}
-    .longread{display:grid;grid-template-columns:320px 1fr;gap:2rem;align-items:start}.book-img{height:470px;border:1px solid rgba(232,229,221,.28);overflow:hidden}.book-img img{filter:grayscale(.2) brightness(.82)}.list{border-top:2px solid var(--snow)}.item{display:grid;grid-template-columns:5rem 1fr 10rem;gap:1rem;padding:1rem 0;border-bottom:1px solid rgba(232,229,221,.22)}.item span:first-child{color:#e2b0a9;font-family:"BIZ UDMincho",serif}
-    .irori{background:var(--snow);color:var(--ink)}.irori-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}.irori h3{color:#1b252d}.irori-card{border:1px solid #b9b4aa;background:#f4f1e9;padding:1.2rem;min-height:220px}.irori-card b{color:var(--red)}
-    footer{padding:2rem clamp(1rem,4vw,3rem);display:flex;justify-content:space-between;color:#b9b7af}
-    @media(max-width:840px){.mast,.hero,.head,.stacks,.longread,.irori-grid{grid-template-columns:1fr}.mast p,.mast p:last-child{text-align:center}.hero-img{min-height:380px}.item{grid-template-columns:1fr}.book-img{height:320px}footer{display:block}}
+    :root{
+      color-scheme:dark;
+      --ink:#17202a;--snow:#e8e5dd;--wood:#4d3429;--red:#9e342b;
+      --text:#cbc9c0;        /* 濃墨の上の本文 */
+      --text-snow:#434b51;   /* 雪の上の本文 */
+      --label:#e2b0a9;       /* 濃墨の上の札と番号。--red は雪の上だけで使う */
+      --rule:rgba(232,229,221,.26);--rule-snow:#b9b4aa;
+      --pad:clamp(1.25rem,4vw,3rem);
+      --sec:4rem;            /* 節の間隔 */
+      --sign:1.5rem;         /* 店名の大きさ */
+      --bar:4rem;            /* 頭の帯の高さ */
+      --slide:cubic-bezier(.6,0,.3,1);
+    }
+    @media(min-width:841px){:root{--sec:7rem;--sign:clamp(2.2rem,5vw,5rem);--bar:calc(var(--sign)*1.85 + 2rem)}}
+    html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 8px);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+    body{background:var(--ink);color:var(--snow);font-family:"Zen Kaku Gothic New",sans-serif;line-height:1.85;line-break:strict;word-break:normal;overflow-wrap:break-word}
+    a{color:inherit;text-decoration:none}ul,ol{list-style:none}
+    p{word-break:keep-all;text-wrap:pretty}   /* 折れてよい所は、句読点と <wbr> だけ */
+    img{display:block;width:100%;height:100%;object-fit:cover}
+    :focus-visible{outline:2px solid var(--snow);outline-offset:3px}
+    .ph{display:inline-block}
+    .skip{position:fixed;z-index:9;top:.5rem;left:var(--pad);display:flex;align-items:center;min-height:46px;padding:0 1rem;background:var(--snow);color:var(--ink);translate:0 -5rem;transition:translate .2s}
+    .skip:focus{translate:0}
+
+    .mast{position:sticky;z-index:5;top:0;display:grid;grid-template-columns:1fr auto;align-content:center;column-gap:1rem;height:var(--bar);padding:0 var(--pad);background:var(--ink);border-bottom:1px solid var(--rule);font-family:"BIZ UDMincho",serif;color:var(--text)}
+    .mast h1{font:900 var(--sign)/1.25 "Noto Serif JP",serif;letter-spacing:.08em;color:var(--snow)}
+    .place{grid-row:2;font-size:.75rem;line-height:1.4}
+    .site-nav{grid-area:1/2/3/3;align-self:center}
+    .site-nav a{display:flex;align-items:center;min-height:46px;background:linear-gradient(currentColor 0 0) 0 calc(50% + .95em)/0 1px no-repeat;transition:background-size .3s var(--slide),scale .1s}
+    .site-nav a:is(:hover,:focus-visible,:active){background-size:100% 1px}
+    .site-nav a:active,.menu-btn:active{scale:.97}
+    .menu-btn{display:flex;align-items:center;gap:.55rem;height:46px;padding:0 .9rem;font:700 .875rem "BIZ UDMincho",serif;color:var(--snow);background:none;border:1px solid var(--rule);border-radius:0;cursor:pointer;transition:background-color .2s,scale .1s}
+    .menu-btn:hover,.site-nav:has(:popover-open) .menu-btn{background-color:var(--wood)}
+    .menu-btn svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.6}
+    .menu-btn path{transition:translate .34s var(--slide)}
+    .site-nav:has(:popover-open) path:first-child{translate:6px}
+    .site-nav:has(:popover-open) path:last-child{translate:-6px}
+
+    /* スマホの品書き：板戸 2 枚が左右へ引かれて、雪明かりの地が出る */
+    @media(max-width:840px){
+      #site-menu{inset:var(--bar) 0 auto;width:auto;max-height:calc(100dvh - var(--bar));padding:.75rem var(--pad) 1.5rem;overflow:hidden auto;border:0;background:radial-gradient(90% 150% at 50% 0,#fffdf8,var(--snow));color:var(--ink);box-shadow:0 28px 56px rgba(0,0,0,.5);opacity:0;transition-property:opacity,display,overlay;transition-duration:.08s,.34s,.34s;transition-delay:.26s,0s,0s;transition-behavior:allow-discrete}
+      #site-menu::before,#site-menu::after{content:"";position:absolute;inset:0 50% 0 0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 17px,rgba(232,229,221,.18) 17px 18px),var(--wood);transition:translate .34s var(--slide)}
+      #site-menu::after{inset:0 0 0 50%}
+      #site-menu:popover-open{opacity:1;transition-delay:0s}
+      #site-menu:popover-open::before{translate:-100%}
+      #site-menu:popover-open::after{translate:100%}
+      @starting-style{
+        #site-menu:popover-open{opacity:0}
+        #site-menu:popover-open::before,#site-menu:popover-open::after{translate:0}
+      }
+      .site-nav a{min-height:56px;font:700 1.15rem "Noto Serif JP",serif;border-bottom:1px solid var(--rule-snow);background:linear-gradient(var(--red) 0 0) 0 100%/0 2px no-repeat}
+      .site-nav a:is(:hover,:focus-visible,:active){background-size:100% 2px}
+      #site-menu :focus-visible{outline-color:var(--red);outline-offset:-2px}
+    }
+
+    .hero{border-bottom:1px solid var(--rule)}
+    .hero-copy{padding:2.25rem var(--pad);background:radial-gradient(circle at 20% 20%,rgba(232,229,221,.08),transparent 36%),var(--ink)}
+    .hero h2{font:900 clamp(2.5rem,13.4vw,5.5rem)/1.12 "Noto Serif JP",serif;letter-spacing:.04em}
+    .lead{max-width:34rem;margin-top:1.5rem;color:var(--text)}
+    /* 写真からは明暗だけを借り、色は地の冬の海の色にする */
+    .hero-img{position:relative;isolation:isolate;height:clamp(360px,56svh,560px);background:#3b5064}
+    .hero-img img{object-position:50% 100%;mix-blend-mode:luminosity;filter:contrast(1.12) brightness(.74)}
+    .hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,32,42,.08),rgba(23,32,42,.62))}
+    .notice{position:absolute;z-index:1;inset:auto 1.25rem 1.25rem;padding:.9rem 1rem;background:rgba(23,32,42,.88);border:1px solid rgba(232,229,221,.24)}
+
+    .section{padding:var(--sec) var(--pad);border-bottom:1px solid var(--rule)}
+    .head{display:grid;gap:1.25rem;margin-bottom:2rem}
+    .head h2{font:900 clamp(2.7rem,5.6vw,6rem)/1.12 "Noto Serif JP",serif}
+    .head p{max-width:40rem;color:var(--text)}
+    .pic{overflow:clip;border:1px solid var(--rule)}
+
+    /* 棚：古い本の写真と 3 枚の札を、1 枚の棚板に載せる */
+    .stacks{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);border-bottom:12px solid var(--wood)}
+    .stacks img{aspect-ratio:16/9;object-position:50% 45%;filter:brightness(.88)}
+    .stack{display:flex;flex-direction:column;gap:1rem;padding:1.5rem 1.25rem 1.6rem;background:#202b36}
+    .stack:nth-of-type(2){background:#2c2724}
+    .stack b{font-family:"BIZ UDMincho",serif;color:var(--label)}
+    .stack h3{font:700 clamp(1.7rem,2.9vw,2.3rem)/1.22 "Noto Serif JP",serif}
+    .stack p{color:var(--text)}
+
+    /* 長読み：貸出台帳 */
+    .longread{display:grid;gap:2rem}
+    .longread .pic{aspect-ratio:3/2}
+    .longread img{object-position:60% 50%;filter:grayscale(.45) brightness(.86)}
+    .list{border-top:2px solid var(--snow)}
+    .item{display:grid;grid-template-columns:2.75rem 1fr;padding:1.4rem 0;border-bottom:1px solid var(--rule)}
+    .no{font-family:"BIZ UDMincho",serif;line-height:2.1rem;color:var(--label)}
+    .item h3{font:700 1.35rem/2.1rem "Noto Serif JP",serif}
+    .item p{color:var(--text)}
+    .item .when{grid-column:2;display:flex;align-items:center;gap:.75rem;margin-top:.8rem;color:var(--snow)}
+
+    /* 砂時計：返してから、砂がゆっくり落ちる。落ちきる長さ（--t）は本の長さに合わせる（動きの手本：UI Moments の Sand Turn） */
+    .glass{position:relative;flex:none;width:27px;height:36px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32' fill='none' stroke='%23a9b0ae' stroke-width='1.4'%3E%3Cpath d='M3.500 2.500h17M3.500 29.500h17M5.500 3 11 16 5.500 29M18.500 3 13 16l5.500 13'/%3E%3C/svg%3E") center/contain no-repeat}
+    .glass::before,.glass::after{content:"";position:absolute;left:31%;width:38%;height:32%;background:var(--snow);transform-origin:50% 100%}
+    .glass::before{top:14.5%;clip-path:polygon(0 0,100% 0,50% 100%);scale:0}
+    .glass::after{bottom:14.5%;clip-path:polygon(50% 0,100% 100%,0 100%)}
+    .glass i{position:absolute;inset:45% calc(50% - .5px) 17%;background:var(--snow);opacity:0}
+    .run .glass{animation:glass-turn .7s var(--slide)}
+    .run .glass::before{animation:sand-drain var(--t) linear .7s}
+    .run .glass::after{animation:sand-fill var(--t) linear .7s}
+    .run .glass i{animation:sand-stream var(--t) linear .7s}
+    @keyframes glass-turn{to{rotate:.5turn}}
+    @keyframes sand-drain{from{scale:1}to{scale:0}}
+    @keyframes sand-fill{from{scale:0}to{scale:1}}
+    @keyframes sand-stream{0%,92%{opacity:.8}}
+
+    .irori{background:var(--snow);color:var(--ink);border:0}
+    .irori .head p{color:var(--text-snow)}
+    .irori-grid{display:grid;gap:1rem}
+    .irori .pic{aspect-ratio:4/5;max-height:32rem;border-color:var(--rule-snow)}
+    .irori img{object-position:50% 12%;filter:saturate(.85)}
+    .irori-card{padding:1.5rem 1.25rem;border:1px solid var(--rule-snow);background:#f4f1e9}
+    .irori-card h3{margin-bottom:.35rem;font:700 1.35rem/1.5 "BIZ UDMincho",serif;color:var(--red)}
+
+    footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 2rem;padding:2rem var(--pad);color:var(--text)}
+
+    @media(min-width:841px){
+      html{scroll-padding-top:0}
+      .mast{position:static;grid-template-columns:1fr auto 1fr}
+      .mast h1{grid-area:1/2}
+      .place{grid-area:1/1;align-self:center;font-size:1rem}
+      .site-nav{grid-area:1/3}
+      .menu-btn{display:none}
+      #site-menu{position:static;display:flex;justify-content:flex-end;width:auto;margin-right:-.875rem;overflow:visible;border:0;background:none;color:inherit}
+      .site-nav a{padding:0 .875rem;background-origin:content-box}
+
+      .hero{display:grid;grid-template-columns:1.15fr .85fr;min-height:min(calc(100svh - var(--bar)),60rem)}
+      .hero-copy{display:flex;flex-direction:column;justify-content:space-between;gap:2.5rem;padding-block:clamp(2rem,4vw,4rem)}
+      .hero h2{font-size:clamp(3.2rem,7.6vw,8rem)}
+      .lead{margin:0}
+      .hero-img{height:auto}
+      .hero-img img{position:absolute;inset:0}
+
+      .head{grid-template-columns:.8fr 1.2fr;gap:3rem;align-items:end}
+      .stacks{grid-template-columns:.9fr 1.1fr .9fr 1fr}
+      .stacks img{aspect-ratio:auto;height:0;min-height:100%}   /* 高さは札に合わせる */
+      .stack{justify-content:space-between;min-height:22.5rem;padding:1.2rem}
+
+      .longread{grid-template-columns:minmax(18rem,.42fr) 1fr;gap:2.5rem}
+      .longread .pic{position:relative;aspect-ratio:auto}
+      .longread img{position:absolute;inset:0}
+      .list{display:grid;grid-auto-rows:1fr}
+      .item{grid-template-columns:clamp(2.75rem,5vw,4.5rem) 1fr 10rem;align-items:center;padding:1.6rem 0}
+      .no{align-self:start}
+      .item h3{font-size:clamp(1.25rem,1.9vw,1.6rem)}
+      .item .when{grid-column:3;margin:0}
+      .glass{width:33px;height:44px}
+
+      .irori-grid{grid-template-columns:clamp(18rem,31vw,25rem) 1fr;gap:1.5rem}
+      .irori .pic{grid-row:span 2}
+      .irori-card{display:flex;flex-direction:column;justify-content:center;padding:2rem 2.5rem}
+      .irori-card h3{font-size:2rem}
+      .irori-card p{font-size:1.15rem}
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+    }
   </style>
 </head>
 <body>
-  <header class="mast"><p>北陸 冬の海辺</p><h1>冬凪書房</h1><p><a href="../">一覧へ</a> / <a href="#books">棚</a></p></header>
-  <main>
-    <section class="hero"><div class="hero-copy"><h2>荒れる日は、<br>長い本を。</h2><p class="lead">冬凪書房は、日本海側の古い漁具倉庫を直した架空書店です。観光の明るさより、風を避けて読む時間を大切にします。郷土史、民俗、長編小説、冬の料理本を深く置きます。</p></div><div class="hero-img"><img src="https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=1400&q=84" alt="冬の海"><div class="notice">本日、波高し。奥の読書机を四席あけています。熱い番茶あり。</div></div></section>
-    <section class="section" id="books"><div class="head"><h3>棚は<br>重く、<br>深く。</h3><p>ペルソナは、荒天の滞在者、地元で冬を越す読書家、土地の歴史を調べる人。速い回遊ではなく、腰を据えて一冊に沈む導線です。</p></div><div class="stacks"><article class="stack"><b>一 / 土地</b><strong>郷土史と聞き書き</strong><p>漁村、信仰、雪、港の暮らし。地元の記憶を棚の芯にします。</p></article><article class="stack"><b>二 / 夜</b><strong>長編小説</strong><p>外が暗いほど進む本。厚い背表紙を遠慮なく置きます。</p></article><article class="stack"><b>三 / 台所</b><strong>冬の料理と保存食</strong><p>干物、味噌、鍋、番茶。読むことと食べることを近づけます。</p></article></div></section>
-    <section class="section"><div class="head"><h3>今月の<br>長読み</h3><p>ECのカードではなく、古い貸出台帳のような一覧。価格より先に、読む温度を伝えます。</p></div><div class="longread"><div class="book-img"><img src="https://images.unsplash.com/photo-1526243741027-444d633d7365?auto=format&fit=crop&w=900&q=82" alt="古い本"></div><div class="list"><div class="item"><span>01</span><p>海鳴りの民俗誌<br><small>土地の祭り、舟、家の向きについて。</small></p><span>読みごろ 冬</span></div><div class="item"><span>02</span><p>雪の日の長編棚<br><small>上下巻、またはそれ以上。灯油の匂いが似合う本。</small></p><span>読了 三晩</span></div><div class="item"><span>03</span><p>台所から見る港町<br><small>保存食と台所道具を通して、暮らしを読む。</small></p><span>番茶つき</span></div><div class="item"><span>04</span><p>荒天の詩選<br><small>短い詩だけを濃く集めた、風の強い日の棚。</small></p><span>薄い本</span></div></div></div></section>
-    <section class="section irori"><div class="head"><h3>囲炉裏まわり</h3><p>冬の店は、滞在できることも大切な体験。UIも滞在情報をはっきり見せます。</p></div><div class="irori-grid"><article class="irori-card"><b>読書机</b><p>奥に四席。会話は小声、ページをめくる音はそのまま。</p></article><article class="irori-card"><b>開店</b><p>11:00 - 18:00。吹雪の日は港の掲示板に合わせて短縮します。</p></article></div></section>
+  <a class="skip" href="#main">本文へ</a>
+  <header class="mast">
+    <h1>冬凪書房</h1>
+    <p class="place">北陸　冬の海辺</p>
+    <nav class="site-nav" aria-label="ページ内">
+      <button class="menu-btn" type="button" popovertarget="site-menu" aria-controls="site-menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7h10"/><path d="M8 13h10"/></svg><span>メニュー</span></button>
+      <ul id="site-menu" popover="auto">
+        <li><a href="#books">棚</a></li>
+        <li><a href="#longread">今月の長読み</a></li>
+        <li><a href="#irori">囲炉裏まわり</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <h2><span class="ph">荒れる日は、</span><br><span class="ph">長い本を。</span></h2>
+        <p class="lead">冬凪書房は、日本海側の<wbr>古い<wbr>漁具倉庫を<wbr>直した<wbr>架空書店です。観光の<wbr>明るさより、風を<wbr>避けて<wbr>読む時間を<wbr>大切にします。郷土史、民俗、長編小説、冬の<wbr>料理本を<wbr>深く<wbr>置きます。</p>
+      </div>
+      <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1759693520563-0be256155be0?auto=format&fit=crop&crop=focalpoint&fp-x=.47&fp-y=.8&fp-z=1.3&w=800&h=1000&q=62" srcset="https://images.unsplash.com/photo-1759693520563-0be256155be0?auto=format&fit=crop&crop=focalpoint&fp-x=.47&fp-y=.8&fp-z=1.3&w=480&h=600&q=62 480w,https://images.unsplash.com/photo-1759693520563-0be256155be0?auto=format&fit=crop&crop=focalpoint&fp-x=.47&fp-y=.8&fp-z=1.3&w=800&h=1000&q=62 800w,https://images.unsplash.com/photo-1759693520563-0be256155be0?auto=format&fit=crop&crop=focalpoint&fp-x=.47&fp-y=.8&fp-z=1.3&w=1200&h=1500&q=62 1200w,https://images.unsplash.com/photo-1759693520563-0be256155be0?auto=format&fit=crop&crop=focalpoint&fp-x=.47&fp-y=.8&fp-z=1.3&w=1600&h=2000&q=62 1600w" sizes="(max-width:840px) 100vw,47vw" width="800" height="1000" fetchpriority="high" alt="低い雲の下で、白波を立てて荒れる海">
+        <p class="notice"><span class="ph">本日、波高し。</span><span class="ph">奥の読書机を四席あけています。</span><span class="ph">熱い番茶あり。</span></p>
+      </div>
+    </section>
+
+    <section class="section" id="books">
+      <div class="head">
+        <h2>棚は<br>重く、<br>深く。</h2>
+        <p>荒天の<wbr>滞在者、地元で<wbr>冬を<wbr>越す<wbr>読書家、土地の<wbr>歴史を<wbr>調べる<wbr>人へ。急いで<wbr>見て回るより、腰を<wbr>据えて<wbr>一冊に<wbr>沈む<wbr>棚です。</p>
+      </div>
+      <div class="stacks">
+        <img src="https://images.unsplash.com/photo-1476081718509-d5d0b661a376?auto=format&w=800&q=74" srcset="https://images.unsplash.com/photo-1476081718509-d5d0b661a376?auto=format&w=480&q=74 480w,https://images.unsplash.com/photo-1476081718509-d5d0b661a376?auto=format&w=800&q=74 800w,https://images.unsplash.com/photo-1476081718509-d5d0b661a376?auto=format&w=1200&q=74 1200w" sizes="(max-width:840px) 100vw,24vw" width="800" height="1202" loading="lazy" decoding="async" alt="暗い棚に並ぶ、厚い背表紙の古い本">
+        <article class="stack"><b>一 / 土地</b><h3><span class="ph">郷土史と</span><span class="ph">聞き書き</span></h3><p>漁村、信仰、雪、港の<wbr>暮らし。地元の<wbr>記憶を<wbr>棚の<wbr>芯にします。</p></article>
+        <article class="stack"><b>二 / 夜</b><h3>長編小説</h3><p>外が<wbr>暗いほど<wbr>進む本。厚い<wbr>背表紙を<wbr>遠慮なく<wbr>置きます。</p></article>
+        <article class="stack"><b>三 / 台所</b><h3><span class="ph">冬の料理と</span><span class="ph">保存食</span></h3><p>干物、味噌、鍋、番茶。読むことと<wbr>食べることを<wbr>近づけます。</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="longread">
+      <div class="head">
+        <h2>今月の<br>長読み</h2>
+        <p>古い<wbr>貸出台帳のような<wbr>一覧です。価格より先に、読む温度を<wbr>伝えます。</p>
+      </div>
+      <div class="longread">
+        <div class="pic"><img src="https://images.unsplash.com/photo-1595123550441-d377e017de6a?auto=format&w=800&q=74" srcset="https://images.unsplash.com/photo-1595123550441-d377e017de6a?auto=format&w=480&q=74 480w,https://images.unsplash.com/photo-1595123550441-d377e017de6a?auto=format&w=800&q=74 800w,https://images.unsplash.com/photo-1595123550441-d377e017de6a?auto=format&w=1200&q=74 1200w,https://images.unsplash.com/photo-1595123550441-d377e017de6a?auto=format&w=1600&q=70 1600w" sizes="(max-width:840px) 100vw,860px" width="800" height="461" loading="lazy" decoding="async" alt="机に積み上げた、厚い革装の古い本"></div>
+        <ol class="list">
+          <li class="item" style="--t:3.4s"><span class="no">01</span><div><h3>海鳴りの民俗誌</h3><p>土地の<wbr>祭り、舟、家の<wbr>向きについて。</p></div><p class="when"><span class="glass" aria-hidden="true"><i></i></span>読みごろ　冬</p></li>
+          <li class="item" style="--t:4s"><span class="no">02</span><div><h3>雪の日の長編棚</h3><p>上下巻、またはそれ以上。灯油の<wbr>匂いが<wbr>似合う本。</p></div><p class="when"><span class="glass" aria-hidden="true"><i></i></span>読了　三晩</p></li>
+          <li class="item" style="--t:2.6s"><span class="no">03</span><div><h3>台所から見る港町</h3><p>保存食と<wbr>台所道具を<wbr>通して、暮らしを読む。</p></div><p class="when"><span class="glass" aria-hidden="true"><i></i></span>番茶つき</p></li>
+          <li class="item" style="--t:1.6s"><span class="no">04</span><div><h3>荒天の詩選</h3><p>短い<wbr>詩だけを<wbr>濃く<wbr>集めた、風の強い日の<wbr>棚。</p></div><p class="when"><span class="glass" aria-hidden="true"><i></i></span>薄い本</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section irori" id="irori">
+      <div class="head">
+        <h2>囲炉裏まわり</h2>
+        <p>冬の店は、滞在できることも<wbr>大切な体験。席と<wbr>開店時間を<wbr>はっきり<wbr>お知らせします。</p>
+      </div>
+      <div class="irori-grid">
+        <div class="pic"><img src="https://images.unsplash.com/photo-1757822788117-ccecac6dc3aa?auto=format&w=800&q=76" srcset="https://images.unsplash.com/photo-1757822788117-ccecac6dc3aa?auto=format&w=480&q=76 480w,https://images.unsplash.com/photo-1757822788117-ccecac6dc3aa?auto=format&w=800&q=76 800w,https://images.unsplash.com/photo-1757822788117-ccecac6dc3aa?auto=format&w=1200&q=76 1200w" sizes="(max-width:840px) 100vw,32vw" width="800" height="1200" loading="lazy" decoding="async" alt="魚の横木を付けた自在鉤と、鍋を置いた囲炉裏"></div>
+        <article class="irori-card"><h3>読書机</h3><p>奥に<wbr>四席。会話は<wbr>小声、ページをめくる<wbr>音は<wbr>そのまま。</p></article>
+        <article class="irori-card"><h3>開店</h3><p>11:00〜18:00。吹雪の日は<wbr>港の<wbr>掲示板に<wbr>合わせて<wbr>短縮します。</p></article>
+      </div>
+    </section>
   </main>
   <footer><span>© 2026 冬凪書房</span><span>架空の日本海側ブックショップ</span></footer>
+  <script>
+    const menu=document.getElementById('site-menu');
+    menu.addEventListener('click',e=>{if(e.target.closest('a')&&menu.matches(':popover-open'))menu.hidePopover()});
+
+    // 台帳の行が見えたら砂時計を 1 回返す。動かなくても、砂が下にたまった形で読める
+    if(matchMedia('(prefers-reduced-motion:no-preference)').matches){
+      const turn=row=>row.classList.add('run');
+      const seen=new IntersectionObserver(rows=>rows.filter(r=>r.isIntersecting).forEach((r,i)=>{seen.unobserve(r.target);setTimeout(turn,i*140,r.target)}),{threshold:.9});
+      for(const row of document.querySelectorAll('.item')){
+        seen.observe(row);
+        row.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')turn(row)});
+        row.addEventListener('animationend',e=>{if(e.animationName==='sand-fill')row.classList.remove('run')});
+      }
+    }
+  </script>
 </body>
 </html>

@@ -1,10 +1,11 @@
 import { Hono } from "hono";
-import { Dashboard, htmlDoc } from "./layout.tsx";
+import { Dashboard, detailTitle, htmlDoc, NotFound } from "./layout.tsx";
+import { Count } from "./components/filter-bar.tsx";
 import { Grid } from "./components/grid.tsx";
 import { Modal } from "./components/modal.tsx";
 import {
-  facets,
   getStudyById,
+  listUrl,
   parseQuery,
   queryStudies,
 } from "./studies/manifest.ts";
@@ -39,28 +40,55 @@ app.get("/fonts/:file", async (c) => {
   return c.body(await file.arrayBuffer());
 });
 
+// ---------- 静的: 共有画像 (1200x630) ----------
+app.get("/og.jpg", async (c) => {
+  const file = Bun.file(`${import.meta.dir}/public/og.jpg`);
+  if (!(await file.exists())) return c.notFound();
+  c.header("Content-Type", "image/jpeg");
+  c.header("Cache-Control", "public, max-age=3600");
+  return c.body(await file.arrayBuffer());
+});
+
 // ---------- FR-001: ダッシュボード ----------
 app.get("/", (c) => {
-  const f = facets();
-  const page = queryStudies({ industries: [], tones: [], page: 1 });
-  const grid = <Grid items={page.items} hasNext={page.hasNext} query={{ industries: [], tones: [], page: 1 }} />;
-  return c.html(htmlDoc(<Dashboard industries={f.industries} grid={grid} />));
+  const q = parseQuery(new URL(c.req.url).searchParams);
+  return c.html(htmlDoc(<Dashboard query={q} page={queryStudies(q)} />));
 });
 
 // ---------- FR-002: グリッドフラグメント (フィルタ + 無限スクロール) ----------
 app.get("/components", (c) => {
   const q = parseQuery(new URL(c.req.url).searchParams);
   const page = queryStudies(q);
-  return c.html(<Grid items={page.items} hasNext={page.hasNext} query={q} />);
+  const grid = <Grid items={page.items} hasNext={page.hasNext} query={q} />;
+  if (q.page > 1) return c.html(grid);
+  // 絞り込みは URL にも残し、読み直しても同じ一覧にする。
+  c.header("HX-Replace-Url", listUrl(q));
+  return c.html(
+    <>
+      {grid}
+      <Count total={page.total} oob />
+    </>,
+  );
 });
 
 // ---------- FR-003: 詳細モーダル ----------
+// HTMX には窓のフラグメントだけ、URL を直接開いたとき・読み直したときは一覧に窓を重ねた完全ページを返す。
 app.get("/showroom/:id", async (c) => {
   const study = getStudyById(c.req.param("id"));
   if (!study) return c.notFound();
   const srcFile = Bun.file(`${STUDIES_DIR}/${study.id}/index.html`);
   const source = (await srcFile.exists()) ? await srcFile.text() : "<!-- source unavailable -->";
-  return c.html(<Modal study={study} source={source} />);
+  c.header("Vary", "HX-Request");
+  if (c.req.header("HX-Request") && !c.req.header("HX-History-Restore-Request")) {
+    return c.html(
+      <>
+        <title>{detailTitle(study)}</title>
+        <Modal study={study} source={source} />
+      </>,
+    );
+  }
+  const q = parseQuery(new URLSearchParams());
+  return c.html(htmlDoc(<Dashboard query={q} page={queryStudies(q)} detail={{ study, source }} />));
 });
 
 // ---------- FR-004: スタディ本体 / ソース ----------
@@ -94,6 +122,8 @@ app.get("/studies/:id", async (c) => {
   c.header("Content-Type", "text/html; charset=utf-8");
   return c.body(await file.text());
 });
+
+app.notFound((c) => c.html(htmlDoc(<NotFound />), 404));
 
 export default {
   port: Number(process.env.PORT ?? 3000),

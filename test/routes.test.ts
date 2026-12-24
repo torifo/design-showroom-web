@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { app } from "../src/server.tsx";
 
-const get = (path: string) => app.request(path);
+const get = (path: string, headers?: Record<string, string>) => app.request(path, { headers });
 const cardCount = (html: string) => (html.match(/class="card"/g) || []).length;
 
 describe("GET /", () => {
@@ -15,6 +15,12 @@ describe("GET /", () => {
     expect(html).toContain('id="modal-root"');
     expect(html).toContain("/vendor/htmx.min.js"); // 同梱 HTMX
     expect(cardCount(html)).toBeGreaterThan(0);
+  });
+
+  test("業種つきの URL は、札を選んだ状態で絞った一覧を返す", async () => {
+    const html = await (await get("/?industry=apparel")).text();
+    expect(cardCount(html)).toBe(4);
+    expect(html.match(/value="[^"]+" checked=""/g)).toEqual(['value="apparel" checked=""']);
   });
 });
 
@@ -62,24 +68,59 @@ describe("GET /components (FR-002)", () => {
     expect(html).not.toContain("該当する");
   });
 
+  test("絞り込みは一覧の URL と件数も返し、続きの読み込みでは返さない", async () => {
+    const res = await get("/components?industry=apparel&industry=furniture");
+    expect(res.headers.get("hx-replace-url")).toBe("/?industry=apparel&industry=furniture");
+    expect(await res.text()).toMatch(/id="count"[^>]*hx-swap-oob[^>]*>8 軒/);
+    expect((await get("/components")).headers.get("hx-replace-url")).toBe("/");
+    const next = await get("/components?page=2");
+    expect(next.headers.get("hx-replace-url")).toBeNull();
+    expect(await next.text()).not.toContain('id="count"');
+  });
+
   test("件数が PAGE_SIZE を超える page1 は番兵を出す (hasNext=true)", async () => {
     const html = await (await get("/components")).text();
-    expect(html).toContain('hx-trigger="revealed"');
+    expect(html).toContain('hx-trigger="revealed, click"');
+    expect(html).toContain('hx-get="/components?page=2"');
   });
 });
 
 describe("GET /showroom/:id (FR-003)", () => {
   test("既知 id は 200 + モーダル", async () => {
-    const res = await get("/showroom/apparel-minimal");
+    const res = await get("/showroom/apparel-minimal", { "HX-Request": "true" });
     expect(res.status).toBe(200);
     const html = await res.text();
+    expect(html).not.toContain("<!DOCTYPE html><html"); // 窓のフラグメントだけ
+    expect(html).toContain("<title>FORM｜design showroom</title>");
     expect(html).toContain("modal__preview");
     expect(html).toContain("mtab-code");
-    expect(html).toContain("history.back()");
+    expect(html).toContain("(window.navigation??history).back()"); // 閉じると履歴を 1 つ戻す
   });
 
-  test("未知 id は 404", async () => {
-    expect((await get("/showroom/does-not-exist")).status).toBe(404);
+  test.each([
+    ["URL を直接開く", undefined],
+    ["HTMX の履歴の復元", { "HX-Request": "true", "HX-History-Restore-Request": "true" }],
+  ] as const)("%s ときは、一覧に窓を重ねた完全ページ", async (_, headers) => {
+    const res = await get("/showroom/apparel-minimal", headers);
+    expect(res.headers.get("vary")).toBe("HX-Request");
+    const html = await res.text();
+    expect(html.startsWith("<!DOCTYPE html><html")).toBe(true);
+    expect(html).toContain('href="/app.css"');
+    expect(html).toContain("<title>FORM｜design showroom</title>");
+    expect(html).toContain("modal__preview");
+    expect(cardCount(html)).toBe(10);
+  });
+
+  test("一覧のカードは、詳細への普通のリンクでもある", async () => {
+    expect(await (await get("/")).text()).toContain('<a class="card" href="/showroom/apparel-minimal"');
+  });
+
+  test("未知 id は 404 と、一覧へ戻る案内", async () => {
+    const res = await get("/showroom/does-not-exist");
+    expect(res.status).toBe(404);
+    const html = await res.text();
+    expect(html).toContain("ページが見つかりません");
+    expect(html).toContain('href="/"');
   });
 });
 

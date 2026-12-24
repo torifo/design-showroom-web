@@ -10,7 +10,7 @@
     "thumbs": "bun scripts/screenshot-thumbs.ts"
   },
   "dependencies": {
-    "hono": "^4.12.25"
+    "hono": "^4.13.28"
   },
   "devDependencies": {
     "playwright": "^1.61.0"

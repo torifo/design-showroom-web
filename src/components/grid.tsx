@@ -1,5 +1,5 @@
 import { Card } from "./card.tsx";
-import { serializeQuery, type FilterQuery, type Study } from "../studies/manifest.ts";
+import { listUrl, serializeQuery, type FilterQuery, type Study } from "../studies/manifest.ts";
 
 interface Props {
   items: Study[];
@@ -11,17 +11,22 @@ interface Props {
 /**
  * 無限スクロールの番兵。画面内に入ると次ページを取得し、自身を
  * [次のカード群 + 新しい番兵] で置き換える (outerHTML)。
- * これによりトリガの二重発火を避ける。
+ * これによりトリガの二重発火を避ける。通信に失敗すると残るので、押してやり直せる。
  */
 function Sentinel({ query }: { query: FilterQuery }) {
-  const next = serializeQuery({ ...query, page: query.page + 1 });
+  const next = { ...query, page: query.page + 1 };
   return (
-    <div
-      class="sentinel"
-      hx-get={`/components?${next}`}
-      hx-trigger="revealed"
+    <a
+      class="btn sentinel"
+      href={listUrl(next)}
+      hx-get={`/components?${serializeQuery(next)}`}
+      hx-trigger="revealed, click"
+      hx-target="this"
       hx-swap="outerHTML"
-    />
+    >
+      <span class="sentinel__idle">続きを見る</span>
+      <span class="sentinel__busy">読み込んでいます…</span>
+    </a>
   );
 }
 
@@ -33,15 +38,18 @@ export function Grid({ items, hasNext, query }: Props) {
   if (items.length === 0) {
     // page 1 で 0 件 = 空状態。page>1 の 0 件 (範囲外) は何も描かず番兵を消す。
     return query.page === 1 ? (
-      <div class="empty">該当するデザインスタディがありません。</div>
+      <div class="empty">
+        <p>該当する店がありません。</p>
+        <a class="btn" href="/">すべての店を見る</a>
+      </div>
     ) : (
       <></>
     );
   }
   return (
     <>
-      {items.map((study) => (
-        <Card study={study} />
+      {items.map((study, i) => (
+        <Card study={study} eager={query.page === 1 && i < 4} />
       ))}
       {hasNext ? <Sentinel query={query} /> : null}
     </>
