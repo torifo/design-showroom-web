@@ -14,6 +14,12 @@ export const app = new Hono();
 
 const STUDIES_DIR = `${import.meta.dir}/studies`;
 
+// 写しの頁だけを開くと「架空」の断りが無い。本物の店として見つからないように、検索結果には出さない。
+app.use("/studies/*", async (c, next) => {
+  await next();
+  c.header("X-Robots-Tag", "noindex");
+});
+
 // ---------- 静的: シェル CSS ----------
 app.get("/app.css", async (c) => {
   const file = Bun.file(`${import.meta.dir}/public/app.css`);

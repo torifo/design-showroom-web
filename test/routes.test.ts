@@ -148,4 +148,11 @@ describe("GET /studies/:id (FR-004 / US-005)", () => {
   test("未知 id の source は 404", async () => {
     expect((await get("/studies/does-not-exist/source")).status).toBe(404);
   });
+
+  test("写しの頁とソースは検索に出さず、一覧は出す", async () => {
+    for (const path of ["/studies/apparel-minimal", "/studies/apparel-minimal/source"]) {
+      expect((await get(path)).headers.get("x-robots-tag")).toBe("noindex");
+    }
+    expect((await get("/")).headers.get("x-robots-tag")).toBeNull();
+  });
 });
