@@ -10,11 +10,10 @@ const SITE_URL = "https://design-showroom.riumu.net";
 const SITE_DESCRIPTION =
   `架空の店 ${STUDIES.length} 軒のウェブサイトを並べた陳列室。服・画廊・美容室・ジム・家具・海辺の本屋・文房具・古道具を、` +
   "4 つずつの作風で作りました。実物もコードも、その場で開けます。";
-const ICON =
-  "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='#0b0a0c'/>" +
-  "<g fill='none' stroke='#e9d5a6' stroke-width='2.4'><rect x='6' y='6' width='8.5' height='8.5' rx='2' fill='#e9d5a6'/>" +
-  "<rect x='17.5' y='6' width='8.5' height='8.5' rx='2'/><rect x='6' y='17.5' width='8.5' height='8.5' rx='2'/>" +
-  "<rect x='17.5' y='17.5' width='8.5' height='8.5' rx='2'/></g></svg>";
+// 検索結果に出るサイト名。Google は入口の頁だけを読む
+const SITE = JSON.stringify({
+  "@context": "https://schema.org", "@type": "WebSite", name: "design showroom", url: `${SITE_URL}/`,
+});
 
 // 通信の失敗を黙らせない。次にうまくいったら消す。
 const NOTICE =
@@ -54,7 +53,9 @@ function Shell({
         <meta name="description" content={description} />
         <meta name="theme-color" content="#0b0a0c" />
         <link rel="canonical" href={SITE_URL + path} />
-        <link rel="icon" href={`data:image/svg+xml,${encodeURIComponent(ICON)}`} />
+        <link rel="icon" href="/favicon.ico" sizes="48x48" />
+        <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+        {path === "/" && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: SITE }} />}
         <meta property="og:type" content="website" />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />

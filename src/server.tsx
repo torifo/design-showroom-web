@@ -55,6 +55,15 @@ app.get("/og.jpg", async (c) => {
   return c.body(await file.arrayBuffer());
 });
 
+// ---------- 静的: アイコン ----------
+for (const [name, type] of [["favicon.ico", "image/x-icon"], ["icon-192.png", "image/png"]] as const) {
+  app.get(`/${name}`, async (c) => {
+    c.header("Content-Type", type);
+    c.header("Cache-Control", "public, max-age=86400");
+    return c.body(await Bun.file(`${import.meta.dir}/public/${name}`).arrayBuffer());
+  });
+}
+
 // ---------- FR-001: ダッシュボード ----------
 app.get("/", (c) => {
   const q = parseQuery(new URL(c.req.url).searchParams);
